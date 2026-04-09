@@ -2,7 +2,7 @@ import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
 
 const BentoGrid = () => {
   return (
-    <section className="h-screen flex items-center justify-center bg-white py-20">
+    <section className="h-screen flex items-center justify-center bg-[#004AAD] py-20">
       <div className="site-container h-full flex items-center justify-center">
         <div className="bento-grid-container">
           {/* Premium Linens & Bedding - 2x2 Large */}

@@ -14,30 +14,30 @@ import {
 
 const About = () => {
   return (
-    <div className="bg-white text-on-surface">
+    <div className="bg-[#004AAD] text-white">
       <Navbar />
 
       <main>
         {/* Hero */}
-        <section className="h-screen flex flex-col items-center justify-center text-center bg-white">
+        <section className="h-screen flex flex-col items-center justify-center text-center bg-[#004AAD]">
           <div className="site-container">
-            <h1 className="font-serif-display text-5xl md:text-8xl text-primary tracking-tight leading-tight">Heritage in Every Thread</h1>
-            <p className="mt-6 text-on-surface-variant max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
+            <h1 className="font-serif-display text-5xl md:text-8xl text-[#06DB9A] tracking-tight leading-tight">Heritage in Every Thread</h1>
+            <p className="mt-6 text-white/80 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
               Defining the atmosphere of the world's most prestigious interiors through bespoke textile engineering and timeless European craftsmanship.
             </p>
           </div>
         </section>
 
         {/* Company Overview */}
-        <section className="h-screen flex items-center bg-white">
+        <section className="h-screen flex items-center bg-[#004AAD]">
           <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <span className="uppercase tracking-widest text-primary font-bold text-xs">The Narrative</span>
-              <h2 className="font-serif-display text-3xl md:text-4xl text-on-surface leading-snug">European Craftsmanship, Global Standard.</h2>
-              <p className="text-on-surface-variant leading-relaxed text-base">
+              <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">The Narrative</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl text-[#06DB9A] leading-snug">European Craftsmanship, Global Standard.</h2>
+              <p className="text-white/80 leading-relaxed text-base">
                 Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.
               </p>
-              <p className="text-on-surface-variant leading-relaxed text-base">
+              <p className="text-white/80 leading-relaxed text-base">
                 We don't just supply linens; we curate the tactile environment that stays with your guests long after they check out.
               </p>
             </div>
@@ -48,33 +48,33 @@ const About = () => {
         </section>
 
         {/* Bento Metrics */}
-        <section className="h-screen flex items-center bg-white">
+        <section className="h-screen flex items-center bg-[#004AAD]">
           <div className="site-container grid grid-cols-1 md:grid-cols-4 gap-5">
-            <div className="bg-[#f5f5f5] p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-primary font-bold text-3xl font-serif-display">40 Years</span>
-              <p className="text-on-surface-variant font-medium text-xs uppercase tracking-wider">Years of Excellence</p>
+            <div className="bg-white/10 p-8 rounded-xl flex flex-col justify-between h-48">
+              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">40 Years</span>
+              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Years of Excellence</p>
             </div>
-            <div className="bg-primary p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-white font-bold text-3xl font-serif-display">500+</span>
-              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Luxury Hotel Partnerships</p>
+            <div className="bg-[#06DB9A] p-8 rounded-xl flex flex-col justify-between h-48">
+              <span className="text-[#004AAD] font-bold text-3xl font-serif-display">500+</span>
+              <p className="text-[#004AAD]/80 font-medium text-xs uppercase tracking-wider">Luxury Hotel Partnerships</p>
             </div>
-            <div className="bg-[#e8e8e8] p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-primary font-bold text-3xl font-serif-display">Global</span>
-              <p className="text-on-surface-variant font-medium text-xs uppercase tracking-wider">Supply Logistics Network</p>
+            <div className="bg-[#06DB9A]/10 p-8 rounded-xl flex flex-col justify-between h-48">
+              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">Global</span>
+              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Supply Logistics Network</p>
             </div>
-            <div className="bg-secondary-container p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-secondary-container-foreground font-bold text-3xl font-serif-display">100%</span>
-              <p className="text-secondary-container-foreground/80 font-medium text-xs uppercase tracking-wider">Ethically Sourced Fibers</p>
+            <div className="bg-white/5 p-8 rounded-xl flex flex-col justify-between h-48">
+              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">100%</span>
+              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Ethically Sourced Fibers</p>
             </div>
           </div>
         </section>
 
         {/* Sectors Served */}
-        <section className="h-screen flex flex-col justify-center bg-white">
+        <section className="h-screen flex flex-col justify-center bg-[#004AAD]">
           <div className="site-container">
             <div className="mb-10 text-center md:text-left">
-              <span className="uppercase tracking-widest text-primary font-bold text-xs">Specializations</span>
-              <h2 className="font-serif-display text-4xl mt-3 text-on-surface">Tailored for Every Space</h2>
+              <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">Specializations</span>
+              <h2 className="font-serif-display text-4xl mt-3 text-[#06DB9A]">Tailored for Every Space</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
@@ -86,11 +86,11 @@ const About = () => {
                 { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBoaffZIY6aWrqIXRy3disEJ-7vByjTBOKLHzxL61I-xZHTvtPbQ6l_VcFiCdSCwLnKFfUI5DHhn-2fEu1zlt6Cgh-clHgvEt6tlDMV60I4_IA2i4JcKyk4dr1bpgzuyGjmhxwpsELrEQgBnCmqkljCdG1ZZqd0lGTlOrcS2WAUfmjur_BDj9ws1C8L4E5ap-JplX__Y8mpCvLYrsyZYhhxLzZdg1ereYU1VuWj1Fqi5ffLkQDXUm_gbPiNl8iAGEpZrPLwbuTzDX", title: "Cruise Lines", desc: "Marine-grade textiles with flame-retardant and salt-resistant properties." },
               ].map((item) => (
                 <div key={item.title} className="group">
-                  <div className="h-56 overflow-hidden rounded-xl mb-4">
+                  <div className="h-56 overflow-hidden rounded-xl mb-4 border border-white/10">
                     <img className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={item.title} src={item.img} />
                   </div>
-                  <h3 className="font-serif-display text-xl mb-2 text-on-surface">{item.title}</h3>
-                  <p className="text-on-surface-variant leading-relaxed text-sm">{item.desc}</p>
+                  <h3 className="font-serif-display text-xl mb-2 text-[#06DB9A]">{item.title}</h3>
+                  <p className="text-white/80 leading-relaxed text-sm">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -98,11 +98,11 @@ const About = () => {
         </section>
 
         {/* How We Work */}
-        <section className="h-screen flex items-center bg-white">
+        <section className="h-screen flex items-center bg-[#004AAD]">
           <div className="site-container">
-            <div className="bg-[#f5f5f5] rounded-2xl px-8 md:px-16 py-16 w-full">
+            <div className="bg-white/10 rounded-2xl px-8 md:px-16 py-16 w-full">
               <div className="text-center mb-14">
-                <h2 className="font-serif-display text-3xl text-on-surface">The Collaborative Journey</h2>
+                <h2 className="font-serif-display text-3xl text-[#06DB9A]">The Collaborative Journey</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {[
@@ -111,10 +111,10 @@ const About = () => {
                   { num: "03", icon: <Package className="w-7 h-7" />, title: "Global Logistics", desc: "Seamless delivery to any destination worldwide through our logistics hub." },
                 ].map((step) => (
                   <div key={step.num} className="relative flex flex-col items-center text-center">
-                    <div className="text-5xl font-light text-primary/20 font-serif-display mb-3">{step.num}</div>
-                    <div className="text-primary mb-4">{step.icon}</div>
-                    <h4 className="font-bold text-base mb-2 text-on-surface">{step.title}</h4>
-                    <p className="text-on-surface-variant text-sm px-4">{step.desc}</p>
+                    <div className="text-5xl font-light text-[#06DB9A]/20 font-serif-display mb-3">{step.num}</div>
+                    <div className="text-[#06DB9A] mb-4">{step.icon}</div>
+                    <h4 className="font-bold text-base mb-2 text-white">{step.title}</h4>
+                    <p className="text-white/80 text-sm px-4">{step.desc}</p>
                   </div>
                 ))}
               </div>
@@ -123,35 +123,35 @@ const About = () => {
         </section>
 
         {/* Philosophy */}
-        <section className="h-screen flex items-center justify-center bg-white">
+        <section className="h-screen flex items-center justify-center bg-[#004AAD]">
           <div className="site-container text-center">
-            <span className="uppercase tracking-widest text-primary font-bold text-xs">Our Philosophy</span>
-            <h2 className="font-serif-display text-4xl md:text-6xl mt-5 mb-8 text-on-surface">The Tactile Identity</h2>
-            <p className="text-lg md:text-xl font-light text-on-surface-variant leading-relaxed max-w-3xl mx-auto">
+            <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">Our Philosophy</span>
+            <h2 className="font-serif-display text-4xl md:text-6xl mt-5 mb-8 text-[#06DB9A]">The Tactile Identity</h2>
+            <p className="text-lg md:text-xl font-light text-white/80 leading-relaxed max-w-3xl mx-auto">
               We believe that the quality of a stay is measured by the feeling of the fabric against the skin. From the weight of a towel to the drape of a duvet, our philosophy is rooted in sensory perfection.
             </p>
             <div className="mt-12 flex justify-center items-center gap-12">
-              <Leaf className="w-9 h-9 text-primary/40" />
-              <Star className="w-9 h-9 text-primary/40" />
-              <Globe className="w-9 h-9 text-primary/40" />
+              <Leaf className="w-9 h-9 text-[#06DB9A]/40" />
+              <Star className="w-9 h-9 text-[#06DB9A]/40" />
+              <Globe className="w-9 h-9 text-[#06DB9A]/40" />
             </div>
           </div>
         </section>
 
         {/* CTA — full bleed */}
-        <section className="h-screen flex items-center bg-primary">
+        <section className="h-screen flex items-center bg-[#06DB9A]">
           <div className="site-container">
-            <div className="text-center p-10 md:p-16 rounded-2xl bg-white/5">
-              <h2 className="font-serif-display text-4xl md:text-6xl mb-6 text-white">Let's Elevate Your Brand</h2>
-              <p className="text-primary-fixed text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+            <div className="text-center p-10 md:p-16 rounded-2xl bg-[#004AAD]/10 backdrop-blur-sm border border-[#004AAD]/10">
+              <h2 className="font-serif-display text-4xl md:text-6xl mb-6 text-[#004AAD]">Let's Elevate Your Brand</h2>
+              <p className="text-[#004AAD]/80 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
                 Partner with Hotel Center to redefine luxury through textiles.
               </p>
               <div className="flex flex-col md:flex-row gap-5 justify-center">
-                <Link to="/contact" className="bg-secondary-fixed text-on-secondary-fixed px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:opacity-90 transition-all">
+                <Link to="/contact" className="bg-[#004AAD] text-white px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-[#00398A] transition-all">
                   <MessageCircle className="w-5 h-5" />
                   WhatsApp Concierge
                 </Link>
-                <Link to="/contact" className="bg-white text-primary px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-white/90 transition-all">
+                <Link to="/contact" className="bg-white text-[#004AAD] px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-gray-100 transition-all">
                   <Mail className="w-5 h-5" />
                   Email Our Team
                 </Link>

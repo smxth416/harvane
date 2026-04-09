@@ -83,6 +83,7 @@
       opacity: 0;
       transform: translateY(12px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -110,15 +111,19 @@
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     font-family: 'Manrope', sans-serif;
   }
+
   .font-serif-display {
     font-family: 'Instrument Serif', serif;
   }
+
   .font-headline {
     font-family: 'Instrument Serif', serif;
   }
+
   .font-noto {
     font-family: 'Noto Serif', serif;
   }
+
   .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
     vertical-align: middle;
@@ -287,23 +292,51 @@
 }
 
 @keyframes float-base {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 @keyframes float-mid {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes float-top {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 @keyframes twinkle {
-  0% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
-  100% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8) rotate(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.2) rotate(15deg);
+  }
 }
 
 .bubble {
@@ -322,9 +355,20 @@
 }
 
 @keyframes rise {
-  0% { transform: translate(0, 20px) scale(0.5); opacity: 0; }
-  50% { opacity: 1; transform: translate(-10px, -20px) scale(1); }
-  100% { transform: translate(10px, -60px) scale(0.5); opacity: 0; }
+  0% {
+    transform: translate(0, 20px) scale(0.5);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-10px, -20px) scale(1);
+  }
+
+  100% {
+    transform: translate(10px, -60px) scale(0.5);
+    opacity: 0;
+  }
 }
 
 .radar-ring {
@@ -342,8 +386,17 @@
 }
 
 @keyframes ping {
-  0% { transform: scale(0.3); opacity: 1; stroke-width: 8px; }
-  100% { transform: scale(1); opacity: 0; stroke-width: 1px; }
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+    stroke-width: 8px;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+    stroke-width: 1px;
+  }
 }
 
 .leaf {
@@ -356,13 +409,29 @@
 }
 
 @keyframes leaf-breathe {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(8deg) scale(1.05); }
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(8deg) scale(1.05);
+  }
 }
 
 @keyframes glow-pulse {
-  0%, 100% { r: 30; opacity: 0.5; }
-  50% { r: 45; opacity: 0.1; }
+
+  0%,
+  100% {
+    r: 30;
+    opacity: 0.5;
+  }
+
+  50% {
+    r: 45;
+    opacity: 0.1;
+  }
 }
 
 .cart-assembly {
@@ -376,14 +445,31 @@
 }
 
 @keyframes roll {
-  0%, 10% { transform: translateX(0); }
-  45%, 55% { transform: translateX(280px); }
-  90%, 100% { transform: translateX(0); }
+
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+
+  45%,
+  55% {
+    transform: translateX(280px);
+  }
+
+  90%,
+  100% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(1080deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(1080deg);
+  }
 }
 
 /* Mobile Responsive */
