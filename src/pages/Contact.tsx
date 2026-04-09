@@ -22,12 +22,12 @@ const Contact = () => {
         {/* Hero */}
         <section className="h-screen flex flex-col items-center justify-center text-center bg-[#004AAD]">
           <div className="site-container">
-            <h1 className="text-5xl md:text-8xl font-headline text-[#06DB9A] mb-6 tracking-tight">Contact Our Concierge</h1>
+            <h1 className="text-5xl md:text-8xl font-headline text-white mb-6 tracking-tight">Contact Our Concierge</h1>
             <p className="max-w-2xl mx-auto text-lg md:text-xl text-white/80 font-light leading-relaxed">
               Experience bespoke textile solutions tailored for the world's most discerning hospitality projects.
             </p>
             <div className="mt-10 animate-bounce">
-              <ChevronDown className="w-8 h-8 text-[#06DB9A] mx-auto" />
+              <ChevronDown className="w-8 h-8 text-white mx-auto" />
             </div>
           </div>
         </section>
@@ -40,17 +40,17 @@ const Contact = () => {
               <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-bold text-[#06DB9A] ml-3">Full Name</label>
+                    <label className="block text-sm font-bold text-white ml-3">Full Name</label>
                     <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all placeholder:text-white/30 text-sm text-white outline-none" placeholder="Julian Vellum" type="text" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-bold text-[#06DB9A] ml-3">Company Name</label>
+                    <label className="block text-sm font-bold text-white ml-3">Company Name</label>
                     <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all placeholder:text-white/30 text-sm text-white outline-none" placeholder="Grand Atelier" type="text" />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-bold text-[#06DB9A] ml-3">Business Type</label>
+                    <label className="block text-sm font-bold text-white ml-3">Business Type</label>
                     <select className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all text-white/70 text-sm outline-none cursor-pointer">
                       <option className="bg-[#004AAD]">Hotel</option>
                       <option className="bg-[#004AAD]">Boutique</option>
@@ -59,16 +59,16 @@ const Contact = () => {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-bold text-[#06DB9A] ml-3">Project Location</label>
+                    <label className="block text-sm font-bold text-white ml-3">Project Location</label>
                     <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all placeholder:text-white/30 text-sm text-white outline-none" placeholder="e.g. Lisbon, PT" type="text" />
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-[#06DB9A] ml-3">Email Address</label>
+                  <label className="block text-sm font-bold text-white ml-3">Email Address</label>
                   <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all placeholder:text-white/30 text-sm text-white outline-none" placeholder="concierge@hotelcenter.pt" type="email" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-[#06DB9A] ml-3">Message</label>
+                  <label className="block text-sm font-bold text-white ml-3">Message</label>
                   <textarea className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 transition-all placeholder:text-white/30 resize-none text-sm text-white outline-none" placeholder="Describe your project vision..." rows={4}></textarea>
                 </div>
                 <div className="pt-2">
@@ -87,12 +87,12 @@ const Contact = () => {
               </div>
               <div className="space-y-8 flex-grow flex flex-col justify-center">
                 <div className="flex items-start gap-5">
-                  <div className="w-10 h-10 bg-[#06DB9A]/10 rounded-full flex items-center justify-center text-[#06DB9A] flex-shrink-0">
+                  <div className="w-10 h-10 bg-[#06DB9A]/10 rounded-full flex items-center justify-center text-white flex-shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#06DB9A]/80 mb-1">Direct Line</p>
-                    <a className="text-xl font-headline text-[#06DB9A] hover:underline" href="mailto:concierge@hotelcenter.pt">concierge@hotelcenter.pt</a>
+                    <p className="text-xs font-bold uppercase tracking-widest text-white/80 mb-1">Direct Line</p>
+                    <a className="text-xl font-headline text-white hover:underline" href="mailto:concierge@hotelcenter.pt">concierge@hotelcenter.pt</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
@@ -100,7 +100,7 @@ const Contact = () => {
                     <MessageCircle className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#06DB9A]/80 mb-2">Instant Concierge</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-white/80 mb-2">Instant Concierge</p>
                     <button className="flex items-center gap-3 bg-[#06DB9A] text-[#004AAD] px-6 py-3 rounded-full font-bold text-sm transition-all hover:opacity-90">
                       Contact on WhatsApp
                       <ArrowRight className="w-4 h-4" />
@@ -108,11 +108,11 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
-                  <div className="w-10 h-10 bg-[#06DB9A]/10 rounded-full flex items-center justify-center text-[#06DB9A] flex-shrink-0">
+                  <div className="w-10 h-10 bg-[#06DB9A]/10 rounded-full flex items-center justify-center text-white flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#06DB9A]/80 mb-1">Our Atelier</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-white/80 mb-1">Our Atelier</p>
                     <p className="text-xl font-headline text-white leading-tight">Rua da Prata 120,<br />1100-415 Lisboa, Portugal</p>
                   </div>
                 </div>
@@ -133,7 +133,7 @@ const Contact = () => {
                   backgroundPosition: "center",
                 }}
               ></div>
-              <div className="absolute inset-0 flex items-center justify-center text-[#06DB9A]">
+              <div className="absolute inset-0 flex items-center justify-center text-white">
                 <div className="group relative">
                   <div className="absolute -inset-4 bg-[#06DB9A]/20 rounded-full blur-xl animate-pulse"></div>
                   <div className="bg-[#06DB9A] text-[#004AAD] p-4 rounded-full shadow-2xl relative z-10 transition-transform duration-500 group-hover:scale-110">
@@ -142,9 +142,9 @@ const Contact = () => {
                 </div>
               </div>
               <div className="absolute bottom-8 left-8 bg-[#004AAD]/90 backdrop-blur-md p-6 rounded-xl shadow-xl max-w-sm border border-white/10">
-                <h4 className="font-headline text-2xl text-[#06DB9A] mb-2">Visit the Atelier</h4>
+                <h4 className="font-headline text-2xl text-white mb-2">Visit the Atelier</h4>
                 <p className="text-sm text-white/70 font-medium mb-3">Experience our collections in person. Private tours by appointment.</p>
-                <a className="inline-flex items-center text-[#06DB9A] font-bold text-sm uppercase tracking-widest gap-2 hover:gap-4 transition-all" href="#">
+                <a className="inline-flex items-center text-white font-bold text-sm uppercase tracking-widest gap-2 hover:gap-4 transition-all" href="#">
                   Get Directions
                   <ArrowUpRight className="w-4 h-4" />
                 </a>

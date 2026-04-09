@@ -39,10 +39,10 @@ const Index = () => {
             {/* Item 1 */}
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <MapPin className="w-7 h-7 text-[#06DB9A]" />
+                <MapPin className="w-7 h-7 text-white" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#06DB9A] font-serif-display leading-tight">
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
                   Stock held in
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
@@ -54,10 +54,10 @@ const Index = () => {
             {/* Item 2 */}
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Truck className="w-7 h-7 text-[#06DB9A]" />
+                <Truck className="w-7 h-7 text-white" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#06DB9A] font-serif-display leading-tight">
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
                   Delivery in
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
@@ -69,10 +69,10 @@ const Index = () => {
             {/* Item 3 */}
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Layers className="w-7 h-7 text-[#06DB9A]" />
+                <Layers className="w-7 h-7 text-white" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#06DB9A] font-serif-display leading-tight">
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
                   Economic, Mid
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
@@ -84,10 +84,10 @@ const Index = () => {
             {/* Item 4 */}
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Tag className="w-7 h-7 text-[#06DB9A]" />
+                <Tag className="w-7 h-7 text-white" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#06DB9A] font-serif-display leading-tight">
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
                   Wholesale
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
@@ -99,10 +99,10 @@ const Index = () => {
             {/* Item 5 */}
             <div className="flex flex-col items-center text-center space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <CreditCard className="w-7 h-7 text-[#06DB9A]" />
+                <CreditCard className="w-7 h-7 text-white" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-[15px] text-[#06DB9A] font-serif-display leading-tight">
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-[15px] text-white font-serif-display leading-tight">
                   MB Way · Multibanco
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
@@ -119,10 +119,10 @@ const Index = () => {
         <div className="site-container">
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
             <div className="max-w-2xl">
-              <ScrollTextEffect per="char" preset="fade" as="span" className="text-[#06DB9A] font-bold tracking-widest uppercase text-xs mb-3 block">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white font-bold tracking-widest uppercase text-xs mb-3 block">
                 Ecosystem
               </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-6xl leading-tight text-[#06DB9A]">
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-6xl leading-tight text-white">
                 Tailored solutions for every hospitality tier.
               </ScrollTextEffect>
             </div>
@@ -142,8 +142,8 @@ const Index = () => {
               { icon: <Home className="w-7 h-7" />, title: "Serviced Living", desc: "Homely comfort meets industrial performance for long-stay residences." },
             ].map((card) => (
               <div key={card.title} className="bg-white/10 p-6 rounded-xl space-y-3 hover:bg-white/20 transition-colors duration-500">
-                <div className="text-[#06DB9A]">{card.icon}</div>
-                <ScrollTextEffect per="char" preset="fade" as="h3" className="text-lg font-bold text-[#06DB9A]">
+                <div className="text-white">{card.icon}</div>
+                <ScrollTextEffect per="char" preset="fade" as="h3" className="text-lg font-bold text-white">
                   {card.title}
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 leading-relaxed text-sm">
@@ -159,7 +159,7 @@ const Index = () => {
       <section className="h-screen flex items-center bg-[#004AAD]">
         <div className="site-container space-y-10">
           <div className="text-center">
-            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-[#06DB9A] mb-3">
+            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white mb-3">
               Our Signature Collections
             </ScrollTextEffect>
             <ScrollTextEffect per="word" preset="fade" delay={0.3} as="p" className="text-white/80 text-base max-w-2xl mx-auto">
@@ -174,13 +174,13 @@ const Index = () => {
                 <div className="absolute top-3 left-3 bg-[#06DB9A] text-[#004AAD] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Performance</div>
               </div>
               <div className="p-6">
-                <ScrollTextEffect per="char" preset="fade" as="h4" className="font-noto text-xl mb-2 text-[#06DB9A]">
+                <ScrollTextEffect per="char" preset="fade" as="h4" className="font-noto text-xl mb-2 text-white">
                   The Bath Series
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 text-sm mb-4 leading-relaxed">
                   Plush, high-absorbency zero-twist cotton that stays soft after 200+ industrial washes.
                 </ScrollTextEffect>
-                <button className="text-[#06DB9A] font-bold uppercase tracking-widest text-xs border-b-2 border-[#06DB9A]/20 hover:border-[#06DB9A] pb-1 transition-all">View Specs</button>
+                <button className="text-white font-bold uppercase tracking-widest text-xs border-b-2 border-[#06DB9A]/20 hover:border-[#06DB9A] pb-1 transition-all">View Specs</button>
               </div>
             </div>
 
@@ -218,13 +218,13 @@ const Index = () => {
                 <div className="absolute top-3 left-3 bg-[#06DB9A] text-[#004AAD] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Bespoke</div>
               </div>
               <div className="p-6">
-                <ScrollTextEffect per="char" preset="fade" as="h4" className="font-noto text-xl mb-2 text-[#06DB9A]">
+                <ScrollTextEffect per="char" preset="fade" as="h4" className="font-noto text-xl mb-2 text-white">
                   Table & Lounge
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 text-sm mb-4 leading-relaxed">
                   Custom-dyed napery and decorative upholstery fabrics designed for brands.
                 </ScrollTextEffect>
-                <button className="text-[#06DB9A] font-bold uppercase tracking-widest text-xs border-b-2 border-[#06DB9A]/20 hover:border-[#06DB9A] pb-1 transition-all">Consult Design</button>
+                <button className="text-white font-bold uppercase tracking-widest text-xs border-b-2 border-[#06DB9A]/20 hover:border-[#06DB9A] pb-1 transition-all">Consult Design</button>
               </div>
             </div>
           </div>
@@ -238,10 +238,10 @@ const Index = () => {
       <section className="h-screen flex items-center bg-[#004AAD]">
         <div className="site-container flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/2 space-y-8">
-            <ScrollTextEffect per="char" preset="fade" as="span" className="text-[#06DB9A] font-bold tracking-widest uppercase text-xs">
+            <ScrollTextEffect per="char" preset="fade" as="span" className="text-white font-bold tracking-widest uppercase text-xs">
               The Excellence Framework
             </ScrollTextEffect>
-            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-5xl text-[#06DB9A] leading-[1.1] text-balance">
+            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-5xl text-white leading-[1.1] text-balance">
               Why the world's leaders trust our loom.
             </ScrollTextEffect>
             <div className="bg-white/10 p-8 rounded-xl">
@@ -251,7 +251,7 @@ const Index = () => {
               <div className="mt-6 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#06DB9A]"></div>
                 <div>
-                  <ScrollTextEffect per="char" preset="fade" delay={0.5} as="p" className="font-bold text-[#06DB9A] text-sm">
+                  <ScrollTextEffect per="char" preset="fade" delay={0.5} as="p" className="font-bold text-white text-sm">
                     Julian Vercetti
                   </ScrollTextEffect>
                   <ScrollTextEffect per="char" preset="blur" delay={0.6} as="p" className="text-xs text-white/80 uppercase tracking-widest">
@@ -269,10 +269,10 @@ const Index = () => {
               { icon: <Palette className="w-5 h-5" />, title: "Bespoke Identity", desc: "In-house embroidery and custom weave services for your brand.", offset: false },
             ].map((item) => (
               <div key={item.title} className={`space-y-3 ${item.offset ? "pt-8" : ""}`}>
-                <div className="bg-[#06DB9A]/10 w-12 h-12 rounded-xl flex items-center justify-center text-[#06DB9A]">
+                <div className="bg-[#06DB9A]/10 w-12 h-12 rounded-xl flex items-center justify-center text-white">
                   {item.icon}
                 </div>
-                <ScrollTextEffect per="word" preset="fade" as="h4" className="text-base font-bold text-[#06DB9A]">
+                <ScrollTextEffect per="word" preset="fade" as="h4" className="text-base font-bold text-white">
                   {item.title}
                 </ScrollTextEffect>
                 <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 leading-relaxed text-sm">

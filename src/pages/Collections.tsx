@@ -37,13 +37,13 @@ const Collections = () => {
           <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div className="order-2 md:order-1">
               <span className="inline-block px-4 py-1.5 mb-4 text-[0.7rem] font-bold tracking-[0.2em] uppercase bg-[#06DB9A] text-[#004AAD] rounded-full">Editorial Selection</span>
-              <h1 className="font-headline text-5xl md:text-7xl mb-6 leading-[0.9] text-[#06DB9A] tracking-tight">Curation of Textile Excellence</h1>
+              <h1 className="font-headline text-5xl md:text-7xl mb-6 leading-[0.9] text-white tracking-tight">Curation of Textile Excellence</h1>
               <p className="text-base md:text-lg text-white/80 max-w-md leading-relaxed mb-8">
                 Crafted for the world's most distinguished properties, our collections define the tactile landscape of modern hospitality.
               </p>
               <div className="flex gap-4">
                 <button className="bg-[#06DB9A] text-[#004AAD] px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition-all">Explore Catalog</button>
-                <Link to="/about" className="border-b-2 border-[#06DB9A] text-[#06DB9A] font-bold px-4 py-3 flex items-center gap-2 hover:bg-[#06DB9A]/10 transition-all">
+                <Link to="/about" className="border-b-2 border-white text-white font-bold px-4 py-3 flex items-center gap-2 hover:bg-[#06DB9A]/10 transition-all">
                   Our Story <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -65,7 +65,7 @@ const Collections = () => {
           <div className="site-container">
             <div className="mb-10">
               <span className="text-[0.7rem] font-medium tracking-[0.3em] uppercase text-white/60 mb-3 block">Catalog</span>
-              <h2 className="text-3xl md:text-4xl text-[#06DB9A] font-headline mb-3">Textiles for every need and budget</h2>
+              <h2 className="text-3xl md:text-4xl text-white font-headline mb-3">Textiles for every need and budget</h2>
               <p className="text-base text-white/80 max-w-2xl font-light">We work with three quality ranges so that every client finds the ideal solution.</p>
             </div>
 
@@ -97,10 +97,10 @@ const Collections = () => {
                     </div>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-headline text-2xl text-[#06DB9A] mb-1">{product.title}</h3>
+                    <h3 className="font-headline text-2xl text-white mb-1">{product.title}</h3>
                     <p className="text-white/70 text-sm mb-5 leading-relaxed">{product.desc}</p>
                     <div className="flex justify-between items-center">
-                      <button className="text-[#06DB9A] font-bold text-sm tracking-wide flex items-center gap-2 group/btn hover:opacity-80 transition-all">
+                      <button className="text-white font-bold text-sm tracking-wide flex items-center gap-2 group/btn hover:opacity-80 transition-all">
                         View Details
                         <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </button>

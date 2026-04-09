@@ -36,8 +36,8 @@ const Navbar = () => {
               className={cn(
                 "text-xs uppercase tracking-widest transition-all duration-200",
                 isActive(item.path)
-                  ? "text-[#06DB9A] font-bold border-b border-[#06DB9A] pb-0.5"
-                  : "text-white/80 hover:text-[#06DB9A]"
+                  ? "text-white font-bold border-b border-[#06DB9A] pb-0.5"
+                  : "text-white/70 hover:text-white"
               )}
             >
               {item.name}

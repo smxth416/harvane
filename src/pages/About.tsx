@@ -21,7 +21,7 @@ const About = () => {
         {/* Hero */}
         <section className="h-screen flex flex-col items-center justify-center text-center bg-[#004AAD]">
           <div className="site-container">
-            <h1 className="font-serif-display text-5xl md:text-8xl text-[#06DB9A] tracking-tight leading-tight">Heritage in Every Thread</h1>
+            <h1 className="font-serif-display text-5xl md:text-8xl text-white tracking-tight leading-tight">Heritage in Every Thread</h1>
             <p className="mt-6 text-white/80 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
               Defining the atmosphere of the world's most prestigious interiors through bespoke textile engineering and timeless European craftsmanship.
             </p>
@@ -32,8 +32,8 @@ const About = () => {
         <section className="h-screen flex items-center bg-[#004AAD]">
           <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">The Narrative</span>
-              <h2 className="font-serif-display text-3xl md:text-4xl text-[#06DB9A] leading-snug">European Craftsmanship, Global Standard.</h2>
+              <span className="uppercase tracking-widest text-white font-bold text-xs">The Narrative</span>
+              <h2 className="font-serif-display text-3xl md:text-4xl text-white leading-snug">European Craftsmanship, Global Standard.</h2>
               <p className="text-white/80 leading-relaxed text-base">
                 Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.
               </p>
@@ -51,7 +51,7 @@ const About = () => {
         <section className="h-screen flex items-center bg-[#004AAD]">
           <div className="site-container grid grid-cols-1 md:grid-cols-4 gap-5">
             <div className="bg-white/10 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">40 Years</span>
+              <span className="text-white font-bold text-3xl font-serif-display">40 Years</span>
               <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Years of Excellence</p>
             </div>
             <div className="bg-[#06DB9A] p-8 rounded-xl flex flex-col justify-between h-48">
@@ -59,11 +59,11 @@ const About = () => {
               <p className="text-[#004AAD]/80 font-medium text-xs uppercase tracking-wider">Luxury Hotel Partnerships</p>
             </div>
             <div className="bg-[#06DB9A]/10 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">Global</span>
+              <span className="text-white font-bold text-3xl font-serif-display">Global</span>
               <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Supply Logistics Network</p>
             </div>
             <div className="bg-white/5 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-[#06DB9A] font-bold text-3xl font-serif-display">100%</span>
+              <span className="text-white font-bold text-3xl font-serif-display">100%</span>
               <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Ethically Sourced Fibers</p>
             </div>
           </div>
@@ -73,8 +73,8 @@ const About = () => {
         <section className="h-screen flex flex-col justify-center bg-[#004AAD]">
           <div className="site-container">
             <div className="mb-10 text-center md:text-left">
-              <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">Specializations</span>
-              <h2 className="font-serif-display text-4xl mt-3 text-[#06DB9A]">Tailored for Every Space</h2>
+              <span className="uppercase tracking-widest text-white font-bold text-xs">Specializations</span>
+              <h2 className="font-serif-display text-4xl mt-3 text-white">Tailored for Every Space</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
@@ -89,7 +89,7 @@ const About = () => {
                   <div className="h-56 overflow-hidden rounded-xl mb-4 border border-white/10">
                     <img className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={item.title} src={item.img} />
                   </div>
-                  <h3 className="font-serif-display text-xl mb-2 text-[#06DB9A]">{item.title}</h3>
+                  <h3 className="font-serif-display text-xl mb-2 text-white">{item.title}</h3>
                   <p className="text-white/80 leading-relaxed text-sm">{item.desc}</p>
                 </div>
               ))}
@@ -102,7 +102,7 @@ const About = () => {
           <div className="site-container">
             <div className="bg-white/10 rounded-2xl px-8 md:px-16 py-16 w-full">
               <div className="text-center mb-14">
-                <h2 className="font-serif-display text-3xl text-[#06DB9A]">The Collaborative Journey</h2>
+                <h2 className="font-serif-display text-3xl text-white">The Collaborative Journey</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {[
@@ -111,8 +111,8 @@ const About = () => {
                   { num: "03", icon: <Package className="w-7 h-7" />, title: "Global Logistics", desc: "Seamless delivery to any destination worldwide through our logistics hub." },
                 ].map((step) => (
                   <div key={step.num} className="relative flex flex-col items-center text-center">
-                    <div className="text-5xl font-light text-[#06DB9A]/20 font-serif-display mb-3">{step.num}</div>
-                    <div className="text-[#06DB9A] mb-4">{step.icon}</div>
+                    <div className="text-5xl font-light text-white/20 font-serif-display mb-3">{step.num}</div>
+                    <div className="text-white mb-4">{step.icon}</div>
                     <h4 className="font-bold text-base mb-2 text-white">{step.title}</h4>
                     <p className="text-white/80 text-sm px-4">{step.desc}</p>
                   </div>
@@ -125,15 +125,15 @@ const About = () => {
         {/* Philosophy */}
         <section className="h-screen flex items-center justify-center bg-[#004AAD]">
           <div className="site-container text-center">
-            <span className="uppercase tracking-widest text-[#06DB9A] font-bold text-xs">Our Philosophy</span>
-            <h2 className="font-serif-display text-4xl md:text-6xl mt-5 mb-8 text-[#06DB9A]">The Tactile Identity</h2>
+            <span className="uppercase tracking-widest text-white font-bold text-xs">Our Philosophy</span>
+            <h2 className="font-serif-display text-4xl md:text-6xl mt-5 mb-8 text-white">The Tactile Identity</h2>
             <p className="text-lg md:text-xl font-light text-white/80 leading-relaxed max-w-3xl mx-auto">
               We believe that the quality of a stay is measured by the feeling of the fabric against the skin. From the weight of a towel to the drape of a duvet, our philosophy is rooted in sensory perfection.
             </p>
             <div className="mt-12 flex justify-center items-center gap-12">
-              <Leaf className="w-9 h-9 text-[#06DB9A]/40" />
-              <Star className="w-9 h-9 text-[#06DB9A]/40" />
-              <Globe className="w-9 h-9 text-[#06DB9A]/40" />
+              <Leaf className="w-9 h-9 text-white/40" />
+              <Star className="w-9 h-9 text-white/40" />
+              <Globe className="w-9 h-9 text-white/40" />
             </div>
           </div>
         </section>
