@@ -92,9 +92,10 @@ export default {
         },
       },
       fontFamily: {
-        "serif-display": ['"Instrument Serif"', "serif"],
-        headline: ['"Instrument Serif"', "serif"],
-        noto: ['"Noto Serif"', "serif"],
+        "serif-display": ['"Canva Sans Bold"', "sans-serif"],
+        headline: ['"Canva Sans Bold"', "sans-serif"],
+        noto: ['"Canva Sans Bold"', "sans-serif"],
+        brand: ['"Canva Sans Bold"', "sans-serif"],
         body: ['"Manrope"', "sans-serif"],
         label: ['"Manrope"', "sans-serif"],
       },

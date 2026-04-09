@@ -317,13 +317,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Floating FAB */}
-      <div className="fixed bottom-10 right-10 z-40">
-        <button className="w-16 h-16 bg-[#06DB9A] text-[#004AAD] rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
-          <MessageCircle className="w-7 h-7" />
-        </button>
-      </div>
-
       <Footer />
     </div>
   );
