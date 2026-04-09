@@ -1,0 +1,37 @@
+import { Link } from "react-router-dom";
+
+const Footer = () => {
+  return (
+    <footer className="bg-[#0a0a1a] w-full py-20 px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 rounded-t-[32px] mt-20">
+      <div className="md:col-span-2">
+        <span className="text-3xl font-serif-display text-white mb-6 block">HOTEL CENTER</span>
+        <p className="text-slate-400 max-w-sm text-base">
+          The world's most trusted source for ultra-premium hospitality textiles. Since 1984, we have defined the luxury guest experience.
+        </p>
+        <p className="text-slate-500 mt-12 text-xs uppercase tracking-[0.2em]">
+          © {new Date().getFullYear()} HOTEL CENTER. hotelcenter.pt
+        </p>
+      </div>
+      <div>
+        <h5 className="text-white font-serif-display text-xl mb-8">Navigation</h5>
+        <ul className="space-y-4">
+          <li><Link to="/" className="text-slate-400 hover:text-white transition-colors">Hotels &amp; Resorts</Link></li>
+          <li><Link to="/collections" className="text-slate-400 hover:text-white transition-colors">Collections</Link></li>
+          <li><Link to="/about" className="text-secondary-fixed font-medium">About Us</Link></li>
+          <li><Link to="/contact" className="text-slate-400 hover:text-white transition-colors">Contact</Link></li>
+        </ul>
+      </div>
+      <div>
+        <h5 className="text-white font-serif-display text-xl mb-8">Legal</h5>
+        <ul className="space-y-4">
+          <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+          <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Wholesale Policy</a></li>
+          <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Global Logistics</a></li>
+        </ul>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
