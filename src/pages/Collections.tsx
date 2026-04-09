@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { ArrowRight, ChevronRight, Bookmark, Sparkles } from "lucide-react";
 
 const products = [
   { tag: "Signature", title: "Heritage Cotton Suite", desc: "800 Thread Count Egyptian cotton with sateen finish for ultimate softness.", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCuzwAx0clT8UiLYJEzEQZOq5ERyonPSTP2Xm-0Ws7mW2XhPBsP_tKarF7A5fHReVeXf5FmBpJMlNRiKAn1neGYD20EwiS1O61aS4dFIfmA5rqjVJiY8ieO5nScXonfcC94ehMuWFd9S6Ofk_0Ek1eLo6XiyPd9DKaR3iPm-fFnh7JeaCkkTwd8Rf8qGaYDw2MPapor6zkBSjqs2h6Rl49DlO5OthE4UOSddWM99t6Nr-VubEgjF8FBeC1_aW2If_oePoNVvqbC4Uv1", range: "Signature" },
@@ -27,13 +28,13 @@ const Collections = () => {
       });
 
   return (
-    <div className="bg-surface text-on-surface">
+    <div className="bg-white text-on-surface">
       <Navbar />
 
       <main className="pt-24">
-        {/* Hero Section */}
-        <section className="h-screen px-6 md:px-12 flex items-center overflow-hidden">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center w-full">
+        {/* Hero */}
+        <section className="h-screen flex items-center overflow-hidden bg-white">
+          <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div className="order-2 md:order-1">
               <span className="inline-block px-4 py-1.5 mb-4 text-[0.7rem] font-bold tracking-[0.2em] uppercase bg-primary-fixed text-primary rounded-full">Editorial Selection</span>
               <h1 className="font-headline text-5xl md:text-7xl mb-6 leading-[0.9] text-primary tracking-tight">Curation of Textile Excellence</h1>
@@ -41,18 +42,18 @@ const Collections = () => {
                 Crafted for the world's most distinguished properties, our collections define the tactile landscape of modern hospitality.
               </p>
               <div className="flex gap-4">
-                <button className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold">Explore Catalog</button>
+                <button className="bg-primary text-primary-foreground px-8 py-3 rounded-xl font-semibold">Explore Catalog</button>
                 <Link to="/about" className="border-b-2 border-primary text-primary font-bold px-4 py-3 flex items-center gap-2">
-                  Our Story <span className="material-symbols-outlined">arrow_forward</span>
+                  Our Story <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
             <div className="order-1 md:order-2 relative">
-              <div className="aspect-[4/5] max-h-[70vh] rounded-xl overflow-hidden shadow-2xl">
+              <div className="aspect-[4/5] max-h-[70vh] rounded-2xl overflow-hidden shadow-2xl">
                 <img alt="Premium white linens" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZIELRIUCqCxZCLAYSRjlchyJXZS7l24IUqjQWLMhRQnURhLEzfswWWU9rFp9yYSFga93RLuhenzKWaasNlN2u0oi93kwCAx50Tq2G4Yy5K4w7Ys1aHdfwYi4e2fNbxj5X5NuYUnX1M3qYlBzXRKcDdDIesc5ACujzeB77b4kkxN4nxZs93wGX4QMz_jEncTOCmycGNMTJA_03Vjy6RDIQRE0Fs_mqUsPc4IACtounpyQYAbp7ljlnV7oSqGaeXPcg8AnhWxKBF4Fa" />
               </div>
-              <div className="absolute -bottom-8 -left-8 hidden lg:block w-52 h-52 bg-secondary-fixed rounded-lg p-6 shadow-xl">
-                <span className="material-symbols-outlined text-3xl text-on-secondary-fixed mb-3">auto_awesome</span>
+              <div className="absolute -bottom-8 -left-8 hidden lg:block w-52 h-52 bg-secondary-fixed rounded-2xl p-6 shadow-xl">
+                <Sparkles className="w-8 h-8 text-on-secondary-fixed mb-3" />
                 <h3 className="font-headline text-xl text-on-secondary-fixed leading-tight">Mastering the Art of Sleep</h3>
               </div>
             </div>
@@ -60,8 +61,8 @@ const Collections = () => {
         </section>
 
         {/* Product Grid */}
-        <section className="min-h-screen px-6 md:px-12 py-16 bg-surface-container-low flex flex-col justify-center">
-          <div className="max-w-7xl mx-auto w-full">
+        <section className="min-h-screen py-16 bg-white flex flex-col justify-center">
+          <div className="site-container">
             <div className="mb-10">
               <span className="text-[0.7rem] font-medium tracking-[0.3em] uppercase text-on-surface-variant mb-3 block">Catalog</span>
               <h2 className="text-3xl md:text-4xl text-primary font-headline mb-3">Textiles for every need and budget</h2>
@@ -69,7 +70,7 @@ const Collections = () => {
             </div>
 
             {/* Filter Bar */}
-            <div className="flex flex-wrap gap-3 mb-10 border-b border-surface-container-highest pb-6">
+            <div className="flex flex-wrap gap-3 mb-10 border-b border-black/5 pb-6">
               {filters.map((f) => (
                 <button
                   key={f}
@@ -77,7 +78,7 @@ const Collections = () => {
                   className={`px-6 py-2.5 rounded-full font-medium text-sm transition-colors ${
                     activeFilter === f
                       ? "bg-primary text-primary-foreground"
-                      : "bg-surface-container-highest text-on-surface hover:bg-primary-fixed"
+                      : "bg-[#f0f0f0] text-on-surface hover:bg-[#e5e5e5]"
                   }`}
                 >
                   {f}
@@ -88,7 +89,7 @@ const Collections = () => {
             {/* Product Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProducts.map((product) => (
-                <div key={product.title} className="group bg-surface-container-lowest rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgba(28,27,27,0.06)]">
+                <div key={product.title} className="group bg-[#fafafa] border border-black/5 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg">
                   <div className="aspect-[4/3] overflow-hidden relative">
                     <img alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src={product.img} />
                     <div className="absolute top-4 left-4">
@@ -101,9 +102,9 @@ const Collections = () => {
                     <div className="flex justify-between items-center">
                       <button className="text-primary font-bold text-sm tracking-wide flex items-center gap-2 group/btn">
                         View Details
-                        <span className="material-symbols-outlined text-base group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+                        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </button>
-                      <span className="material-symbols-outlined text-on-surface-variant/30">bookmark</span>
+                      <Bookmark className="w-4 h-4 text-on-surface-variant/30" />
                     </div>
                   </div>
                 </div>
@@ -112,9 +113,9 @@ const Collections = () => {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="h-screen flex items-center px-6 md:px-12 bg-primary">
-          <div className="max-w-7xl mx-auto text-center w-full">
+        {/* CTA — full bleed */}
+        <section className="h-screen flex items-center bg-primary">
+          <div className="site-container text-center">
             <h2 className="text-white text-4xl md:text-6xl font-headline mb-6">Ready to elevate your property?</h2>
             <p className="text-primary-container-foreground text-lg mb-10 max-w-xl mx-auto font-light">Join the ranks of elite hospitality providers who trust Hotel Center for their textile needs.</p>
             <Link to="/quote" className="inline-block bg-secondary-fixed text-on-secondary-fixed px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Request a Custom Proposal</Link>

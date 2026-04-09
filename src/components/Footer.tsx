@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0a0a1a] w-full py-20 px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 rounded-t-[32px] mt-20">
+    <footer className="bg-[#0a0a1a] w-full py-20 rounded-t-[32px] mt-20">
+      <div className="site-container grid grid-cols-1 md:grid-cols-4 gap-12">
       <div className="md:col-span-2">
         <span className="text-3xl font-serif-display text-white mb-6 block">HOTEL CENTER</span>
         <p className="text-slate-400 max-w-sm text-base">
@@ -29,6 +30,7 @@ const Footer = () => {
           <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Wholesale Policy</a></li>
           <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Global Logistics</a></li>
         </ul>
+      </div>
       </div>
     </footer>
   );
