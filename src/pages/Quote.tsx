@@ -1,16 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
 import {
   ChevronDown,
   Send,
-  Headphones,
-  Clock,
-  CreditCard,
-  ShieldCheck,
-  MessageCircle,
-  Globe,
-  Award,
-  Lock,
 } from "lucide-react";
 
 const Quote = () => {
@@ -20,121 +13,141 @@ const Quote = () => {
 
       <main>
         {/* Hero */}
-        <header className="h-screen flex flex-col items-center justify-center text-center bg-[#004AAD]">
+        <section className="min-h-[90vh] flex flex-col items-center justify-center text-center bg-[#004AAD] py-20">
           <div className="site-container">
-            <h1 className="font-headline text-5xl md:text-7xl text-white tracking-tight mb-6">Request a Custom Quote</h1>
-            <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed font-light">
+            <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-6 block">
+              Custom Proposal
+            </ScrollTextEffect>
+            <ScrollTextEffect per="word" preset="blur" as="h1" className="text-5xl md:text-7xl font-serif-display text-white mb-6 tracking-tight">
+              Request a Custom Quote
+            </ScrollTextEffect>
+            <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="max-w-2xl mx-auto text-base md:text-lg text-white/70 font-light leading-relaxed">
               Elevate your guest experience with bespoke textile solutions. Our concierge team is ready to curate a premium selection tailored to your property's unique aesthetic.
-            </p>
+            </ScrollTextEffect>
             <div className="mt-10 animate-bounce">
-              <ChevronDown className="w-8 h-8 text-white mx-auto" />
+              <ChevronDown className="w-8 h-8 text-white/60 mx-auto" />
             </div>
-          </div>
-        </header>
-
-        {/* Form & Info */}
-        <section className="min-h-screen flex items-center py-16 bg-[#004AAD]">
-          <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left: Form */}
-            <div className="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-10 hover:bg-white/10 transition-colors">
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Full Name</label>
-                    <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white placeholder:text-white/30 transition-all text-sm outline-none" placeholder="Julianne Moore" type="text" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Email Address</label>
-                    <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white placeholder:text-white/30 transition-all text-sm outline-none" placeholder="concierge@hotelcenter.pt" type="email" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Organization Name</label>
-                    <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white placeholder:text-white/30 transition-all text-sm outline-none" placeholder="Grand Belvedere Group" type="text" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Project Type</label>
-                    <select className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white/70 transition-all text-sm outline-none cursor-pointer">
-                      <option className="bg-[#004AAD]">Luxury Hotel</option>
-                      <option className="bg-[#004AAD]">Boutique Resort</option>
-                      <option className="bg-[#004AAD]">Serviced Living</option>
-                      <option className="bg-[#004AAD]">Private Villa</option>
-                      <option className="bg-[#004AAD]">Cruise Liners</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Expected Quantity</label>
-                  <input className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white placeholder:text-white/30 transition-all text-sm outline-none" placeholder="e.g., 500 sets for standard king suites" type="text" />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-white font-bold px-1">Message &amp; Specifications</label>
-                  <textarea className="w-full bg-white/10 border border-white/10 rounded-xl px-5 py-3 focus:ring-2 focus:ring-[#06DB9A]/20 text-white placeholder:text-white/30 transition-all text-sm resize-none outline-none" placeholder="Tell us about your thread count preferences, color palettes, or specific material requirements..." rows={4}></textarea>
-                </div>
-                <button className="w-full bg-[#06DB9A] text-[#004AAD] font-bold py-4 rounded-xl text-base hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-3 shadow-lg shadow-[#06DB9A]/10" type="submit">
-                  Submit Request
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
-            </div>
-
-            {/* Right: Concierge */}
-            <aside className="lg:col-span-5 space-y-6">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <Headphones className="w-20 h-20 text-white" />
-                </div>
-                <h3 className="font-headline text-2xl text-white mb-6">Quote Concierge</h3>
-                <div className="space-y-6">
-                  {[
-                    { icon: <Clock className="w-5 h-5" />, title: "Guaranteed Response", desc: "Formal proposal within 24 business hours.", iconClass: "text-white", bgClass: "bg-[#06DB9A]/10" },
-                    { icon: <CreditCard className="w-5 h-5" />, title: "Wholesale Tier Pricing", desc: "Exclusive discounts for high-volume orders.", iconClass: "text-white", bgClass: "bg-white/10" },
-                    { icon: <ShieldCheck className="w-5 h-5" />, title: "Premium Support", desc: "Dedicated account management throughout your project.", iconClass: "text-white", bgClass: "bg-[#06DB9A]/10" },
-                  ].map((item) => (
-                    <div key={item.title} className="flex gap-3">
-                      <div className={`${item.bgClass} p-2.5 rounded-full h-fit ${item.iconClass}`}>
-                        {item.icon}
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-white text-sm mb-0.5">{item.title}</h4>
-                        <p className="text-white/70 text-sm leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <hr className="my-6 border-white/10" />
-                <div className="space-y-3">
-                  <p className="text-white/60 text-sm text-center">Need an immediate answer?</p>
-                  <button className="w-full flex items-center justify-center gap-3 bg-[#06DB9A] text-[#004AAD] font-bold py-3 px-6 rounded-full hover:opacity-90 transition-all text-sm">
-                    <MessageCircle className="w-4 h-4" />
-                    Chat on WhatsApp
-                  </button>
-                </div>
-              </div>
-              <div className="rounded-2xl overflow-hidden h-48 shadow-lg group border border-white/10">
-                <img alt="Luxury Bedding" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB31GYooE0aJPj6SeEpv8xL55Vk3FWHE_AHgh-YKME-_B46EJfYihgv63vs8QdlDxmyBBWagKyz8LGUiQOWJEvTmsczOJ8Z4HL6dC9qWaYaHLL92syaJ7PSRz_Hkk3-bFpqptXLwQd7B2D1IAPefA5gDRQUN1n6NvC_Nt8owlVN62cDEzTbew_oDJD1db4eKXQeGHP5I2s4tkReRlSQt9UvXp5CvLAQI5s-Mffz8E8yMC4TkbMV-PjpagBpvDmTLh5LuiSTsbUi3iQ5" />
-              </div>
-            </aside>
           </div>
         </section>
 
-        {/* Trust Strip */}
-        <section className="h-screen flex items-center bg-[#004AAD]">
-          <div className="site-container">
-            <div className="bg-white/5 border border-white/10 rounded-2xl py-10 px-8">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-                {[
-                  { icon: <Globe className="w-8 h-8" />, title: "Global Shipping", desc: "Seamless logistics to over 140 countries with duty-inclusive delivery." },
-                  { icon: <Award className="w-8 h-8" />, title: "Quality Guarantee", desc: "Rigorous Swiss-standard quality audits before dispatch." },
-                  { icon: <Lock className="w-8 h-8" />, title: "Secure B2B Transactions", desc: "End-to-end encrypted financial workflows." },
-                ].map((item) => (
-                  <div key={item.title} className="space-y-3">
-                    <div className="text-white flex justify-center">{item.icon}</div>
-                    <h5 className="font-bold uppercase tracking-widest text-white text-xs font-serif-display">{item.title}</h5>
-                    <p className="text-white/70 text-sm px-4">{item.desc}</p>
+        {/* Quote Form Section - 50/50 Split with White Background */}
+        <section className="h-screen flex items-center py-12 bg-[#004AAD]">
+          <div className="site-container h-full flex items-center">
+            {/* White Container with Rounded Corners */}
+            <div className="bg-white rounded-[20px] overflow-hidden shadow-2xl w-full max-h-[85vh]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
+                
+                {/* Left Side - Image Area (50%) */}
+                <div className="relative h-[300px] lg:h-full">
+                  <img 
+                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1200&q=80" 
+                    alt="Luxury hotel textiles" 
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Subtle overlay for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#004AAD]/10 to-transparent" />
+                </div>
+
+                {/* Right Side - Quote Form (50%) */}
+                <div className="flex items-center justify-center p-8 lg:p-12 overflow-y-auto">
+                  <div className="w-full max-w-lg">
+                    <div className="mb-6">
+                      <h2 className="font-serif-display text-2xl md:text-3xl text-[#004AAD] mb-2">
+                        Get Your Custom Proposal
+                      </h2>
+                      <p className="text-gray-600 text-xs leading-relaxed">
+                        Share your requirements and receive a detailed quote within 24 hours.
+                      </p>
+                    </div>
+
+                    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                      {/* Name & Email */}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <label className="block text-xs font-bold text-gray-700">
+                            Full Name
+                          </label>
+                          <input 
+                            type="text" 
+                            placeholder="Julianne Moore"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="block text-xs font-bold text-gray-700">
+                            Email
+                          </label>
+                          <input 
+                            type="email" 
+                            placeholder="your@email.com"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Organization & Project Type */}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <label className="block text-xs font-bold text-gray-700">
+                            Organization
+                          </label>
+                          <input 
+                            type="text" 
+                            placeholder="Grand Belvedere"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="block text-xs font-bold text-gray-700">
+                            Project Type
+                          </label>
+                          <select className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm cursor-pointer">
+                            <option>Luxury Hotel</option>
+                            <option>Boutique Resort</option>
+                            <option>Serviced Living</option>
+                            <option>Private Villa</option>
+                            <option>Cruise Liners</option>
+                            <option>Other</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      {/* Expected Quantity */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-gray-700">
+                          Expected Quantity
+                        </label>
+                        <input 
+                          type="text" 
+                          placeholder="e.g., 500 sets for standard king suites"
+                          className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
+                        />
+                      </div>
+
+                      {/* Message & Specifications */}
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-gray-700">
+                          Message & Specifications
+                        </label>
+                        <textarea 
+                          rows={3}
+                          placeholder="Tell us about your thread count preferences, color palettes, or specific material requirements..."
+                          className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all resize-none text-sm"
+                        ></textarea>
+                      </div>
+
+                      {/* Submit Button */}
+                      <button 
+                        type="submit"
+                        className="group w-full bg-[#004AAD] text-white px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-wider hover:bg-[#003a8c] transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl mt-6"
+                      >
+                        Submit Request
+                        <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </button>
+                    </form>
                   </div>
-                ))}
+                </div>
+
               </div>
             </div>
           </div>

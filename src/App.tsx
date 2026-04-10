@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PageWrapper from "@/components/PageWrapper";
 import Navbar from "@/components/Navbar";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
 import Collections from "./pages/Collections.tsx";
@@ -25,6 +26,7 @@ const App = () => (
         <ScrollToTop />
         <Navbar />
         <WhatsAppButton />
+        <MobileBottomNav />
         <PageWrapper>
           <Routes>
             <Route path="/" element={<Index />} />

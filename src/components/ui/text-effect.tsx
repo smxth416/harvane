@@ -33,7 +33,7 @@ const defaultStaggerTimes: Record<'char' | 'word' | 'line', number> = {
 };
 
 const defaultContainerVariants: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -60,41 +60,41 @@ const presetVariants: Record<
   blur: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: 'blur(12px)' },
-      visible: { opacity: 1, filter: 'blur(0px)', transition: { duration: 0.2 } },
+      hidden: { opacity: 0, filter: 'blur(12px)', willChange: 'opacity, filter' },
+      visible: { opacity: 1, filter: 'blur(0px)', transition: { duration: 0.2 }, willChange: 'auto' },
       exit: { opacity: 0, filter: 'blur(12px)' },
     },
   },
   shake: {
     container: defaultContainerVariants,
     item: {
-      hidden: { x: 0 },
-      visible: { x: [-5, 5, -5, 5, 0], transition: { duration: 0.5 } },
-      exit: { x: 0 },
+      hidden: { x: 0, opacity: 1 },
+      visible: { x: [-5, 5, -5, 5, 0], opacity: 1, transition: { duration: 0.5 } },
+      exit: { x: 0, opacity: 1 },
     },
   },
   scale: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, scale: 0 },
-      visible: { opacity: 1, scale: 1 },
-      exit: { opacity: 0, scale: 0 },
+      hidden: { opacity: 0, scale: 0.8, willChange: 'opacity, transform' },
+      visible: { opacity: 1, scale: 1, transition: { duration: 0.2 }, willChange: 'auto' },
+      exit: { opacity: 0, scale: 0.8 },
     },
   },
   fade: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { duration: 0.2 } },
+      hidden: { opacity: 0, willChange: 'opacity' },
+      visible: { opacity: 1, transition: { duration: 0.2 }, willChange: 'auto' },
       exit: { opacity: 0 },
     },
   },
   slide: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, y: 20 },
-      visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-      exit: { opacity: 0, y: 20 },
+      hidden: { opacity: 0, y: 10, willChange: 'opacity, transform' },
+      visible: { opacity: 1, y: 0, transition: { duration: 0.3 }, willChange: 'auto' },
+      exit: { opacity: 0, y: 10 },
     },
   },
 };

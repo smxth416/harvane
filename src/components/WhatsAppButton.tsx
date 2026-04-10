@@ -39,7 +39,7 @@ const WhatsAppButton = () => {
           href="https://wa.me/3519558011107"
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-8 right-8 z-[9999] w-14 h-14 flex items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-[40px] text-[#06DB9A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_32px_rgba(0,0,0,0.3)] hover:bg-white/[0.12] hover:border-white/30 transition-all group"
+          className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-[40px] text-[#06DB9A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_32px_rgba(0,0,0,0.3)] hover:bg-white/[0.12] hover:border-white/30 transition-all group"
           aria-label="Contact us on WhatsApp"
         >
       <WhatsAppIcon className="w-8 h-8 group-hover:rotate-12 transition-transform" />

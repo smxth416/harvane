@@ -30,7 +30,7 @@ export function ScrollTextEffect({
       },
       {
         threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px',
+        rootMargin: '0px 0px -50px 0px',
       }
     );
 
@@ -46,7 +46,7 @@ export function ScrollTextEffect({
   }, []);
 
   return (
-    <div ref={ref}>
+    <div ref={ref} style={{ minHeight: 'fit-content', display: 'contents' }}>
       <TextEffect
         per={per}
         as={as}

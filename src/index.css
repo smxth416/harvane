@@ -83,6 +83,13 @@
     font-family: 'Manrope', sans-serif;
   }
 
+  /* Add padding for mobile bottom nav */
+  @media (max-width: 1023px) {
+    body {
+      padding-bottom: 100px;
+    }
+  }
+
   .page-transition {
     animation: pageFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
@@ -99,6 +106,17 @@
       transform: scale(1);
       filter: blur(0);
     }
+  }
+
+  /* Prevent layout shift during text animations */
+  section {
+    min-height: fit-content;
+    contain: layout;
+  }
+
+  /* Ensure text animation containers maintain space */
+  [class*="ScrollTextEffect"] {
+    min-height: 1em;
   }
 }
 
@@ -142,6 +160,16 @@
   .text-8xl {
     font-family: 'Canva Sans Bold', sans-serif !important;
     font-weight: 700 !important;
+  }
+
+  /* Optimize animations for better performance */
+  .motion-safe {
+    will-change: transform, opacity;
+  }
+
+  /* Prevent layout shift during animations */
+  [data-motion-component] {
+    min-height: fit-content;
   }
 
   .animate-whatsapp-blink {
