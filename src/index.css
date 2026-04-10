@@ -13,53 +13,53 @@
 
 @layer base {
   :root {
-    --background: 30 33% 98%;
-    --foreground: 0 3% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 3% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 3% 11%;
-    --primary: 214 100% 34%;
-    --primary-foreground: 0 0% 100%;
+    --background: 214 100% 34%; /* #004AAD */
+    --foreground: 0 0% 100%;
+    --card: 214 100% 30%;
+    --card-foreground: 0 0% 100%;
+    --popover: 214 100% 34%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 157 100% 44%; /* #06DB9A */
+    --primary-foreground: 214 100% 10%;
     --primary-container: 214 100% 34%;
-    --primary-container-foreground: 220 56% 83%;
+    --primary-container-foreground: 0 0% 100%;
     --secondary: 157 100% 21%;
     --secondary-foreground: 0 0% 100%;
     --secondary-container: 157 96% 64%;
     --secondary-container-foreground: 157 100% 24%;
     --tertiary: 16 100% 20%;
     --tertiary-foreground: 0 0% 100%;
-    --muted: 30 14% 95%;
-    --muted-foreground: 229 11% 29%;
-    --accent: 30 14% 95%;
-    --accent-foreground: 229 11% 29%;
+    --muted: 214 100% 25%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 214 100% 40%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 214 100% 34%;
+    --border: 214 100% 45%;
+    --input: 214 100% 45%;
+    --ring: 157 100% 44%;
     --radius: 1rem;
 
-    /* Material Design 3 surface tokens */
-    --surface: 30 33% 98%;
-    --surface-dim: 0 2% 86%;
-    --surface-bright: 30 33% 98%;
-    --surface-container-lowest: 0 0% 100%;
-    --surface-container-low: 20 10% 96%;
-    --surface-container: 20 7% 94%;
-    --surface-container-high: 20 7% 91%;
-    --surface-container-highest: 20 5% 89%;
-    --on-surface: 0 3% 11%;
-    --on-surface-variant: 228 10% 29%;
-    --outline: 228 6% 49%;
-    --outline-variant: 225 13% 80%;
-    --primary-fixed: 226 100% 93%;
-    --primary-fixed-dim: 222 100% 84%;
-    --secondary-fixed: 158 98% 75%;
+    /* Material Design 3 surface tokens (Dark Mode) */
+    --surface: 214 100% 34%;
+    --surface-dim: 214 100% 25%;
+    --surface-bright: 214 100% 40%;
+    --surface-container-lowest: 214 100% 15%;
+    --surface-container-low: 214 100% 28%;
+    --surface-container: 214 100% 34%;
+    --surface-container-high: 214 100% 38%;
+    --surface-container-highest: 214 100% 42%;
+    --on-surface: 0 0% 100%;
+    --on-surface-variant: 214 20% 80%;
+    --outline: 214 30% 60%;
+    --outline-variant: 214 30% 40%;
+    --primary-fixed: 157 100% 90%;
+    --primary-fixed-dim: 157 100% 80%;
+    --secondary-fixed: 157 98% 75%;
     --secondary-fixed-dim: 163 77% 50%;
     --on-secondary-fixed: 160 100% 7%;
     --on-secondary-fixed-variant: 160 100% 16%;
-    --inverse-surface: 0 1% 19%;
+    --inverse-surface: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -72,55 +72,44 @@
   }
 }
 
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    background-color: #004AAD;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .page-transition {
+    animation: pageFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes pageFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(1.02);
+      filter: blur(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
+}
+
 @layer components {
   .site-container {
     @apply w-full max-w-6xl mx-auto px-6 md:px-10;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
 
-  .page-transition {
-    animation: pageFadeIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-
-  @keyframes pageFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Global site container — consistent horizontal spacing on every page */
-  .site-container {
-    width: 100%;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-
-  @media (min-width: 768px) {
-    .site-container {
-      padding-left: 4rem;
-      padding-right: 4rem;
-    }
-  }
-
-  body {
-    @apply bg-background text-foreground antialiased overflow-x-hidden;
-    font-family: 'Manrope', sans-serif;
-  }
-
+@layer utilities {
   .font-serif-display {
     font-family: 'Canva Sans Bold', sans-serif !important;
     font-weight: 700 !important;
@@ -141,7 +130,16 @@
     font-weight: 700 !important;
   }
 
-  h1, h2, h3, h4, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl {
+  h1,
+  h2,
+  h3,
+  h4,
+  .text-3xl,
+  .text-4xl,
+  .text-5xl,
+  .text-6xl,
+  .text-7xl,
+  .text-8xl {
     font-family: 'Canva Sans Bold', sans-serif !important;
     font-weight: 700 !important;
   }
@@ -151,9 +149,20 @@
   }
 
   @keyframes whatsapp-blink {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 219, 154, 0.7); }
-    50% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(6, 219, 154, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 219, 154, 0); }
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(6, 219, 154, 0.7);
+    }
+
+    50% {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 20px rgba(6, 219, 154, 0);
+    }
+
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(6, 219, 154, 0);
+    }
   }
 
   .material-symbols-outlined {
@@ -278,7 +287,7 @@
   grid-row: span 1;
 }
 
-.bento-carts {
+.bento-healthcare {
   grid-column: span 4;
   grid-row: span 1;
   flex-direction: row;
@@ -286,17 +295,19 @@
   padding: 0 clamp(16px, 3vw, 40px);
 }
 
-.bento-carts .bento-content {
+.bento-healthcare .bento-content {
   flex: 0 0 35%;
   margin-top: 0;
 }
 
-.bento-carts .bento-visual {
+.bento-healthcare .bento-visual {
   position: relative;
   flex: 1;
   height: 100%;
   background: transparent;
-  justify-content: flex-end;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Animations */
@@ -466,42 +477,38 @@
   }
 }
 
-.cart-assembly {
-  animation: roll 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.healthcare-icon {
+  animation: healthcare-float 6s ease-in-out infinite;
 }
 
-.cart-wheel {
-  animation: spin 8s linear infinite;
-  transform-origin: center;
-  transform-box: fill-box;
+.medical-cross {
+  animation: medical-pulse 2s ease-in-out infinite;
+  transform-origin: 50% -5px;
 }
 
-@keyframes roll {
-
-  0%,
-  10% {
-    transform: translateX(0);
-  }
-
-  45%,
-  55% {
-    transform: translateX(280px);
-  }
-
-  90%,
-  100% {
-    transform: translateX(0);
-  }
+.scan-beam {
+  animation: hygiene-scan 4s linear infinite;
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
+.scan-line {
+  animation: hygiene-scan 4s linear infinite;
+}
 
-  100% {
-    transform: rotate(1080deg);
-  }
+@keyframes healthcare-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes medical-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+@keyframes hygiene-scan {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(500%); opacity: 0; }
 }
 
 /* Mobile Responsive */
@@ -533,19 +540,478 @@
     border-radius: 28px 28px 0 0;
   }
 
-  .bento-carts {
+  .bento-healthcare {
     flex-direction: column;
     padding: 32px;
     text-align: center;
   }
 
-  .bento-carts .bento-content {
+  .bento-healthcare .bento-content {
     flex: auto;
     margin-bottom: 20px;
   }
 
-  .bento-carts .bento-visual {
+  .bento-healthcare .bento-visual {
     justify-content: center;
     height: 140px;
   }
+}
+
+/* --- Product Ranges Brand Button --- */
+.fancy-brand-btn {
+  --brand-blue: #004AAD;
+  --border_radius: 9999px;
+  --transtion: 0.3s ease-in-out;
+  --offset: 2px;
+
+  cursor: pointer;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  transform-origin: center;
+
+  padding: 1rem 2rem;
+  background-color: transparent;
+
+  border: none;
+  border-radius: var(--border_radius);
+  transform: scale(calc(1 + (var(--active, 0) * 0.1)));
+
+  transition: transform var(--transtion);
+  width: 100%;
+}
+
+.fancy-brand-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  height: 100%;
+  background-color: var(--brand-blue);
+
+  border-radius: var(--border_radius);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    0 8px 32px -5px rgba(0, 74, 173, 0.2);
+
+  transition: all var(--transtion);
+  z-index: 0;
+}
+
+.fancy-brand-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(at 51% 89%,
+      rgba(255, 255, 255, 0.313) 0px,
+      transparent 50%);
+
+  opacity: var(--active, 0);
+  border-radius: var(--border_radius);
+  transition: opacity var(--transtion);
+  z-index: 2;
+}
+
+.fancy-brand-btn:is(:hover, :focus-visible) {
+  --active: 1;
+}
+
+.fancy-brand-btn:active {
+  transform: scale(1);
+}
+
+.fancy-brand-btn .dots_border {
+  --size_border: calc(100% + 2px);
+
+  overflow: hidden;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: var(--size_border);
+  height: var(--size_border);
+  background-color: transparent;
+
+  border-radius: var(--border_radius);
+  z-index: -10;
+}
+
+.fancy-brand-btn .dots_border::before {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: left;
+  transform: rotate(0deg);
+
+  width: 100%;
+  height: 2rem;
+  background-color: white;
+
+  mask: linear-gradient(transparent 0%, white 120%);
+  -webkit-mask: linear-gradient(transparent 0%, white 120%);
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fancy-brand-btn .sparkle {
+  position: relative;
+  z-index: 10;
+
+  width: 1.75rem;
+}
+
+.fancy-brand-btn .sparkle .path {
+  fill: currentColor;
+  stroke: currentColor;
+
+  transform-origin: center;
+
+  color: hsl(0, 0%, 100%);
+}
+
+.fancy-brand-btn:is(:hover, :focus) .sparkle .path {
+  animation: path 1.5s linear 0.5s infinite;
+}
+
+.fancy-brand-btn .sparkle .path:nth-child(1) {
+  --scale_path_1: 1.2;
+}
+
+.fancy-brand-btn .sparkle .path:nth-child(2) {
+  --scale_path_2: 1.2;
+}
+
+.fancy-brand-btn .sparkle .path:nth-child(3) {
+  --scale_path_3: 1.2;
+}
+
+@keyframes path {
+
+  0%,
+  34%,
+  71%,
+  100% {
+    transform: scale(1);
+  }
+
+  17% {
+    transform: scale(var(--scale_path_1, 1));
+  }
+
+  49% {
+    transform: scale(var(--scale_path_2, 1));
+  }
+
+  83% {
+    transform: scale(var(--scale_path_3, 1));
+  }
+}
+
+.fancy-brand-btn .text_button {
+  position: relative;
+  z-index: 10;
+
+  background-image: linear-gradient(90deg,
+      hsla(0 0% 100% / 1) 0%,
+      hsla(0 0% 100% / var(--active, 0)) 120%);
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: transparent;
+}/* --- Explore Bookmark Button (Perfected) --- */
+.explore-btn {
+  width: 140px;
+  height: 48px;
+  border-radius: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #004AAD;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  padding: 0 4px;
+}
+
+.explore-icon-container {
+  width: 40px;
+  height: 40px;
+  background-color: #06DB9A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  position: absolute;
+  left: 4px;
+}
+
+.explore-icon {
+  width: 22px;
+  height: 22px;
+  fill: #004AAD;
+  transition: transform 0.5s ease;
+}
+
+.compass-animated {
+  color: #004AAD;
+  transform: rotate(-45deg);
+}
+
+.compass-needle {
+  transform-origin: center;
+  /* Achieving the dual color needle effect */
+  fill: url(#needleGradient);
+}
+
+.explore-btn:hover .compass-needle {
+  animation: compass-spin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes compass-spin {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+
+.explore-text {
+  width: 100%;
+  padding-left: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.explore-btn:hover {
+  background-color: #003a8c;
+  box-shadow: 0 10px 25px rgba(0, 74, 173, 0.25);
+}
+
+.explore-btn:hover .explore-icon-container {
+  width: calc(100% - 8px);
+  border-radius: 40px;
+}
+
+.explore-btn:hover .explore-icon {
+  transform: scale(1.1);
+}
+
+.explore-btn:hover .explore-text {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* --- Quote Bookmark Button (Mirrored / Right-to-Left) --- */
+.quote-btn {
+  width: 180px;
+  height: 48px;
+  border-radius: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #004AAD;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  padding: 0 4px;
+}
+
+/* Small Variant for Header */
+.quote-btn-sm {
+  width: 125px;
+  height: 42px;
+  border-radius: 42px;
+}
+
+.quote-icon-container {
+  width: 40px;
+  height: 40px;
+  background-color: #06DB9A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  position: absolute;
+  right: 4px;
+}
+
+.quote-btn-sm .quote-icon-container {
+  width: 34px;
+  height: 34px;
+}
+
+.quote-icon {
+  width: 18px;
+  height: 18px;
+  fill: #004AAD;
+  transition: transform 0.5s ease;
+}
+
+.quote-btn-sm .quote-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.quote-text {
+  width: 100%;
+  padding-right: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.quote-btn-sm .quote-text {
+  padding-right: 32px;
+  font-size: 9px;
+}
+
+.quote-btn:hover {
+  background-color: #003a8c;
+  box-shadow: 0 10px 25px rgba(0, 74, 173, 0.25);
+}
+
+.quote-btn:hover .quote-icon-container {
+  width: calc(100% - 8px);
+  border-radius: 40px;
+}
+
+.quote-btn:hover .quote-icon {
+  transform: scale(1.1);
+}
+
+.quote-btn:hover .quote-text {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+
+.explore-btn:active {
+  transform: scale(0.96);
+}
+
+/* --- Contact Button (mirrors Explore, white bg / blue fg) --- */
+.contact-btn {
+  width: 155px;
+  height: 48px;
+  border-radius: 48px;
+  border: 1px solid rgba(0, 74, 173, 0.15);
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  padding: 0 4px;
+}
+
+.contact-icon-container {
+  width: 40px;
+  height: 40px;
+  background-color: #004AAD;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  position: absolute;
+  left: 4px;
+}
+
+.contact-icon {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+  transition: transform 0.5s ease;
+}
+
+.contact-text {
+  width: 100%;
+  padding-left: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #004AAD;
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.contact-btn:hover {
+  background-color: #f0f4ff;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+.contact-btn:hover .contact-icon-container {
+  width: calc(100% - 8px);
+  border-radius: 40px;
+}
+
+.contact-btn:hover .contact-icon {
+  transform: scale(1.1);
+}
+
+.contact-btn:hover .contact-text {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.contact-btn:active {
+  transform: scale(0.96);
 }

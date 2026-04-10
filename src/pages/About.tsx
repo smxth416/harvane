@@ -1,120 +1,177 @@
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
 import {
-  Compass,
-  Factory,
-  Package,
-  Leaf,
-  Star,
+  Building2,
+  Sparkles,
+  Award,
   Globe,
-  MessageCircle,
+  Heart,
+  Shield,
+  Leaf,
+  TrendingUp,
+  Users,
   Mail,
+  Calendar,
+  Rocket,
+  Target,
 } from "lucide-react";
 
+// WhatsApp SVG icon
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  );
+}
+
 const About = () => {
+  const timelineData = [
+    {
+      year: "1984",
+      title: "Foundation",
+      description: "Hotel Center was established in Lisbon, Portugal, with a vision to revolutionize hospitality textiles across Europe.",
+      icon: <Building2 className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+    {
+      year: "1995",
+      title: "European Expansion",
+      description: "Expanded operations to serve luxury hotels across Spain, France, and Italy, establishing our reputation for quality.",
+      icon: <Globe className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+    {
+      year: "2005",
+      title: "Innovation Award",
+      description: "Received the European Textile Innovation Award for our sustainable manufacturing processes and eco-friendly materials.",
+      icon: <Award className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+    {
+      year: "2012",
+      title: "Global Network",
+      description: "Launched our global logistics hub, enabling 24-48 hour delivery across Europe and partnerships with 500+ properties.",
+      icon: <Rocket className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+    {
+      year: "2018",
+      title: "Premium Collections",
+      description: "Introduced our three-tier product range: Economy, Intermediate, and Premium, catering to every hospitality segment.",
+      icon: <Sparkles className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+    {
+      year: "2024",
+      title: "Future Forward",
+      description: "Committed to 100% sustainable sourcing and carbon-neutral operations, leading the industry into a greener future.",
+      icon: <Target className="w-6 h-6" />,
+      color: "#06DB9A",
+    },
+  ];
+
   return (
     <div className="bg-[#004AAD] text-white">
-      <Navbar />
-
       <main>
-        {/* Hero */}
-        <section className="h-screen flex flex-col items-center justify-center text-center bg-[#004AAD]">
-          <div className="site-container">
-            <h1 className="font-serif-display text-5xl md:text-8xl text-white tracking-tight leading-tight">Heritage in Every Thread</h1>
-            <p className="mt-6 text-white/80 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
+        {/* Hero Section */}
+        <section className="min-h-[90vh] flex flex-col items-center justify-center text-center bg-[#004AAD] relative overflow-hidden py-20">
+          {/* Subtle background pattern */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+          
+          <div className="site-container relative z-10">
+            <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-6 block">
+              About Hotel Center
+            </ScrollTextEffect>
+            <ScrollTextEffect per="word" preset="blur" as="h1" className="font-serif-display text-5xl md:text-7xl text-white tracking-tight leading-[1.1] mb-6">
+              Heritage in Every Thread
+            </ScrollTextEffect>
+            <ScrollTextEffect per="word" preset="slide" delay={0.3} as="p" className="text-white/70 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed">
               Defining the atmosphere of the world's most prestigious interiors through bespoke textile engineering and timeless European craftsmanship.
-            </p>
+            </ScrollTextEffect>
           </div>
         </section>
 
-        {/* Company Overview */}
-        <section className="h-screen flex items-center bg-[#004AAD]">
-          <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <span className="uppercase tracking-widest text-white font-bold text-xs">The Narrative</span>
-              <h2 className="font-serif-display text-3xl md:text-4xl text-white leading-snug">European Craftsmanship, Global Standard.</h2>
-              <p className="text-white/80 leading-relaxed text-base">
-                Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.
-              </p>
-              <p className="text-white/80 leading-relaxed text-base">
-                We don't just supply linens; we curate the tactile environment that stays with your guests long after they check out.
-              </p>
-            </div>
-            <div className="relative group h-[400px] overflow-hidden rounded-xl">
-              <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Premium white cotton fabric" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2NaUsFokuBHDsi6o-9Oi3lvx60SOy75ej00cjGkXZioCwPkFYoHIp2O8GVt7DQjVYgjCU1oPyV2S4Z0PGhJS2d6hGWQdt7WhMKkqZtwqiwtA4fxSBDt-1ap6skJRm7THaMem08mkLv0RHwQRbbecpiGscN8PzPeqKXy7tx36sDjXTEe6ykOpUFKItvqsOhgLk_ac-ovvh1S2g4-AKSf3qgXuhbNW2y6x_4W39t7ckoPnNz3iPrHL3gb4E_I9cw5Wr5oVev45LlBWW" />
-            </div>
-          </div>
-        </section>
-
-        {/* Bento Metrics */}
-        <section className="h-screen flex items-center bg-[#004AAD]">
-          <div className="site-container grid grid-cols-1 md:grid-cols-4 gap-5">
-            <div className="bg-white/10 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-white font-bold text-3xl font-serif-display">40 Years</span>
-              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Years of Excellence</p>
-            </div>
-            <div className="bg-[#06DB9A] p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-[#004AAD] font-bold text-3xl font-serif-display">500+</span>
-              <p className="text-[#004AAD]/80 font-medium text-xs uppercase tracking-wider">Luxury Hotel Partnerships</p>
-            </div>
-            <div className="bg-[#06DB9A]/10 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-white font-bold text-3xl font-serif-display">Global</span>
-              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Supply Logistics Network</p>
-            </div>
-            <div className="bg-white/5 p-8 rounded-xl flex flex-col justify-between h-48">
-              <span className="text-white font-bold text-3xl font-serif-display">100%</span>
-              <p className="text-white/80 font-medium text-xs uppercase tracking-wider">Ethically Sourced Fibers</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Sectors Served */}
-        <section className="h-screen flex flex-col justify-center bg-[#004AAD]">
+        {/* Company Story Section */}
+        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
           <div className="site-container">
-            <div className="mb-10 text-center md:text-left">
-              <span className="uppercase tracking-widest text-white font-bold text-xs">Specializations</span>
-              <h2 className="font-serif-display text-4xl mt-3 text-white">Tailored for Every Space</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAhQuGk1scWpQwD4nCxaNOyDbNvTD66clGRRqKCva9CO0IEg-n0FTIxZkPOGInxHTs6nN3936huUEuNLoG-8ncb20-ZK8J4TI7AG-FDao_7ufgGQ1v6Ouxc05XtCz9fojudtc3afqzhhTCWIgvJBfj_GH1QH1iqRZ5JjhSpUJkLlCjBcTYfFM8aHkWWJDHM-8_8Mp_66NTtKfvJbXBlJPO5cBG7PekWvErLF5tYHrFfsUd5y2QOmwJ7KKDoMaUJt3OEU9BQtgOHB0VA", title: "Luxury Resorts", desc: "Indulgent textures designed for high-end leisure environments." },
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD8Pqg5ZU8cnT0zdH09Ga44QNPeH2jxS4tX03qplUEd1sfahBtrV2xGBsn8oGDY02yd_jVWY9LPYQK56cRwkT6vcsc0iPRuhJiNvqV8mmTAVQCh7kTCrin5_DB-xmRwD6nrtfCAsVLfiFx_brT_SEwGqqy9kgD-HDbmnJUn64T_j8zztzd652W_RFhldT9lX9XNHROgEbMFzkg8_XtCRe4BOUMILnswvA8SOC9G3ikiRUCmF_DGRoNarMKcnQOOQ22-uFH0nedLYfyV", title: "Boutique Stays", desc: "Bespoke textile identities reflecting brand philosophies." },
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA_QyKf6bKIDBurc0UIAQgafKhaY4-k9j76kIn-KTfUwIwhRTNjZzifbbpBnoKNti8H48BJgdZDAZonh5HT7PXkQ4DgtZSUOsCnrp4GDgJuw18pVqfu5f0UksKeBje7rWUk5hAYcsZRiyCjSK9VNXaMv97sj_IpmMygCNYOv9FHWp9vhbFQ_7NfYrtav2Dg_tWA-y2D1dr9FQqGbGISm9xs9tmxW8jWCwHdO3xXD6oeVAYXg56-wggRQWAyjjAay2hWCvWH30dViS5z", title: "Urban Business", desc: "Elite durability with sophisticated comfort." },
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBxgpEiMK6UFDGK1Hu42Rp9fTYb8vVPC8RUKdMt9_GEPfX_9bl9jz_XLwq8EW0r3zJm2sTe9jRPFrDfTAGu6-57JU0dBUeh5QFH1uiNbUU7205yzzY_AUo1JgtTnuBhZRjSDxAhyjpd_FW5A6RtZu5PPiYyN1tBpCmyzbiyNuUeZ0fXDGi0b_hr9tKBacE70oEOXADuXOv3bg3Erp5LkQNsCiVTCNEVkaVSeGwAwERp-PCOeNyJCrtcuAxQPMuFyvdqDyWgxGJlKT5Y", title: "Spa & Wellness", desc: "Organic cotton and bamboo blends for serene sanctuary spaces." },
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFijfoy9r3-vNNpkEQx4UJBI034n-8WMq1kM2KmmIKb2JNPADB70b-plkr8BWdbngkLNzoUvMfyGpnnl56x-Uh-UcfsXGKGpCp_65J3iVH0-9nhpGFMgLJOIBQ5r_W-Y5pu0oOr_L9fo_RcpHMWJg7FJpDyDaqEMrIpqTzyEvrz84ut9Q1ffBWMGMuDdiOsP3Eea4VOEGRQ7dfS3I254hTfp89ocA-WzZbcBOZGISre6C3VxqBP43Wvr3qHYLStBEW27BpoX_yo0ZZ", title: "Fine Dining", desc: "Heavyweight damask and stain-resistant napery for five-star service." },
-                { img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBoaffZIY6aWrqIXRy3disEJ-7vByjTBOKLHzxL61I-xZHTvtPbQ6l_VcFiCdSCwLnKFfUI5DHhn-2fEu1zlt6Cgh-clHgvEt6tlDMV60I4_IA2i4JcKyk4dr1bpgzuyGjmhxwpsELrEQgBnCmqkljCdG1ZZqd0lGTlOrcS2WAUfmjur_BDj9ws1C8L4E5ap-JplX__Y8mpCvLYrsyZYhhxLzZdg1ereYU1VuWj1Fqi5ffLkQDXUm_gbPiNl8iAGEpZrPLwbuTzDX", title: "Cruise Lines", desc: "Marine-grade textiles with flame-retardant and salt-resistant properties." },
-              ].map((item) => (
-                <div key={item.title} className="group">
-                  <div className="h-56 overflow-hidden rounded-xl mb-4 border border-white/10">
-                    <img className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={item.title} src={item.img} />
-                  </div>
-                  <h3 className="font-serif-display text-xl mb-2 text-white">{item.title}</h3>
-                  <p className="text-white/80 leading-relaxed text-sm">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* How We Work */}
-        <section className="h-screen flex items-center bg-[#004AAD]">
-          <div className="site-container">
-            <div className="bg-white/10 rounded-2xl px-8 md:px-16 py-16 w-full">
-              <div className="text-center mb-14">
-                <h2 className="font-serif-display text-3xl text-white">The Collaborative Journey</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-6">
+                <ScrollTextEffect per="char" preset="fade" as="span" className="uppercase tracking-widest text-white/60 font-bold text-xs block">
+                  Our Story
+                </ScrollTextEffect>
+                <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white leading-tight">
+                  European Craftsmanship, Global Standard
+                </ScrollTextEffect>
+                <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 leading-relaxed text-base">
+                  Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.
+                </ScrollTextEffect>
+                <ScrollTextEffect per="word" preset="slide" delay={0.3} as="p" className="text-white/70 leading-relaxed text-base">
+                  We don't just supply linens; we curate the tactile environment that stays with your guests long after they check out.
+                </ScrollTextEffect>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                {[
-                  { num: "01", icon: <Compass className="w-7 h-7" />, title: "Conceptualization", desc: "Defining the tactile needs and brand alignment for your specific property." },
-                  { num: "02", icon: <Factory className="w-7 h-7" />, title: "Bespoke Weaving", desc: "Precision manufacturing using the highest grade natural and tech-fibers." },
-                  { num: "03", icon: <Package className="w-7 h-7" />, title: "Global Logistics", desc: "Seamless delivery to any destination worldwide through our logistics hub." },
-                ].map((step) => (
-                  <div key={step.num} className="relative flex flex-col items-center text-center">
-                    <div className="text-5xl font-light text-white/20 font-serif-display mb-3">{step.num}</div>
-                    <div className="text-white mb-4">{step.icon}</div>
-                    <h4 className="font-bold text-base mb-2 text-white">{step.title}</h4>
-                    <p className="text-white/80 text-sm px-4">{step.desc}</p>
+              
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-[#06DB9A]/10 rounded-2xl blur-2xl group-hover:bg-[#06DB9A]/20 transition-all duration-700" />
+                <div className="relative h-[450px] overflow-hidden rounded-2xl border border-white/10">
+                  <img 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                    alt="Premium white cotton fabric" 
+                    src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" 
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Timeline Journey Section */}
+        <section className="min-h-[95vh] flex items-center bg-[#004AAD] py-20 relative overflow-hidden">
+          {/* Background decoration */}
+          <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+          
+          <div className="site-container relative z-10">
+            <div className="text-center mb-16">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
+                Our Journey
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white mb-4">
+                40 Years of Excellence
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/60 text-base max-w-2xl mx-auto">
+                From a small Lisbon workshop to a global leader in hospitality textiles
+              </ScrollTextEffect>
+            </div>
+
+            <div className="relative max-w-5xl mx-auto">
+              {/* Timeline line */}
+              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-white/10 hidden lg:block" />
+              
+              <div className="space-y-12">
+                {timelineData.map((item, index) => (
+                  <div
+                    key={item.year}
+                    className={`relative flex items-center gap-8 ${
+                      index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                    } flex-col`}
+                  >
+                    {/* Content Card */}
+                    <div className={`w-full lg:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'} text-center`}>
+                      <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-500 hover:border-[#06DB9A]/30 group">
+                        <div className="flex items-center gap-3 mb-3 justify-center lg:justify-start" style={{ flexDirection: index % 2 === 0 ? 'row-reverse' : 'row' }}>
+                          <div className="w-10 h-10 rounded-full bg-[#06DB9A]/20 flex items-center justify-center text-[#06DB9A] group-hover:bg-[#06DB9A]/30 transition-all">
+                            {item.icon}
+                          </div>
+                          <span className="font-serif-display text-2xl text-white">{item.year}</span>
+                        </div>
+                        <h3 className="font-serif-display text-xl text-white mb-2">{item.title}</h3>
+                        <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
+                      </div>
+                    </div>
+
+                    {/* Center dot */}
+                    <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-[#06DB9A] border-4 border-[#004AAD] z-10 shadow-lg shadow-[#06DB9A]/50" />
                   </div>
                 ))}
               </div>
@@ -122,37 +179,145 @@ const About = () => {
           </div>
         </section>
 
-        {/* Philosophy */}
-        <section className="h-screen flex items-center justify-center bg-[#004AAD]">
-          <div className="site-container text-center">
-            <span className="uppercase tracking-widest text-white font-bold text-xs">Our Philosophy</span>
-            <h2 className="font-serif-display text-4xl md:text-6xl mt-5 mb-8 text-white">The Tactile Identity</h2>
-            <p className="text-lg md:text-xl font-light text-white/80 leading-relaxed max-w-3xl mx-auto">
-              We believe that the quality of a stay is measured by the feeling of the fabric against the skin. From the weight of a towel to the drape of a duvet, our philosophy is rooted in sensory perfection.
-            </p>
-            <div className="mt-12 flex justify-center items-center gap-12">
-              <Leaf className="w-9 h-9 text-white/40" />
-              <Star className="w-9 h-9 text-white/40" />
-              <Globe className="w-9 h-9 text-white/40" />
+        {/* Values Section */}
+        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
+          <div className="site-container">
+            <div className="text-center mb-16">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
+                Our Values
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white">
+                What Drives Us
+              </ScrollTextEffect>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: <Heart className="w-8 h-8" />,
+                  title: "Guest-Centric Quality",
+                  description: "Every thread is woven with the end user in mind, ensuring unparalleled comfort and lasting impressions.",
+                },
+                {
+                  icon: <Shield className="w-8 h-8" />,
+                  title: "Reliability & Trust",
+                  description: "Four decades of consistent excellence, on-time delivery, and unwavering commitment to our partners.",
+                },
+                {
+                  icon: <Leaf className="w-8 h-8" />,
+                  title: "Sustainable Future",
+                  description: "Leading the industry with eco-friendly materials and carbon-neutral operations for a better tomorrow.",
+                },
+              ].map((value, index) => (
+                <div
+                  key={value.title}
+                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-500 hover:border-[#06DB9A]/30 hover:-translate-y-2 group"
+                >
+                  <div className="w-16 h-16 rounded-2xl bg-[#06DB9A]/10 flex items-center justify-center text-[#06DB9A] mb-6 group-hover:bg-[#06DB9A]/20 transition-all">
+                    {value.icon}
+                  </div>
+                  <ScrollTextEffect per="char" preset="fade" delay={index * 0.1} as="h3" className="font-serif-display text-xl text-white mb-3">
+                    {value.title}
+                  </ScrollTextEffect>
+                  <ScrollTextEffect per="word" preset="blur" delay={index * 0.1 + 0.2} as="p" className="text-white/60 text-sm leading-relaxed">
+                    {value.description}
+                  </ScrollTextEffect>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* CTA — full bleed */}
-        <section className="h-screen flex items-center bg-[#06DB9A]">
+        {/* Metrics Section */}
+        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
           <div className="site-container">
-            <div className="text-center p-10 md:p-16 rounded-2xl bg-[#004AAD]/10 backdrop-blur-sm border border-[#004AAD]/10">
-              <h2 className="font-serif-display text-4xl md:text-6xl mb-6 text-[#004AAD]">Let's Elevate Your Brand</h2>
-              <p className="text-[#004AAD]/80 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
-                Partner with Hotel Center to redefine luxury through textiles.
-              </p>
-              <div className="flex flex-col md:flex-row gap-5 justify-center">
-                <Link to="/contact" className="bg-[#004AAD] text-white px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-[#00398A] transition-all">
-                  <MessageCircle className="w-5 h-5" />
+            <div className="text-center mb-16">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
+                By The Numbers
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white">
+                Our Impact
+              </ScrollTextEffect>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  icon: <Calendar className="w-7 h-7" />,
+                  number: "40+",
+                  label: "Years of Excellence",
+                  bg: "bg-white/10",
+                  textColor: "text-white",
+                },
+                {
+                  icon: <Users className="w-7 h-7" />,
+                  number: "500+",
+                  label: "Luxury Partnerships",
+                  bg: "bg-[#06DB9A]",
+                  textColor: "text-[#004AAD]",
+                },
+                {
+                  icon: <Globe className="w-7 h-7" />,
+                  number: "25+",
+                  label: "Countries Served",
+                  bg: "bg-[#06DB9A]/10",
+                  textColor: "text-white",
+                },
+                {
+                  icon: <TrendingUp className="w-7 h-7" />,
+                  number: "100%",
+                  label: "Sustainable Sourcing",
+                  bg: "bg-white/5",
+                  textColor: "text-white",
+                },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className={`${stat.bg} p-8 rounded-2xl flex flex-col justify-between h-56 hover:scale-105 transition-transform duration-500 border border-white/5`}
+                >
+                  <div className={`${stat.textColor} opacity-60`}>{stat.icon}</div>
+                  <div>
+                    <div className={`${stat.textColor} font-serif-display text-4xl mb-2`}>{stat.number}</div>
+                    <p className={`${stat.textColor} opacity-70 font-medium text-xs uppercase tracking-wider`}>
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="min-h-[85vh] flex items-center bg-gradient-to-br from-[#004AAD] via-[#004AAD] to-[#06DB9A]/20 py-20 relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-20 right-20 w-64 h-64 bg-[#06DB9A]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+          
+          <div className="site-container relative z-10">
+            <div className="text-center max-w-3xl mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-12 md:p-16">
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl mb-6 text-white">
+                Let's Elevate Your Brand
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 text-base md:text-lg mb-10 leading-relaxed">
+                Partner with Hotel Center to redefine luxury through textiles. Experience the difference that 40 years of expertise can make.
+              </ScrollTextEffect>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="https://wa.me/351210000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#06DB9A] text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-[#05c589] transition-all duration-300 hover:scale-105"
+                >
+                  <WhatsAppIcon className="w-5 h-5 group-hover:rotate-12 transition-transform" />
                   WhatsApp Concierge
-                </Link>
-                <Link to="/contact" className="bg-white text-[#004AAD] px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-gray-100 transition-all">
-                  <Mail className="w-5 h-5" />
+                </a>
+                <Link
+                  to="/contact"
+                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-white/90 transition-all duration-300 hover:scale-105"
+                >
+                  <Mail className="w-5 h-5 group-hover:rotate-12 transition-transform" />
                   Email Our Team
                 </Link>
               </div>

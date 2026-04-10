@@ -2,7 +2,8 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronRight, Bookmark, Sparkles } from "lucide-react";
+import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
+import { ArrowRight, ChevronRight, Bookmark, Sparkles, Award, Shield, Zap } from "lucide-react";
 
 const products = [
   { tag: "Signature", title: "Heritage Cotton Suite", desc: "800 Thread Count Egyptian cotton with sateen finish for ultimate softness.", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCuzwAx0clT8UiLYJEzEQZOq5ERyonPSTP2Xm-0Ws7mW2XhPBsP_tKarF7A5fHReVeXf5FmBpJMlNRiKAn1neGYD20EwiS1O61aS4dFIfmA5rqjVJiY8ieO5nScXonfcC94ehMuWFd9S6Ofk_0Ek1eLo6XiyPd9DKaR3iPm-fFnh7JeaCkkTwd8Rf8qGaYDw2MPapor6zkBSjqs2h6Rl49DlO5OthE4UOSddWM99t6Nr-VubEgjF8FBeC1_aW2If_oePoNVvqbC4Uv1", range: "Signature" },
@@ -32,29 +33,77 @@ const Collections = () => {
       <Navbar />
 
       <main className="pt-24">
-        {/* Hero */}
-        <section className="h-screen flex items-center overflow-hidden bg-[#004AAD]">
-          <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div className="order-2 md:order-1">
-              <span className="inline-block px-4 py-1.5 mb-4 text-[0.7rem] font-bold tracking-[0.2em] uppercase bg-[#06DB9A] text-[#004AAD] rounded-full">Editorial Selection</span>
-              <h1 className="font-headline text-5xl md:text-7xl mb-6 leading-[0.9] text-white tracking-tight">Curation of Textile Excellence</h1>
-              <p className="text-base md:text-lg text-white/80 max-w-md leading-relaxed mb-8">
-                Crafted for the world's most distinguished properties, our collections define the tactile landscape of modern hospitality.
-              </p>
-              <div className="flex gap-4">
-                <button className="bg-[#06DB9A] text-[#004AAD] px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition-all">Explore Catalog</button>
-                <Link to="/about" className="border-b-2 border-white text-white font-bold px-4 py-3 flex items-center gap-2 hover:bg-[#06DB9A]/10 transition-all">
-                  Our Story <ArrowRight className="w-4 h-4" />
-                </Link>
+        {/* Minimal & Clean Hero */}
+        <section className="min-h-[90vh] flex items-center bg-[#004AAD] py-20">
+          <div className="site-container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Left Content */}
+              <div className="order-2 lg:order-1 space-y-6">
+                <div className="space-y-4">
+                  <ScrollTextEffect 
+                    per="char" 
+                    preset="fade" 
+                    as="span" 
+                    className="text-white/60 font-bold tracking-widest uppercase text-xs block"
+                  >
+                    Collections
+                  </ScrollTextEffect>
+                  
+                  <h1 className="font-serif-display text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-white max-w-2xl">
+                    <ScrollTextEffect 
+                      per="word" 
+                      preset="blur" 
+                      as="span"
+                    >
+                      Textile Excellence
+                    </ScrollTextEffect>
+                    <br className="hidden md:block" />
+                    <ScrollTextEffect 
+                      per="word" 
+                      preset="blur" 
+                      as="span"
+                      delay={0.2}
+                    >
+                      for Modern Hospitality
+                    </ScrollTextEffect>
+                  </h1>
+                  
+                  <ScrollTextEffect 
+                    per="word" 
+                    preset="slide" 
+                    delay={0.2}
+                    as="p" 
+                    className="text-base text-white/70 max-w-lg leading-relaxed"
+                  >
+                    Crafted for the world's most distinguished properties. Three quality ranges designed to meet every need and budget.
+                  </ScrollTextEffect>
+                </div>
+
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <button className="group flex items-center justify-center gap-2 bg-[#06DB9A] text-[#004AAD] px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[#05c589] transition-all">
+                    Explore Catalog
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                  <Link 
+                    to="/about" 
+                    className="group flex items-center justify-center gap-2 text-white px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-white/5 transition-all"
+                  >
+                    Our Story 
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
               </div>
-            </div>
-            <div className="order-1 md:order-2 relative">
-              <div className="aspect-[4/5] max-h-[70vh] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                <img alt="Premium white linens" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZIELRIUCqCxZCLAYSRjlchyJXZS7l24IUqjQWLMhRQnURhLEzfswWWU9rFp9yYSFga93RLuhenzKWaasNlN2u0oi93kwCAx50Tq2G4Yy5K4w7Ys1aHdfwYi4e2fNbxj5X5NuYUnX1M3qYlBzXRKcDdDIesc5ACujzeB77b4kkxN4nxZs93wGX4QMz_jEncTOCmycGNMTJA_03Vjy6RDIQRE0Fs_mqUsPc4IACtounpyQYAbp7ljlnV7oSqGaeXPcg8AnhWxKBF4Fa" />
-              </div>
-              <div className="absolute -bottom-8 -left-8 hidden lg:block w-52 h-52 bg-[#06DB9A] rounded-2xl p-6 shadow-xl">
-                <Sparkles className="w-8 h-8 text-[#004AAD] mb-3" />
-                <h3 className="font-headline text-xl text-[#004AAD] leading-tight">Mastering the Art of Sleep</h3>
+
+              {/* Right Image Section */}
+              <div className="order-1 lg:order-2">
+                <div className="relative aspect-[4/5] max-h-[70vh] rounded-2xl overflow-hidden border border-white/10 group">
+                  <img 
+                    alt="Premium white linens" 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZIELRIUCqCxZCLAYSRjlchyJXZS7l24IUqjQWLMhRQnURhLEzfswWWU9rFp9yYSFga93RLuhenzKWaasNlN2u0oi93kwCAx50Tq2G4Yy5K4w7Ys1aHdfwYi4e2fNbxj5X5NuYUnX1M3qYlBzXRKcDdDIesc5ACujzeB77b4kkxN4nxZs93wGX4QMz_jEncTOCmycGNMTJA_03Vjy6RDIQRE0Fs_mqUsPc4IACtounpyQYAbp7ljlnV7oSqGaeXPcg8AnhWxKBF4Fa" 
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -113,12 +162,38 @@ const Collections = () => {
           </div>
         </section>
 
-        {/* CTA — full bleed */}
-        <section className="h-screen flex items-center bg-[#06DB9A]">
-          <div className="site-container text-center">
-            <h2 className="text-[#004AAD] text-4xl md:text-6xl font-headline mb-6">Ready to elevate your property?</h2>
-            <p className="text-[#004AAD]/80 text-lg mb-10 max-w-xl mx-auto font-light">Join the ranks of elite hospitality providers who trust Hotel Center for their textile needs.</p>
-            <Link to="/quote" className="inline-block bg-[#004AAD] text-white px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-xl">Request a Custom Proposal</Link>
+        {/* CTA Section */}
+        <section className="min-h-[85vh] flex items-center bg-gradient-to-br from-[#004AAD] via-[#004AAD] to-[#06DB9A]/20 py-20 relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-20 right-20 w-64 h-64 bg-[#06DB9A]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+          
+          <div className="site-container relative z-10">
+            <div className="text-center max-w-3xl mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-12 md:p-16">
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl mb-6 text-white">
+                Ready to Elevate Your Property?
+              </ScrollTextEffect>
+              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 text-base md:text-lg mb-10 leading-relaxed">
+                Join the ranks of elite hospitality providers who trust Hotel Center for their textile needs.
+              </ScrollTextEffect>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link
+                  to="/quote"
+                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#06DB9A] text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-[#05c589] transition-all duration-300 hover:scale-105"
+                >
+                  <Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                  Request Custom Proposal
+                </Link>
+                <Link
+                  to="/contact"
+                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-white/90 transition-all duration-300 hover:scale-105"
+                >
+                  Contact Our Team
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </main>
