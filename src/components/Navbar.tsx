@@ -29,6 +29,7 @@ const Navbar = () => {
   const navItems = [
     { name: t("navbar.home"), path: "/" },
     { name: t("navbar.collections"), path: "/collections" },
+    { name: t("navbar.whoWeServe"), path: "/#quem-servimos" },
     { name: t("navbar.about"), path: "/about" },
     { name: t("navbar.contact"), path: "/contact" },
   ];
@@ -41,7 +42,7 @@ const Navbar = () => {
       <div className="hidden lg:block fixed top-6 left-0 right-0 z-[100] px-10">
         <nav className="max-w-[1200px] mx-auto flex items-center justify-between gap-4 px-2 py-1.5 rounded-full bg-white shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-gray-100">
           {/* Logo */}
-          <Link to="/" className="flex items-center shrink-0 px-8 py-2.5 rounded-full bg-gradient-to-br from-blue-900 to-gray-700">
+          <Link to="/" className="flex items-center shrink-0 px-8 py-2.5 rounded-full bg-[#004AAD]">
             <img
               src="/logo.png"
               alt="Hotel Center Logo"

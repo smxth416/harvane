@@ -1,7 +1,8 @@
 {
   "navbar": {
     "home": "Início",
-    "collections": "Coleções",
+    "collections": "Produtos",
+    "whoWeServe": "Quem Servimos",
     "about": "Sobre",
     "contact": "Contacto",
     "quote": "Orçamento",
@@ -14,9 +15,9 @@
     "address": "Morada"
   },
   "hero": {
-    "heading": "Soluções de Hotelaria Que Elevam Verdadeiramente Cada Espaço Que",
-    "headingHighlight": "Serve.",
-    "subheading": "Clínicas, ginásios, hotéis, alojamento local e residências — otimizados para conforto, eficiência e experiência.",
+    "heading": "Têxteis para toda a",
+    "headingHighlight": "hospitalidade",
+    "subheading": "Roupa de cama, toalhas, roupões e kits de toilette. Gamas económica, intermédia e alta. Stock em Portugal, entrega rápida e preços de grossista.",
     "explore": "Explorar",
     "contact": "Contacto",
     "marquee": [
@@ -82,7 +83,6 @@
     "smartAccessDesc": "Cartões RFID contactless e chaves digitais.",
     "ecoTitle": "Eco-Friendly",
     "ecoDesc": "Amenidades sustentáveis e biodegradáveis.",
-    "healthcareTitle": "Hospitais & Clínicas",
     "healthcareDesc": "Têxteis duráveis e de fácil manutenção para unidades de saúde. Rigorosamente em conformidade com normas de higiene clínica."
   },
   "whyUs": {
@@ -131,7 +131,7 @@
     "brandDescription": "A fonte mais confiável do mundo em têxteis de hotelaria ultra-premium. Desde 1984, definimos a experiência de luxo para o hóspede.",
     "navigation": "Navegação",
     "hotelsResorts": "Hotéis & Resorts",
-    "collections": "Coleções",
+    "collections": "Produtos",
     "aboutUs": "Sobre Nós",
     "contact": "Contacto",
     "legal": "Legal",

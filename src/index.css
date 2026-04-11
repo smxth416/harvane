@@ -13,13 +13,15 @@
 
 @layer base {
   :root {
-    --background: 214 100% 34%; /* #004AAD */
+    --background: 214 100% 34%;
+    /* #004AAD */
     --foreground: 0 0% 100%;
     --card: 214 100% 30%;
     --card-foreground: 0 0% 100%;
     --popover: 214 100% 34%;
     --popover-foreground: 0 0% 100%;
-    --primary: 157 100% 44%; /* #06DB9A */
+    --primary: 157 100% 44%;
+    /* #06DB9A */
     --primary-foreground: 214 100% 10%;
     --primary-container: 214 100% 34%;
     --primary-container-foreground: 0 0% 100%;
@@ -203,16 +205,15 @@
 .bento-grid-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2vh, 20px);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vh, 16px);
   width: 100%;
   max-width: 1200px;
-  height: 100%;
-  max-height: 85vh;
+  height: clamp(400px, 72vh, 680px); /* Fixed height — no bottom gap */
 }
 
 .bento-card {
-  background: #F5F5F5;
+  background: #FFFFFF;
   border: 1px solid #F1F5F9;
   border-radius: 28px;
   padding: clamp(16px, 2.5vh, 32px);
@@ -523,20 +524,49 @@
 }
 
 @keyframes healthcare-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes medical-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.2); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
 }
 
 @keyframes hygiene-scan {
-  0% { transform: translateX(-100%); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateX(500%); opacity: 0; }
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(500%);
+    opacity: 0;
+  }
 }
 
 /* Mobile Responsive */
@@ -568,7 +598,7 @@
     height: 55%;
   }
 
-  .bento-tech, 
+  .bento-tech,
   .bento-eco {
     min-height: 240px;
   }
@@ -788,9 +818,12 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: transparent;
-}/* --- Explore Bookmark Button (Perfected) --- */
+}
+
+/* --- Explore Bookmark Button (Perfected) --- */
 .explore-btn {
-  width: 140px;
+  width: 150px;
+  /* Increased to accommodate extra spacing */
   height: 48px;
   border-radius: 48px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -843,16 +876,29 @@
 }
 
 @keyframes compass-spin {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(15deg); }
-  75% { transform: rotate(-15deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(15deg);
+  }
+
+  75% {
+    transform: rotate(-15deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 
 .explore-text {
   width: 100%;
-  padding-left: 44px;
+  height: 100%;
+  padding-left: 52px;
+  /* Added spacing from the icon */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -863,6 +909,8 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
+  margin: 0;
+  line-height: normal;
 }
 
 .explore-btn:hover {
@@ -882,6 +930,91 @@
 .explore-btn:hover .explore-text {
   opacity: 0;
   transform: translateX(20px);
+}
+
+.explore-btn:active {
+  transform: scale(0.96);
+}
+
+/* --- Contact Button (mirrors Explore, white bg / blue fg) --- */
+.contact-btn {
+  width: 175px;
+  height: 48px;
+  border-radius: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  padding: 0 4px;
+}
+
+.contact-icon-container {
+  width: 40px;
+  height: 40px;
+  background-color: #004AAD;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  position: absolute;
+  right: 4px;
+}
+
+.contact-icon {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+  transition: transform 0.5s ease;
+}
+
+.contact-text {
+  width: 100%;
+  height: 100%;
+  padding-right: 52px;
+  /* Added spacing from the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #004AAD;
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0;
+  line-height: normal;
+}
+
+.contact-btn:hover {
+  background-color: #f0f4ff;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+.contact-btn:hover .contact-icon-container {
+  width: calc(100% - 8px);
+  border-radius: 40px;
+}
+
+.contact-btn:hover .contact-icon {
+  transform: scale(1.1);
+}
+
+.contact-btn:hover .contact-text {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.contact-btn:active {
+  transform: scale(0.96);
 }
 
 /* --- Quote Bookmark Button (Mirrored / Right-to-Left) --- */
@@ -977,86 +1110,4 @@
 .quote-btn:hover .quote-text {
   opacity: 0;
   transform: translateX(-20px);
-}
-
-
-.explore-btn:active {
-  transform: scale(0.96);
-}
-
-/* --- Contact Button (mirrors Explore, white bg / blue fg) --- */
-.contact-btn {
-  width: 155px;
-  height: 48px;
-  border-radius: 48px;
-  border: 1px solid rgba(0, 74, 173, 0.15);
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  cursor: pointer;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  overflow: hidden;
-  position: relative;
-  text-decoration: none;
-  padding: 0 4px;
-}
-
-.contact-icon-container {
-  width: 40px;
-  height: 40px;
-  background-color: #004AAD;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  z-index: 2;
-  position: absolute;
-  left: 4px;
-}
-
-.contact-icon {
-  width: 18px;
-  height: 18px;
-  color: #ffffff;
-  transition: transform 0.5s ease;
-}
-
-.contact-text {
-  width: 100%;
-  padding-left: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #004AAD;
-  z-index: 1;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-}
-
-.contact-btn:hover {
-  background-color: #f0f4ff;
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
-}
-
-.contact-btn:hover .contact-icon-container {
-  width: calc(100% - 8px);
-  border-radius: 40px;
-}
-
-.contact-btn:hover .contact-icon {
-  transform: scale(1.1);
-}
-
-.contact-btn:hover .contact-text {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-.contact-btn:active {
-  transform: scale(0.96);
 }

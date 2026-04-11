@@ -66,26 +66,26 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#004AAD]/20 relative h-fit rounded-[40px] overflow-hidden mx-4 mb-4 mt-20 border border-white/10">
+    <footer className="bg-[#F5F5F5] relative h-fit rounded-[40px] overflow-hidden mx-4 mb-4 mt-20 border border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto p-14 z-40 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-16 pb-12">
           {/* Brand section */}
           <div className="flex flex-col space-y-6">
-            <div className="flex items-center space-x-2">
+            <div className="inline-flex items-center px-6 py-2 rounded-full bg-[#004AAD] mb-2">
               <img
                 src="/logo.png"
                 alt="Hotel Center Logo"
-                className="h-16 w-auto object-contain"
+                className="h-12 w-auto object-contain"
               />
             </div>
-            <p className="text-white/70 text-sm leading-relaxed max-w-xs font-light">
+            <p className="text-gray-600 text-sm leading-relaxed max-w-xs font-light">
               {t("footer.brandDescription")}
             </p>
           </div>
 
           {/* Navigation Links */}
           <div>
-            <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
+            <h4 className="text-[#004AAD] text-lg font-serif-display font-semibold mb-6">
               {t("footer.navigation")}
             </h4>
             <ul className="space-y-3">
@@ -93,7 +93,7 @@ const Footer = () => {
                 <li key={link.href + link.label}>
                   <Link
                     to={link.href}
-                    className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
+                    className="text-gray-600 hover:text-[#004AAD] transition-colors text-sm font-medium"
                   >
                     {link.label}
                   </Link>
@@ -104,7 +104,7 @@ const Footer = () => {
 
           {/* Legal Links */}
           <div>
-            <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
+            <h4 className="text-[#004AAD] text-lg font-serif-display font-semibold mb-6">
               {t("footer.legal")}
             </h4>
             <ul className="space-y-3">
@@ -113,14 +113,14 @@ const Footer = () => {
                   {link.href.startsWith('/') ? (
                     <Link
                       to={link.href}
-                      className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
+                      className="text-gray-600 hover:text-[#004AAD] transition-colors text-sm font-medium"
                     >
                       {link.label}
                     </Link>
                   ) : (
                     <a
                       href={link.href}
-                      className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
+                      className="text-gray-600 hover:text-[#004AAD] transition-colors text-sm font-medium"
                     >
                       {link.label}
                     </a>
@@ -132,7 +132,7 @@ const Footer = () => {
 
           {/* Contact section */}
           <div>
-            <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
+            <h4 className="text-[#004AAD] text-lg font-serif-display font-semibold mb-6">
               {t("footer.connect")}
             </h4>
             <ul className="space-y-4">
@@ -143,18 +143,18 @@ const Footer = () => {
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="text-white/60 hover:text-[#06DB9A] transition-colors"
+                        className="text-gray-600 hover:text-[#004AAD] transition-colors"
                       >
                         {item.text}
                       </a>
                     ) : (
                       <>
                         {item.label && (
-                          <span className="text-white/80 font-semibold text-xs mb-0.5">
+                          <span className="text-[#004AAD] font-semibold text-xs mb-0.5">
                             {item.label}
                           </span>
                         )}
-                        <span className="text-white/60 leading-relaxed">
+                        <span className="text-gray-600 leading-relaxed">
                           {item.text}
                         </span>
                       </>
@@ -166,7 +166,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-white/40 space-y-4 md:space-y-0 relative z-20">
+        <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-400 space-y-4 md:space-y-0 relative z-20">
           {/* Social icons */}
           <div className="flex space-x-6">
             {socialLinks.map(({ icon, label, href }) => (
@@ -174,7 +174,7 @@ const Footer = () => {
                 key={label}
                 href={href}
                 aria-label={label}
-                className="hover:text-[#06DB9A] transition-colors"
+                className="text-gray-400 hover:text-[#004AAD] transition-colors"
                 id={`social-${label.toLowerCase()}`}
               >
                 {icon}
@@ -190,11 +190,11 @@ const Footer = () => {
       </div>
 
       {/* Text hover effect - Displaying brand name */}
-      <div className="lg:flex hidden h-[10rem] relative z-10 overflow-hidden">
+      <div className="lg:flex hidden h-[10rem] relative z-10 overflow-hidden opacity-30">
         <TextHoverEffect text="HOTEL CENTER" className="z-10" />
       </div>
 
-      <FooterBackgroundGradient />
+      <div className="absolute inset-0 bg-gradient-to-t from-gray-200/20 to-transparent pointer-events-none" />
     </footer>
   );
 };

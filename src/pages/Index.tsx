@@ -156,30 +156,30 @@ const Index = () => {
       {/* Hero — 4 Image Grid & Marquee - Optimized for 100vh with Header Clearance */}
       <header className="relative h-screen min-h-[700px] w-full flex flex-col overflow-hidden bg-[#004AAD] pt-24 md:pt-32 pb-40 lg:pb-48">
         <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12 2xl:gap-24 flex-1">
-          
+
           {/* Left Text Content */}
           <div className="w-full lg:w-1/2 relative space-y-6 md:space-y-8 z-20">
             <div className="space-y-4">
               <h1 className="font-sans text-[1.8rem] md:text-[2.5rem] xl:text-[2.8rem] leading-[1.15] tracking-tight text-white text-left font-normal max-w-[1000px]">
                 {t("hero.heading")} <span className="italic text-white underline decoration-[#06DB9A]/30 underline-offset-8">{t("hero.headingHighlight")}</span>
               </h1>
-              
+
               <p className="text-[16px] md:text-[18px] text-white/90 max-w-lg leading-relaxed text-left font-medium tracking-wide">
                 {t("hero.subheading")}
               </p>
             </div>
-            
+
             <div className="flex justify-start items-center gap-4 pt-2 md:pt-4">
               <ExploreButton />
               <ContactButton />
             </div>
           </div>
-          
+
           {/* Right Image Grid (Liquid Glass Border) - Sized to fit comfortably in 100vh */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end z-20 relative">
             <div className="relative w-full max-w-[450px] xl:max-w-[550px] aspect-square bg-white/5 border border-white/20 backdrop-blur-md rounded-[32px] p-4 md:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.15)] overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none rounded-[32px]" />
-              
+
               <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 w-full h-full relative z-10">
                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-IM1rTzPRhLmvTVLJUGi-bffu6w-I0eQPQyPPM6sRHXM4QNR_JJvCdRKac7RA-jbN4b9rtJAupjy63b4VdDgT1V6hOUyljDdGYbyCQksSKf-njPJrB_vcYJSYFor-SPg-7bHky-cy1Xeh6mEIaeJS0nvZJvsRoFBSo1XdeFrwquEI4o2_W2OtpIC23NOYI00urX1pXUfHZnBEqznCXGMI-l4XajNZk3hXVRE8LdjrybM6T2G-wWwmGJkb0hfuDQRYbOQ_ime6JHA" alt="Premium Hospitality" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzwAx0clT8UiLYJEzEQZOq5ERyonPSTP2Xm-0Ws7mW2XhPBsP_tKarF7A5fHReVeXf5FmBpJMlNRiKAn1neGYD20EwiS1O61aS4dFIfmA5rqjVJiY8ieO5nScXonfcC94ehMuWFd9S6Ofk_0Ek1eLo6XiyPd9DKaR3iPm-fFnh7JeaCkkTwd8Rf8qGaYDw2MPapor6zkBSjqs2h6Rl49DlO5OthE4UOSddWM99t6Nr-VubEgjF8FBeC1_aW2If_oePoNVvqbC4Uv1" alt="Luxury Textiles" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
@@ -196,7 +196,7 @@ const Index = () => {
             {/* Glassy Fading Overlays - Subtle, natural transition */}
             <div className="absolute left-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-r from-[#004AAD] to-transparent z-10" />
             <div className="absolute right-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-l from-[#004AAD] to-transparent z-10" />
-            
+
             <div className="flex w-max animate-marquee space-x-12 px-6">
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="flex space-x-12 items-center">
@@ -216,81 +216,81 @@ const Index = () => {
       </header>
 
       {/* Value Propositions */}
-      <section className="py-20 bg-[#004AAD]">
+      <section className="py-20 bg-white">
         <div className="site-container">
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 items-stretch">
             {/* Item 1 */}
-            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
+            <div className="flex flex-col items-center text-center space-y-4 bg-[#F5F5F5] rounded-xl p-6 h-full transition-all hover:bg-white hover:shadow-lg border border-transparent hover:border-gray-100">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
                 <MapPin className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                <p className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
                   {t("valueProps.stockHeldIn")}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                </p>
+                <p className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
                   {t("valueProps.portugal")}
-                </ScrollTextEffect>
+                </p>
               </div>
             </div>
 
             {/* Item 2 */}
-            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
+            <div className="flex flex-col items-center text-center space-y-4 bg-[#F5F5F5] rounded-xl p-6 h-full transition-all hover:bg-white hover:shadow-lg border border-transparent hover:border-gray-100">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
                 <Truck className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                <p className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
                   {t("valueProps.deliveryIn")}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                </p>
+                <p className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
                   {t("valueProps.deliveryTime")}
-                </ScrollTextEffect>
+                </p>
               </div>
             </div>
 
             {/* Item 3 */}
-            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
+            <div className="flex flex-col items-center text-center space-y-4 bg-[#F5F5F5] rounded-xl p-6 h-full transition-all hover:bg-white hover:shadow-lg border border-transparent hover:border-gray-100">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
                 <Layers className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                <p className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
                   {t("valueProps.economicMid")}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                </p>
+                <p className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
                   {t("valueProps.highRange")}
-                </ScrollTextEffect>
+                </p>
               </div>
             </div>
 
             {/* Item 4 */}
-            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
+            <div className="flex flex-col items-center text-center space-y-4 bg-[#F5F5F5] rounded-xl p-6 h-full transition-all hover:bg-white hover:shadow-lg border border-transparent hover:border-gray-100">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
                 <Tag className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                <p className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
                   {t("valueProps.wholesale")}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                </p>
+                <p className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
                   {t("valueProps.prices")}
-                </ScrollTextEffect>
+                </p>
               </div>
             </div>
 
             {/* Item 5 */}
-            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full col-span-2 lg:col-span-1">
+            <div className="flex flex-col items-center text-center space-y-4 bg-[#F5F5F5] rounded-xl p-6 h-full col-span-2 lg:col-span-1 transition-all hover:bg-white hover:shadow-lg border border-transparent hover:border-gray-100">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
                 <CreditCard className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-[15px] text-[#004AAD] font-serif-display leading-tight">
+                <p className="font-bold text-[15px] text-[#004AAD] font-serif-display leading-tight">
                   {t("valueProps.mbWay")}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                </p>
+                <p className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
                   {t("valueProps.bankTransfer")}
-                </ScrollTextEffect>
+                </p>
               </div>
             </div>
           </div>
@@ -298,33 +298,33 @@ const Index = () => {
       </section>
 
       {/* Who We Serve */}
-      <section className="h-screen flex items-center bg-[#004AAD]">
+      <section id="quem-servimos" className="h-screen flex items-center bg-[#F5F5F5]">
         <div className="site-container">
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
             <div className="max-w-2xl">
-              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white font-bold tracking-widest uppercase text-xs mb-3 block">
+              <span className="text-[#004AAD] font-bold tracking-widest uppercase text-xs mb-3 block">
                 {t("ecosystem.label")}
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-6xl leading-tight text-white">
+              </span>
+              <h2 className="font-serif-display text-4xl md:text-6xl leading-tight text-[#004AAD]">
                 {t("ecosystem.heading")}
-              </ScrollTextEffect>
+              </h2>
             </div>
-            <div className="text-white/80 max-w-sm text-sm">
-              <ScrollTextEffect per="word" preset="slide" delay={0.3}>
+            <div className="text-[#004AAD]/80 max-w-sm text-sm">
+              <p>
                 {t("ecosystem.description")}
-              </ScrollTextEffect>
+              </p>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {ecosystemCards.map((card) => (
-              <div key={card.title} className="bg-white/10 p-6 rounded-xl space-y-3 hover:bg-white/20 transition-colors duration-500">
-                <div className="text-white">{card.icon}</div>
-                <ScrollTextEffect per="char" preset="fade" as="h3" className="text-lg font-bold text-white">
+              <div key={card.title} className="bg-white p-6 rounded-xl space-y-3 hover:shadow-xl transition-all duration-500 border border-gray-100">
+                <div className="text-[#004AAD]">{card.icon}</div>
+                <h3 className="text-lg font-bold text-[#004AAD]">
                   {card.title}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 leading-relaxed text-sm">
+                </h3>
+                <p className="text-gray-600 leading-relaxed text-sm">
                   {card.desc}
-                </ScrollTextEffect>
+                </p>
               </div>
             ))}
           </div>
@@ -333,16 +333,16 @@ const Index = () => {
 
       {/* PRODUCT RANGES START */}
       {/* Product Ranges - Liquid Glass Aesthetic */}
-      <section className="min-h-screen flex items-center bg-[#004AAD] py-24 relative overflow-hidden">
+      <section className="min-h-screen flex items-center bg-white py-24 relative overflow-hidden">
         {/* Soft atmospheric lighting for glass refraction */}
-        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#004AAD]/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-[#06DB9A]/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="site-container relative z-10 w-full">
-          <div className="text-center mb-16 flex flex-col items-center">            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white mb-4">
+          <div className="text-center mb-16 flex flex-col items-center">            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-[#004AAD] mb-4">
             {t("productRanges.heading")}
           </ScrollTextEffect>
-            <ScrollTextEffect per="word" preset="fade" delay={0.2} as="p" className="text-white/70 text-base max-w-xl mx-auto font-light leading-relaxed">
+            <ScrollTextEffect per="word" preset="fade" delay={0.2} as="p" className="text-gray-600 text-base max-w-xl mx-auto font-light leading-relaxed">
               {t("productRanges.description")}
             </ScrollTextEffect>
           </div>
@@ -350,25 +350,25 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
 
             {/* Range 1 - Economy */}
-            <div className="group relative bg-white/[0.08] backdrop-blur-[40px] border border-white/10 rounded-[20px] p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.12] hover:border-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_32px_rgba(0,0,0,0.1)] flex flex-col h-full z-10 overflow-hidden">
+            <div className="group relative bg-[#F5F5F5] backdrop-blur-[40px] border border-gray-100 rounded-[20px] p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:border-[#004AAD]/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] shadow-[0_8px_32px_rgba(0,0,0,0.05)] flex flex-col h-full z-10 overflow-hidden">
               {/* Economy: 'Utility Weave' - Rigid, Structured Efficiency */}
               <div className="absolute -top-10 -right-10 w-56 h-56 opacity-10 group-hover:opacity-20 transition-opacity duration-700 pointer-events-none">
                 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                  <path d="M0 20H100M0 40H100M0 60H100M0 80H100" stroke="white" strokeWidth="0.5" />
-                  <path d="M20 0V100M40 0V100M60 0V100M80 0V100" stroke="white" strokeWidth="0.5" />
-                  <rect x="20" y="20" width="20" height="20" stroke="white" strokeWidth="1" opacity="0.3" />
-                  <rect x="60" y="60" width="20" height="20" stroke="white" strokeWidth="1" opacity="0.3" />
+                  <path d="M0 20H100M0 40H100M0 60H100M0 80H100" stroke="#004AAD" strokeWidth="0.5" />
+                  <path d="M20 0V100M40 0V100M60 0V100M80 0V100" stroke="#004AAD" strokeWidth="0.5" />
+                  <rect x="20" y="20" width="20" height="20" stroke="#004AAD" strokeWidth="1" opacity="0.3" />
+                  <rect x="60" y="60" width="20" height="20" stroke="#004AAD" strokeWidth="1" opacity="0.3" />
                 </svg>
               </div>
 
               <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/90 text-[10px] font-bold uppercase tracking-widest border border-white/5 mb-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#004AAD]/10 text-[#004AAD] text-[10px] font-bold uppercase tracking-widest border border-[#004AAD]/5 mb-6">
                   {t("productRanges.essential")}
                 </span>
-                <h3 className="text-2xl font-serif-display text-white mb-3 transition-colors">
+                <h3 className="text-2xl font-serif-display text-[#004AAD] mb-3 transition-colors">
                   {t("productRanges.economyRange")}
                 </h3>
-                <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3">
+                <p className="text-gray-600 text-sm font-light leading-relaxed line-clamp-3">
                   {t("productRanges.economyDesc")}
                 </p>
               </div>
@@ -380,7 +380,7 @@ const Index = () => {
             </div>
 
             {/* Range 2 - Intermediate (Featured) */}
-            <div className="group relative bg-white/[0.14] backdrop-blur-[40px] border border-white/20 rounded-[20px] p-8 lg:p-10 transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.18] hover:border-white/30 hover:shadow-[0_30px_60px_rgba(0,0,0,0.25)] shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),inset_0_0_20px_rgba(255,255,255,0.05),0_10px_40px_rgba(0,0,0,0.15)] flex flex-col h-full lg:scale-105 z-20 overflow-hidden">
+            <div className="group relative bg-[#F5F5F5] backdrop-blur-[40px] border border-[#06DB9A]/20 rounded-[20px] p-8 lg:p-10 transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:border-[#06DB9A]/40 hover:shadow-[0_30px_60px_rgba(0,0,0,0.12)] shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col h-full lg:scale-105 z-20 overflow-hidden">
               <div className="absolute -inset-[1px] bg-gradient-to-br from-[#06DB9A]/40 via-transparent to-transparent rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
               {/* Intermediate: 'Balanced Focus' - Versatile Concentricity */}
@@ -397,10 +397,10 @@ const Index = () => {
                 <span className="inline-block px-3 py-1 rounded-full bg-[#06DB9A]/20 text-[#06DB9A] text-[10px] font-bold uppercase tracking-widest border border-[#06DB9A]/30 mb-6 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
                   {t("productRanges.mostPopular")}
                 </span>
-                <h3 className="text-[26px] font-serif-display text-white mb-3">
+                <h3 className="text-[26px] font-serif-display text-[#004AAD] mb-3">
                   {t("productRanges.intermediateRange")}
                 </h3>
-                <p className="text-white/80 text-[15px] font-light leading-relaxed">
+                <p className="text-gray-600 text-[15px] font-light leading-relaxed">
                   {t("productRanges.intermediateDesc")}
                 </p>
               </div>
@@ -412,25 +412,25 @@ const Index = () => {
             </div>
 
             {/* Range 3 - Premium */}
-            <div className="group relative bg-white/[0.08] backdrop-blur-[40px] border border-white/10 rounded-[20px] p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.12] hover:border-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_32px_rgba(0,0,0,0.1)] flex flex-col h-full z-10 overflow-hidden">
+            <div className="group relative bg-[#F5F5F5] backdrop-blur-[40px] border border-gray-100 rounded-[20px] p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:border-[#004AAD]/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] shadow-[0_8px_32px_rgba(0,0,0,0.05)] flex flex-col h-full z-10 overflow-hidden">
               {/* Premium: 'Liquid Silk' - Flowing, Luxe Drapery */}
               <div className="absolute -top-10 -right-10 w-64 h-64 opacity-15 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
                 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                  <path d="M0 30Q25 10 50 30T100 30" stroke="white" strokeWidth="0.5" />
-                  <path d="M0 50Q25 30 50 50T100 50" stroke="white" strokeWidth="0.5" />
-                  <path d="M0 70Q25 50 50 70T100 70" stroke="white" strokeWidth="0.5" />
-                  <path d="M10 40Q35 20 60 40T110 40" stroke="white" strokeWidth="0.2" opacity="0.5" />
+                  <path d="M0 30Q25 10 50 30T100 30" stroke="#004AAD" strokeWidth="0.5" />
+                  <path d="M0 50Q25 30 50 50T100 50" stroke="#004AAD" strokeWidth="0.5" />
+                  <path d="M0 70Q25 50 50 70T100 70" stroke="#004AAD" strokeWidth="0.5" />
+                  <path d="M10 40Q35 20 60 40T110 40" stroke="#004AAD" strokeWidth="0.2" opacity="0.5" />
                 </svg>
               </div>
 
               <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/90 text-[10px] font-bold uppercase tracking-widest border border-white/5 mb-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#004AAD]/10 text-[#004AAD] text-[10px] font-bold uppercase tracking-widest border border-[#004AAD]/5 mb-6">
                   {t("productRanges.luxury")}
                 </span>
-                <h3 className="text-2xl font-serif-display text-white mb-3 transition-colors">
+                <h3 className="text-2xl font-serif-display text-[#004AAD] mb-3 transition-colors">
                   {t("productRanges.premiumRange")}
                 </h3>
-                <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3">
+                <p className="text-gray-600 text-sm font-light leading-relaxed line-clamp-3">
                   {t("productRanges.premiumDesc")}
                 </p>
               </div>
@@ -444,7 +444,7 @@ const Index = () => {
           </div>
 
           <div className="text-center mt-16 max-w-2xl mx-auto">
-            <p className="text-white/40 italic text-[13px] font-light tracking-wide">
+            <p className="text-gray-400 italic text-[13px] font-light tracking-wide">
               {t("productRanges.disclaimer")}
             </p>
           </div>
@@ -456,23 +456,23 @@ const Index = () => {
       <BentoGrid />
 
       {/* Why Us */}
-      <section className="h-screen flex items-center bg-[#004AAD]">
+      <section className="h-screen flex items-center bg-white">
         <div className="site-container flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/2 flex flex-col justify-center">
-            <h2 className="font-serif-display text-5xl md:text-5xl text-white leading-[1.1] mb-8">
+            <h2 className="font-serif-display text-5xl md:text-5xl text-[#004AAD] leading-[1.1] mb-8">
               {t("whyUs.heading")}
             </h2>
-            <div className="bg-white/10 p-8 rounded-xl shrink-0">
-              <blockquote className="font-noto text-xl italic text-white leading-relaxed">
+            <div className="bg-[#F5F5F5] p-8 rounded-xl shrink-0 border border-gray-100">
+              <blockquote className="font-noto text-xl italic text-[#004AAD] leading-relaxed">
                 {t("whyUs.testimonial")}
               </blockquote>
               <div className="mt-6 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#06DB9A]"></div>
                 <div>
-                  <p className="font-bold text-white text-sm">
+                  <p className="font-bold text-[#004AAD] text-sm">
                     {t("whyUs.testimonialAuthor")}
                   </p>
-                  <p className="text-xs text-white/80 uppercase tracking-widest">
+                  <p className="text-xs text-[#004AAD]/80 uppercase tracking-widest">
                     {t("whyUs.testimonialRole")}
                   </p>
                 </div>
@@ -481,18 +481,18 @@ const Index = () => {
           </div>
           <div className="lg:w-1/2 grid grid-cols-2 gap-4 md:gap-8 content-center">
             {whyUsCards.map((item) => (
-              <div key={item.title} className="space-y-3 bg-white/5 p-4 md:p-8 rounded-xl border border-white/5 hover:bg-white/10 transition-all h-full flex flex-col items-center text-center">
-                <div className="bg-white/10 w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg border border-white/5">
+              <div key={item.title} className="space-y-3 bg-[#F5F5F5] p-4 md:p-8 rounded-xl border border-gray-100 hover:bg-white hover:shadow-xl transition-all h-full flex flex-col items-center text-center">
+                <div className="bg-[#004AAD]/10 w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center text-[#004AAD] shrink-0 shadow-sm border border-[#004AAD]/5">
                   {/* Scale icon down for mobile */}
                   <div className="scale-75 md:scale-100 flex items-center justify-center">
                     {item.icon}
                   </div>
                 </div>
                 <div className="space-y-1 md:space-y-2">
-                  <h4 className="text-[13px] md:text-lg font-bold text-white tracking-tight leading-tight">
+                  <h4 className="text-[13px] md:text-lg font-bold text-[#004AAD] tracking-tight leading-tight">
                     {item.title}
                   </h4>
-                  <p className="text-[10px] md:text-sm text-white/60 leading-relaxed font-light line-clamp-4">
+                  <p className="text-[10px] md:text-sm text-gray-600 leading-relaxed font-light line-clamp-4">
                     {item.desc}
                   </p>
                 </div>
@@ -503,19 +503,19 @@ const Index = () => {
       </section>
 
       {/* Niche Categories — Vertical Specialization */}
-      <section className="h-screen flex items-center bg-[#004AAD] text-white relative overflow-hidden py-12">
+      <section className="h-screen flex items-center bg-[#F5F5F5] text-[#004AAD] relative overflow-hidden py-12">
         {/* Subtle background texture */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'radial-gradient(white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+        <div className="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#004AAD 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
         <div className="site-container relative z-10 w-full">
           <div className="text-center mb-10">
-            <h2 className="font-serif-display text-3xl md:text-4xl text-white mb-2 tracking-tight flex flex-wrap justify-center gap-x-[0.3em]">
-              <ScrollTextEffect per="word" preset="blur" as="span">
+            <h2 className="font-serif-display text-3xl md:text-4xl text-[#004AAD] mb-2 tracking-tight flex flex-wrap justify-center gap-x-[0.3em]">
+              <span>
                 {t("niches.heading1")}
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="span" className="text-[#06DB9A]" delay={0.3}>
+              </span>
+              <span className="text-[#06DB9A]">
                 {t("niches.heading2")}
-              </ScrollTextEffect>
+              </span>
             </h2>
           </div>
 
@@ -523,12 +523,12 @@ const Index = () => {
             {nicheCategories.map((niche) => (
               <div
                 key={niche.id}
-                className="bg-white/10 border border-white/10 rounded-xl p-6 flex flex-col items-center text-center space-y-3"
+                className="bg-white border border-gray-100 rounded-xl p-6 flex flex-col items-center text-center space-y-3 hover:shadow-lg transition-all"
               >
-                <div className="text-white">
+                <div className="text-[#004AAD]">
                   {niche.icon}
                 </div>
-                <h3 className="font-bold text-lg text-white">
+                <h3 className="font-bold text-lg text-[#004AAD]">
                   {niche.name}
                 </h3>
               </div>
@@ -538,59 +538,58 @@ const Index = () => {
       </section>
 
       {/* CTA — Seamless Procurement (Animated Layout) */}
-      <section className="relative mx-auto py-24 bg-[#004AAD] overflow-hidden">
+      <section className="relative mx-auto py-24 bg-white overflow-hidden">
         {/* Background Decoration */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#06DB9A]/5 rounded-full blur-[100px] opacity-30 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#06DB9A]/5 rounded-full blur-[100px] opacity-30 pointer-events-none" />
 
         <div className="site-container relative z-10">
           <div className="h-full">
-            <div className="relative z-20 h-full overflow-hidden rounded-[2.5rem] md:rounded-[3rem] border border-white/50 bg-gradient-to-br from-white/20 via-white/5 to-transparent backdrop-blur-[40px] shadow-[inset_0_2px_8px_rgba(255,255,255,0.4),inset_0_0_20px_rgba(255,255,255,0.1)] transition-all duration-700">
+            <div className="relative z-20 h-full overflow-hidden rounded-[2.5rem] md:rounded-[3rem] border border-[#004AAD]/20 bg-gradient-to-br from-[#004AAD]/5 via-white to-transparent backdrop-blur-[40px] shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-all duration-700">
 
               {/* Star Dots Faux Particle Effect */}
               <div
                 className="absolute inset-0 z-0 opacity-100 pointer-events-none"
                 style={{
-                  backgroundImage: 'radial-gradient(circle at center, rgba(255,255,255,0.15) 1px, transparent 1px)',
+                  backgroundImage: 'radial-gradient(circle at center, rgba(0,74,173,0.05) 1px, transparent 1px)',
                   backgroundSize: '24px 24px',
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#004AAD]/80 via-transparent to-transparent z-0 pointer-events-none" />
 
               {/* ── MOBILE LAYOUT ── */}
               <div className="flex flex-col md:hidden p-8 gap-8 relative z-10">
                 <div className="text-center">
-                  <h3 className="text-3xl font-serif-display text-white mb-3 leading-tight">
+                  <h3 className="text-3xl font-serif-display text-[#004AAD] mb-3 leading-tight">
                     {t("procurement.heading")} <br /><span className="text-[#06DB9A]">{t("procurement.headingHighlight")}</span>
                   </h3>
-                  <p className="text-sm text-white/80 font-light leading-relaxed">
+                  <p className="text-sm text-gray-600 font-light leading-relaxed">
                     {t("procurement.description")}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-white text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
+                  <div className="rounded-full border border-gray-100 bg-white px-3 py-2 text-[10px] font-bold tracking-widest text-[#004AAD] text-center uppercase shadow-sm">
                     {t("procurement.priorityShipping")}
                   </div>
-                  <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
+                  <div className="rounded-full border border-gray-100 bg-white px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase shadow-sm">
                     {t("procurement.net3060")}
                   </div>
-                  <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-white text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
+                  <div className="rounded-full border border-gray-100 bg-white px-3 py-2 text-[10px] font-bold tracking-widest text-[#004AAD] text-center uppercase shadow-sm">
                     {t("procurement.globalLogistics")}
                   </div>
-                  <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
+                  <div className="rounded-full border border-gray-100 bg-white px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase shadow-sm">
                     {t("procurement.b2bPortals")}
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-3 mt-2">
                   <Link to="/contact">
-                    <button className="w-full bg-[#06DB9A] text-[#004AAD] hover:opacity-90 rounded-full h-12 font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 relative z-20">
+                    <button className="w-full bg-[#004AAD] text-white hover:opacity-90 rounded-full h-12 font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 relative z-20">
                       {t("procurement.contactConcierge")}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </Link>
-                  <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center gap-2 border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-white rounded-full h-12 transition-all font-bold uppercase tracking-widest text-xs backdrop-blur-md shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
+                  <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center gap-2 border border-gray-200 bg-white text-[#004AAD] rounded-full h-12 transition-all font-bold uppercase tracking-widest text-xs shadow-sm relative z-20">
                     <WhatsAppIcon className="w-6 h-6 text-[#06DB9A]" />
                     {t("procurement.whatsappWholesale")}
                   </a>
@@ -603,22 +602,22 @@ const Index = () => {
                 {/* Content Area */}
                 <div className="flex flex-col justify-center w-1/2">
                   <div className="flex flex-col mb-8">
-                    <h3 className="text-4xl lg:text-5xl font-serif-display text-white mb-4 leading-tight translate-x-1 transition-transform duration-500">
+                    <h3 className="text-4xl lg:text-5xl font-serif-display text-[#004AAD] mb-4 leading-tight translate-x-1 transition-transform duration-500">
                       {t("procurement.heading")} <span className="text-[#06DB9A]">{t("procurement.headingHighlight")}</span>
                     </h3>
-                    <p className="text-base text-white/70 font-light leading-relaxed max-w-sm">
+                    <p className="text-base text-gray-600 font-light leading-relaxed max-w-sm">
                       {t("procurement.descriptionDesktop")}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-4 items-center">
                     <Link to="/contact">
-                      <button className="bg-[#06DB9A] text-[#004AAD] hover:bg-white hover:scale-105 rounded-full px-6 h-12 font-bold uppercase tracking-widest text-xs transition-all shadow-[0_0_20px_rgba(6, 219, 154, 0.3)] flex items-center gap-2 group/btn relative z-20">
+                      <button className="bg-[#004AAD] text-white hover:bg-[#004AAD]/90 hover:scale-105 rounded-full px-6 h-12 font-bold uppercase tracking-widest text-xs transition-all shadow-[0_10px_20px_rgba(0,74,173,0.15)] flex items-center gap-2 group/btn relative z-20">
                         {t("procurement.partnerWithUs")}
                         <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                       </button>
                     </Link>
-                    <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-[#06DB9A] rounded-full w-12 h-12 transition-all hover:scale-110 backdrop-blur-xl shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
+                    <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center border border-gray-200 bg-white text-[#06DB9A] rounded-full w-12 h-12 transition-all hover:scale-110 shadow-sm relative z-20">
                       <WhatsAppIcon className="w-6 h-6" />
                     </a>
                   </div>
@@ -631,20 +630,20 @@ const Index = () => {
                     <div className="w-20 h-20 bg-gradient-to-br from-white/20 to-transparent rounded-[2rem] flex items-center justify-center border border-[#06DB9A]/50 backdrop-blur-[40px] relative z-20 scale-110 transition-all duration-700 shadow-[inset_0_2px_8px_rgba(255,255,255,0.4)]">
                       <Layers className="w-8 h-8 text-[#06DB9A] rotate-12 transition-transform duration-700 drop-shadow-[0_0_10px_rgba(6,219,154,0.4)]" />
                     </div>
-                    <div className="absolute inset-0 bg-[#06DB9A]/60 rounded-[2rem] blur-xl animate-pulse transition-all duration-700" />
+                    <div className="absolute inset-0 bg-[#06DB9A]/20 rounded-[2rem] blur-xl animate-pulse transition-all duration-700" />
                   </div>
 
                   {/* Badges / Satellites */}
-                  <div id="badge-1" style={{ opacity: 1 }} className="absolute top-8 right-[10%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
+                  <div id="badge-1" style={{ opacity: 1 }} className="absolute top-8 right-[10%] rounded-full border border-gray-200 bg-gray-50/50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#004AAD] backdrop-blur-xl cursor-default shadow-sm z-20">
                     {t("procurement.priorityShipping")}
                   </div>
-                  <div id="badge-2" style={{ opacity: 1 }} className="absolute left-[5%] top-20 rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
+                  <div id="badge-2" style={{ opacity: 1 }} className="absolute left-[5%] top-20 rounded-full border border-gray-200 bg-gray-50/50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-sm z-20">
                     {t("procurement.net3060")}
                   </div>
-                  <div id="badge-3" style={{ opacity: 1 }} className="absolute bottom-16 right-[5%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
+                  <div id="badge-3" style={{ opacity: 1 }} className="absolute bottom-16 right-[5%] rounded-full border border-gray-200 bg-gray-50/50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#004AAD] backdrop-blur-xl cursor-default shadow-sm z-20">
                     {t("procurement.globalLogistics")}
                   </div>
-                  <div id="badge-4" style={{ opacity: 1 }} className="absolute bottom-6 left-[10%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
+                  <div id="badge-4" style={{ opacity: 1 }} className="absolute bottom-6 left-[10%] rounded-full border border-gray-200 bg-gray-50/50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-sm z-20">
                     {t("procurement.b2bPortals")}
                   </div>
 

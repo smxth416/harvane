@@ -1,7 +1,8 @@
 {
   "navbar": {
     "home": "Home",
-    "collections": "Collections",
+    "collections": "Products",
+    "whoWeServe": "Who We Serve",
     "about": "About",
     "contact": "Contact",
     "quote": "Quote",
@@ -14,9 +15,9 @@
     "address": "Address"
   },
   "hero": {
-    "heading": "Hospitality Solutions That Genuinely Elevates Every Space You",
-    "headingHighlight": "Serve.",
-    "subheading": "Clinics, gyms, hotels, rentals, and residences - optimized for comfort, efficiency, and experience.",
+    "heading": "Textiles for all",
+    "headingHighlight": "hospitality",
+    "subheading": "Bed linen, towels, bathrobes and toiletries. Economy, intermediate and premium ranges. Stock in Portugal, fast delivery and wholesale prices.",
     "explore": "Explore",
     "contact": "Contact",
     "marquee": [
@@ -83,7 +84,6 @@
     "smartAccessDesc": "Contactless RFID cards & mobile keys.",
     "ecoTitle": "Eco-Friendly",
     "ecoDesc": "Sustainable, biodegradable amenities.",
-    "healthcareTitle": "Hospitals & Clinics",
     "healthcareDesc": "Durable, easy-care textiles for healthcare units. Rigorously compliant with clinical hygiene standards."
   },
   "whyUs": {
@@ -132,7 +132,7 @@
     "brandDescription": "The world's most trusted source for ultra-premium hospitality textiles. Since 1984, we have defined the luxury guest experience.",
     "navigation": "Navigation",
     "hotelsResorts": "Hotels & Resorts",
-    "collections": "Collections",
+    "collections": "Products",
     "aboutUs": "About Us",
     "contact": "Contact",
     "legal": "Legal",
