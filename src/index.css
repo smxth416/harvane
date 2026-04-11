@@ -545,21 +545,38 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     min-height: auto;
+    height: auto;
+    max-height: none;
   }
 
   .bento-linens,
   .bento-spa,
   .bento-tech,
   .bento-eco,
-  .bento-carts {
+  .bento-healthcare {
     grid-column: span 1;
     grid-row: auto;
     min-height: 280px;
   }
 
+  .bento-linens {
+    flex-direction: column;
+    min-height: 340px;
+  }
+
+  .bento-linens .bento-visual {
+    height: 55%;
+  }
+
+  .bento-tech, 
+  .bento-eco {
+    min-height: 240px;
+  }
+
   .bento-spa {
     flex-direction: column;
     text-align: center;
+    min-height: 320px;
   }
 
   .bento-spa .bento-visual {

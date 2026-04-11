@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
 import {
   Building2,
@@ -15,6 +16,7 @@ import {
   Calendar,
   Rocket,
   Target,
+  Wind,
 } from "lucide-react";
 
 // WhatsApp SVG icon
@@ -27,98 +29,80 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 const About = () => {
-  const timelineData = [
-    {
-      year: "1984",
-      title: "Foundation",
-      description: "Hotel Center was established in Lisbon, Portugal, with a vision to revolutionize hospitality textiles across Europe.",
-      icon: <Building2 className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-    {
-      year: "1995",
-      title: "European Expansion",
-      description: "Expanded operations to serve luxury hotels across Spain, France, and Italy, establishing our reputation for quality.",
-      icon: <Globe className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-    {
-      year: "2005",
-      title: "Innovation Award",
-      description: "Received the European Textile Innovation Award for our sustainable manufacturing processes and eco-friendly materials.",
-      icon: <Award className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-    {
-      year: "2012",
-      title: "Global Network",
-      description: "Launched our global logistics hub, enabling 24-48 hour delivery across Europe and partnerships with 500+ properties.",
-      icon: <Rocket className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-    {
-      year: "2018",
-      title: "Premium Collections",
-      description: "Introduced our three-tier product range: Economy, Intermediate, and Premium, catering to every hospitality segment.",
-      icon: <Sparkles className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-    {
-      year: "2024",
-      title: "Future Forward",
-      description: "Committed to 100% sustainable sourcing and carbon-neutral operations, leading the industry into a greener future.",
-      icon: <Target className="w-6 h-6" />,
-      color: "#06DB9A",
-    },
-  ];
+  const { t } = useTranslation();
+
+  const timelineYears = ["1984", "1995", "2005", "2012", "2018", "2024"] as const;
+  const timelineIcons: Record<string, JSX.Element> = {
+    "1984": <Building2 className="w-6 h-6" />,
+    "1995": <Globe className="w-6 h-6" />,
+    "2005": <Award className="w-6 h-6" />,
+    "2012": <Rocket className="w-6 h-6" />,
+    "2018": <Sparkles className="w-6 h-6" />,
+    "2024": <Target className="w-6 h-6" />,
+  };
+
+  const timelineData = timelineYears.map((year) => ({
+    year,
+    title: t(`about.timeline.${year}.title`),
+    description: t(`about.timeline.${year}.desc`),
+    icon: timelineIcons[year],
+    color: "#06DB9A",
+  }));
 
   return (
     <div className="bg-[#004AAD] text-white">
       <main>
-        {/* Hero Section */}
-        <section className="min-h-[90vh] flex flex-col items-center justify-center text-center bg-[#004AAD] relative overflow-hidden py-20">
-          {/* Subtle background pattern */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-          
-          <div className="site-container relative z-10">
-            <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-6 block">
-              About Hotel Center
-            </ScrollTextEffect>
-            <ScrollTextEffect per="word" preset="blur" as="h1" className="font-serif-display text-5xl md:text-7xl text-white tracking-tight leading-[1.1] mb-6">
-              Heritage in Every Thread
-            </ScrollTextEffect>
-            <ScrollTextEffect per="word" preset="slide" delay={0.3} as="p" className="text-white/70 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed">
-              Defining the atmosphere of the world's most prestigious interiors through bespoke textile engineering and timeless European craftsmanship.
-            </ScrollTextEffect>
+        {/* Hero Section — "Our Why" (Minimalist & Centered) */}
+        <section className="h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-[#004AAD] relative px-6 text-center">
+          <div className="relative z-10 max-w-3xl w-full flex flex-col items-center gap-6 md:gap-8">
+            {/* Unique Illustrative Icon — Wind to symbolize softness/fabric */}
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#06DB9A]/5 flex items-center justify-center border border-[#06DB9A]/15 mb-2 md:mb-4 relative group">
+              <div className="absolute inset-0 rounded-full bg-[#06DB9A]/5 animate-ping opacity-20" />
+              <Wind className="w-6 h-6 md:w-8 md:h-8 text-[#06DB9A] relative z-10" />
+            </div>
+
+            <div className="space-y-3 md:space-y-4">
+              <span className="text-[#06DB9A] font-bold tracking-[0.4em] uppercase text-[9px] md:text-[10px] block">
+                {t("about.label")}
+              </span>
+              <h1 className="font-serif-display text-[2.5rem] md:text-[5rem] xl:text-[6rem] leading-[1.1] md:leading-[1] tracking-tight text-white uppercase italic">
+                Our Why
+              </h1>
+            </div>
+
+            <div className="w-12 md:w-16 h-[1px] bg-white/20 mx-auto" />
+            
+            <p className="text-[15px] md:text-[21px] text-white/90 leading-relaxed font-light font-sans max-w-2xl px-2 md:px-4">
+              {t("about.heroDesc")}
+            </p>
           </div>
         </section>
 
         {/* Company Story Section */}
-        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
+        <section className="min-h-screen lg:min-h-[85vh] flex items-center bg-[#004AAD] py-20 md:py-32 whitespace-normal">
           <div className="site-container">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="space-y-6">
-                <ScrollTextEffect per="char" preset="fade" as="span" className="uppercase tracking-widest text-white/60 font-bold text-xs block">
-                  Our Story
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <div className="space-y-6 text-center lg:text-left">
+                <ScrollTextEffect per="char" preset="fade" as="span" className="uppercase tracking-widest text-[#06DB9A] font-bold text-[10px] md:text-xs block">
+                  {t("about.storyLabel")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white leading-tight">
-                  European Craftsmanship, Global Standard
+                <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-3xl md:text-5xl text-white leading-tight">
+                  {t("about.storyHeading")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 leading-relaxed text-base">
-                  Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.
+                <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 leading-relaxed text-[15px] md:text-base max-w-xl mx-auto lg:mx-0">
+                  {t("about.storyP1")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="slide" delay={0.3} as="p" className="text-white/70 leading-relaxed text-base">
-                  We don't just supply linens; we curate the tactile environment that stays with your guests long after they check out.
+                <ScrollTextEffect per="word" preset="slide" delay={0.3} as="p" className="text-white/70 leading-relaxed text-[15px] md:text-base max-w-xl mx-auto lg:mx-0">
+                  {t("about.storyP2")}
                 </ScrollTextEffect>
               </div>
-              
-              <div className="relative group">
-                <div className="absolute -inset-4 bg-[#06DB9A]/10 rounded-2xl blur-2xl group-hover:bg-[#06DB9A]/20 transition-all duration-700" />
-                <div className="relative h-[450px] overflow-hidden rounded-2xl border border-white/10">
-                  <img 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                    alt="Premium white cotton fabric" 
-                    src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" 
+
+              <div className="relative group max-w-md mx-auto lg:max-w-none w-full">
+                <div className="relative aspect-[4/3] lg:h-[450px] overflow-hidden rounded-2xl border border-white/10">
+                  <img
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    alt="Premium white cotton fabric"
+                    src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80"
                   />
                 </div>
               </div>
@@ -127,51 +111,45 @@ const About = () => {
         </section>
 
         {/* Timeline Journey Section */}
-        <section className="min-h-[95vh] flex items-center bg-[#004AAD] py-20 relative overflow-hidden">
-          {/* Background decoration */}
+        <section className="min-h-screen flex items-center bg-[#004AAD] py-20 relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-          
+
           <div className="site-container relative z-10">
-            <div className="text-center mb-16">
-              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
-                Our Journey
+            <div className="text-center mb-12 md:mb-20 px-4">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-[#06DB9A] font-bold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">
+                {t("about.journeyLabel")}
               </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white mb-4">
-                40 Years of Excellence
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-3xl md:text-5xl text-white mb-4">
+                {t("about.journeyHeading")}
               </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/60 text-base max-w-2xl mx-auto">
-                From a small Lisbon workshop to a global leader in hospitality textiles
+              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/60 text-sm md:text-base max-w-2xl mx-auto font-light">
+                {t("about.journeyDesc")}
               </ScrollTextEffect>
             </div>
 
-            <div className="relative max-w-5xl mx-auto">
-              {/* Timeline line */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-white/10 hidden lg:block" />
-              
-              <div className="space-y-12">
+            <div className="relative max-w-5xl mx-auto px-4 md:px-0">
+              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-white/10 hidden lg:block" />
+
+              <div className="space-y-8 md:space-y-16">
                 {timelineData.map((item, index) => (
                   <div
                     key={item.year}
-                    className={`relative flex items-center gap-8 ${
-                      index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                    } flex-col`}
+                    className={`relative flex items-center gap-8 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                      } flex-col`}
                   >
-                    {/* Content Card */}
-                    <div className={`w-full lg:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'} text-center`}>
-                      <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-500 hover:border-[#06DB9A]/30 group">
-                        <div className="flex items-center gap-3 mb-3 justify-center lg:justify-start" style={{ flexDirection: index % 2 === 0 ? 'row-reverse' : 'row' }}>
-                          <div className="w-10 h-10 rounded-full bg-[#06DB9A]/20 flex items-center justify-center text-[#06DB9A] group-hover:bg-[#06DB9A]/30 transition-all">
+                    <div className={`w-full lg:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'lg:text-right text-center' : 'lg:text-left text-center'}`}>
+                      <div className="bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/[0.06] transition-all duration-500 hover:border-[#06DB9A]/30 group">
+                        <div className={`flex items-center gap-4 mb-4 justify-center ${index % 2 === 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
+                          <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#06DB9A]/10 flex items-center justify-center text-[#06DB9A] group-hover:bg-[#06DB9A]/20 transition-all border border-[#06DB9A]/20">
                             {item.icon}
                           </div>
-                          <span className="font-serif-display text-2xl text-white">{item.year}</span>
+                          <span className="font-serif-display text-2xl md:text-3xl text-white">{item.year}</span>
                         </div>
-                        <h3 className="font-serif-display text-xl text-white mb-2">{item.title}</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
+                        <h3 className="font-serif-display text-xl md:text-2xl text-white mb-3 tracking-tight">{item.title}</h3>
+                        <p className="text-white/50 text-[13px] md:text-sm leading-relaxed font-light">{item.description}</p>
                       </div>
                     </div>
-
-                    {/* Center dot */}
-                    <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-[#06DB9A] border-4 border-[#004AAD] z-10 shadow-lg shadow-[#06DB9A]/50" />
+                    <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-[#06DB9A] border-4 border-[#004AAD] z-10" />
                   </div>
                 ))}
               </div>
@@ -180,48 +158,33 @@ const About = () => {
         </section>
 
         {/* Values Section */}
-        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
+        <section className="min-h-screen lg:min-h-[85vh] flex items-center bg-[#004AAD] py-20 px-4">
           <div className="site-container">
-            <div className="text-center mb-16">
-              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
-                Our Values
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white">
-                What Drives Us
-              </ScrollTextEffect>
+            <div className="text-center mb-12 md:mb-16">
+              <span className="text-[#06DB9A] font-bold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">
+                {t("about.valuesLabel")}
+              </span>
+              <h2 className="font-serif-display text-3xl md:text-5xl text-white">
+                {t("about.valuesHeading")}
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               {[
-                {
-                  icon: <Heart className="w-8 h-8" />,
-                  title: "Guest-Centric Quality",
-                  description: "Every thread is woven with the end user in mind, ensuring unparalleled comfort and lasting impressions.",
-                },
-                {
-                  icon: <Shield className="w-8 h-8" />,
-                  title: "Reliability & Trust",
-                  description: "Four decades of consistent excellence, on-time delivery, and unwavering commitment to our partners.",
-                },
-                {
-                  icon: <Leaf className="w-8 h-8" />,
-                  title: "Sustainable Future",
-                  description: "Leading the industry with eco-friendly materials and carbon-neutral operations for a better tomorrow.",
-                },
-              ].map((value, index) => (
-                <div
-                  key={value.title}
-                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-500 hover:border-[#06DB9A]/30 hover:-translate-y-2 group"
-                >
-                  <div className="w-16 h-16 rounded-2xl bg-[#06DB9A]/10 flex items-center justify-center text-[#06DB9A] mb-6 group-hover:bg-[#06DB9A]/20 transition-all">
+                { icon: <Heart className="w-6 h-6 md:w-8 md:h-8" />, title: t("about.guestCentric"), description: t("about.guestCentricDesc") },
+                { icon: <Shield className="w-6 h-6 md:w-8 md:h-8" />, title: t("about.reliability"), description: t("about.reliabilityDesc") },
+                { icon: <Leaf className="w-6 h-6 md:w-8 md:h-8" />, title: t("about.sustainable"), description: t("about.sustainableDesc") },
+              ].map((value) => (
+                <div key={value.title} className="bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/[0.07] transition-all duration-500 hover:border-[#06DB9A]/30 flex flex-col items-center text-center group">
+                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#06DB9A]/10 flex items-center justify-center text-[#06DB9A] mb-6 group-hover:bg-[#06DB9A]/20 transition-all border border-[#06DB9A]/10">
                     {value.icon}
                   </div>
-                  <ScrollTextEffect per="char" preset="fade" delay={index * 0.1} as="h3" className="font-serif-display text-xl text-white mb-3">
+                  <h3 className="font-serif-display text-lg md:text-xl text-white mb-3">
                     {value.title}
-                  </ScrollTextEffect>
-                  <ScrollTextEffect per="word" preset="blur" delay={index * 0.1 + 0.2} as="p" className="text-white/60 text-sm leading-relaxed">
+                  </h3>
+                  <p className="text-white/60 text-sm leading-relaxed font-light">
                     {value.description}
-                  </ScrollTextEffect>
+                  </p>
                 </div>
               ))}
             </div>
@@ -229,56 +192,29 @@ const About = () => {
         </section>
 
         {/* Metrics Section */}
-        <section className="min-h-[85vh] flex items-center bg-[#004AAD] py-20">
+        <section className="min-h-screen lg:min-h-[85vh] flex items-center bg-[#004AAD] py-20 px-4">
           <div className="site-container">
-            <div className="text-center mb-16">
-              <ScrollTextEffect per="char" preset="fade" as="span" className="text-white/60 font-bold tracking-widest uppercase text-xs mb-4 block">
-                By The Numbers
+            <div className="text-center mb-12 md:mb-16">
+              <ScrollTextEffect per="char" preset="fade" as="span" className="text-[#06DB9A] font-bold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">
+                {t("about.metricsLabel")}
               </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white">
-                Our Impact
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-3xl md:text-5xl text-white">
+                {t("about.metricsHeading")}
               </ScrollTextEffect>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {[
-                {
-                  icon: <Calendar className="w-7 h-7" />,
-                  number: "40+",
-                  label: "Years of Excellence",
-                  bg: "bg-white/10",
-                  textColor: "text-white",
-                },
-                {
-                  icon: <Users className="w-7 h-7" />,
-                  number: "500+",
-                  label: "Luxury Partnerships",
-                  bg: "bg-[#06DB9A]",
-                  textColor: "text-[#004AAD]",
-                },
-                {
-                  icon: <Globe className="w-7 h-7" />,
-                  number: "25+",
-                  label: "Countries Served",
-                  bg: "bg-[#06DB9A]/10",
-                  textColor: "text-white",
-                },
-                {
-                  icon: <TrendingUp className="w-7 h-7" />,
-                  number: "100%",
-                  label: "Sustainable Sourcing",
-                  bg: "bg-white/5",
-                  textColor: "text-white",
-                },
+                { icon: <Calendar className="w-6 h-6" />, number: "40+", label: t("about.yearsExcellence"), bg: "bg-white/5", textColor: "text-white" },
+                { icon: <Users className="w-6 h-6" />, number: "500+", label: t("about.luxuryPartnerships"), bg: "bg-[#06DB9A]", textColor: "text-[#004AAD]" },
+                { icon: <Globe className="w-6 h-6" />, number: "25+", label: t("about.countriesServed"), bg: "bg-white/10", textColor: "text-white" },
+                { icon: <TrendingUp className="w-6 h-6" />, number: "100%", label: t("about.sustainableSourcing"), bg: "bg-white/[0.03]", textColor: "text-white" },
               ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className={`${stat.bg} p-8 rounded-2xl flex flex-col justify-between h-56 hover:scale-105 transition-transform duration-500 border border-white/5`}
-                >
-                  <div className={`${stat.textColor} opacity-60`}>{stat.icon}</div>
+                <div key={stat.label} className={`${stat.bg} p-6 md:p-8 rounded-2xl flex flex-col justify-between h-44 md:h-56 hover:bg-white/10 transition-all duration-500 border border-white/5 group`}>
+                  <div className={`${stat.textColor} opacity-40 group-hover:opacity-100 transition-opacity`}>{stat.icon}</div>
                   <div>
-                    <div className={`${stat.textColor} font-serif-display text-4xl mb-2`}>{stat.number}</div>
-                    <p className={`${stat.textColor} opacity-70 font-medium text-xs uppercase tracking-wider`}>
+                    <div className={`${stat.textColor} font-serif-display text-2xl md:text-4xl mb-1 md:mb-2`}>{stat.number}</div>
+                    <p className={`${stat.textColor} opacity-60 font-medium text-[9px] md:text-[10px] uppercase tracking-wider leading-tight`}>
                       {stat.label}
                     </p>
                   </div>
@@ -289,36 +225,30 @@ const About = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="min-h-[85vh] flex items-center bg-gradient-to-br from-[#004AAD] via-[#004AAD] to-[#06DB9A]/20 py-20 relative overflow-hidden">
-          {/* Decorative elements */}
-          <div className="absolute top-20 right-20 w-64 h-64 bg-[#06DB9A]/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-          
-          <div className="site-container relative z-10">
-            <div className="text-center max-w-3xl mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-12 md:p-16">
-              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl mb-6 text-white">
-                Let's Elevate Your Brand
+        <section className="min-h-screen lg:min-h-[85vh] flex items-center bg-[#004AAD] py-20 relative overflow-hidden px-4 md:px-6">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#06DB9A]/5 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/[0.02] rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="site-container relative z-10 w-full">
+            <div className="text-center max-w-3xl mx-auto bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-8 md:p-16 shadow-2xl">
+              <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-3xl md:text-5xl mb-2 text-white leading-tight">
+                {t("about.ctaHeading")}
               </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/70 text-base md:text-lg mb-10 leading-relaxed">
-                Partner with Hotel Center to redefine luxury through textiles. Experience the difference that 40 years of expertise can make.
+              <a href="mailto:vendas@hotelcenter.pt" className="text-[#06DB9A] hover:text-white transition-colors duration-300 text-sm md:text-base font-medium tracking-wide mb-8 inline-block opacity-80 hover:opacity-100">
+                vendas@hotelcenter.pt
+              </a>
+              <ScrollTextEffect per="word" preset="slide" delay={0.2} as="p" className="text-white/60 text-[15px] md:text-lg mb-10 leading-relaxed font-light">
+                {t("about.ctaDesc")}
               </ScrollTextEffect>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="https://wa.me/351210000000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#06DB9A] text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-[#05c589] transition-all duration-300 hover:scale-105"
-                >
+                <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." target="_blank" rel="noopener noreferrer" className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#06DB9A] text-[#004AAD] font-bold text-[11px] md:text-xs uppercase tracking-widest hover:bg-[#05c589] transition-all duration-300 hover:scale-105 shadow-xl">
                   <WhatsAppIcon className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-                  WhatsApp Concierge
+                  {t("about.whatsappConcierge")}
                 </a>
-                <Link
-                  to="/contact"
-                  className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-[#004AAD] font-bold text-sm uppercase tracking-wider hover:bg-white/90 transition-all duration-300 hover:scale-105"
-                >
+                <Link to="/contact" className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-[#004AAD] font-bold text-[11px] md:text-xs uppercase tracking-widest hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-xl border border-white/20">
                   <Mail className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-                  Email Our Team
+                  {t("about.emailTeam")}
                 </Link>
               </div>
             </div>

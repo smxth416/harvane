@@ -46,7 +46,7 @@ export function ScrollTextEffect({
   }, []);
 
   return (
-    <div ref={ref} style={{ minHeight: 'fit-content', display: 'contents' }}>
+    <div ref={ref} style={{ minHeight: 'fit-content' }}>
       <TextEffect
         per={per}
         as={as}

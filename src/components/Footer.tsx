@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Mail,
   Phone,
@@ -13,36 +14,45 @@ import {
 import { FooterBackgroundGradient, TextHoverEffect } from "@/components/ui/hover-footer";
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   // Footer link data ported from original
   const navigationLinks = [
-    { label: "Hotels & Resorts", href: "/" },
-    { label: "Collections", href: "/collections" },
-    { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: t("footer.hotelsResorts"), href: "/" },
+    { label: t("footer.collections"), href: "/collections" },
+    { label: t("footer.aboutUs"), href: "/about" },
+    { label: t("footer.contact"), href: "/contact" },
   ];
 
   const legalLinks = [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Wholesale Policy", href: "#" },
-    { label: "Global Logistics", href: "#" },
+    { label: t("footer.privacyPolicy"), href: "/privacy-policy" },
+    { label: t("footer.termsOfService"), href: "/terms-of-service" },
+    { label: t("footer.sitemap"), href: "/" },
+
+
   ];
 
   // Contact info
   const contactInfo = [
     {
       icon: <Mail size={18} className="text-[#06DB9A]" />,
-      text: "hello@hotelcenter.pt",
-      href: "mailto:hello@hotelcenter.pt",
+      text: "vendas@hotelcenter.pt",
+      href: "mailto:vendas@hotelcenter.pt",
     },
     {
       icon: <Phone size={18} className="text-[#06DB9A]" />,
-      text: "+351 210 000 000",
-      href: "tel:+351210000000",
+      text: "+351 926 679 237",
+      href: "tel:+351926679237",
     },
     {
       icon: <MapPin size={18} className="text-[#06DB9A]" />,
-      text: "Lisbon, Portugal",
+      text: "Escritório: Av. Almirante Reis Nº136A, 1150-023 Lisboa",
+      label: t("footer.office"),
+    },
+    {
+      icon: <MapPin size={18} className="text-[#06DB9A]" />,
+      text: "Armazém: Quinta da Mata, Bloco 1, Armazém I, Zona B, 2670-350 Sete Casas, Loures",
+      label: t("footer.warehouse"),
     },
   ];
 
@@ -69,18 +79,18 @@ const Footer = () => {
               />
             </div>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs font-light">
-              The world's most trusted source for ultra-premium hospitality textiles. Since 1984, we have defined the luxury guest experience.
+              {t("footer.brandDescription")}
             </p>
           </div>
 
           {/* Navigation Links */}
           <div>
             <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
-              Navigation
+              {t("footer.navigation")}
             </h4>
             <ul className="space-y-3">
               {navigationLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.href + link.label}>
                   <Link
                     to={link.href}
                     className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
@@ -95,17 +105,26 @@ const Footer = () => {
           {/* Legal Links */}
           <div>
             <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
-              Legal
+              {t("footer.legal")}
             </h4>
             <ul className="space-y-3">
               {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
-                  >
-                    {link.label}
-                  </a>
+                <li key={link.href + link.label}>
+                  {link.href.startsWith('/') ? (
+                    <Link
+                      to={link.href}
+                      className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-white/60 hover:text-[#06DB9A] transition-colors text-sm font-medium"
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -114,24 +133,33 @@ const Footer = () => {
           {/* Contact section */}
           <div>
             <h4 className="text-white text-lg font-serif-display font-semibold mb-6">
-              Connect
+              {t("footer.connect")}
             </h4>
             <ul className="space-y-4">
               {contactInfo.map((item, i) => (
-                <li key={i} className="flex items-center space-x-3 text-sm">
-                  {item.icon}
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="text-white/60 hover:text-[#06DB9A] transition-colors"
-                    >
-                      {item.text}
-                    </a>
-                  ) : (
-                    <span className="text-white/60">
-                      {item.text}
-                    </span>
-                  )}
+                <li key={i} className="flex items-start space-x-3 text-sm">
+                  <span className="mt-0.5">{item.icon}</span>
+                  <div className="flex flex-col">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="text-white/60 hover:text-[#06DB9A] transition-colors"
+                      >
+                        {item.text}
+                      </a>
+                    ) : (
+                      <>
+                        {item.label && (
+                          <span className="text-white/80 font-semibold text-xs mb-0.5">
+                            {item.label}
+                          </span>
+                        )}
+                        <span className="text-white/60 leading-relaxed">
+                          {item.text}
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -156,13 +184,13 @@ const Footer = () => {
 
           {/* Copyright */}
           <p>
-            &copy; {new Date().getFullYear()} HOTEL CENTER. All rights reserved.
+            {t("footer.copyright", { year: new Date().getFullYear() })}
           </p>
         </div>
       </div>
 
       {/* Text hover effect - Displaying brand name */}
-      <div className="lg:flex hidden h-[10rem] mt-4 mb-8 relative z-10 overflow-hidden">
+      <div className="lg:flex hidden h-[10rem] relative z-10 overflow-hidden">
         <TextHoverEffect text="HOTEL CENTER" className="z-10" />
       </div>
 

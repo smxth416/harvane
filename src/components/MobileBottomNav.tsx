@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Home, Package, Info, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 // WhatsApp SVG icon
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -13,15 +14,16 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 const MobileBottomNav = () => {
   const location = useLocation();
+  const { t } = useTranslation();
 
   const leftNavItems = [
-    { name: "Home", path: "/", icon: Home },
-    { name: "Collections", path: "/collections", icon: Package },
+    { name: t("navbar.home"), path: "/", icon: Home },
+    { name: t("navbar.collections"), path: "/collections", icon: Package },
   ];
 
   const rightNavItems = [
-    { name: "About", path: "/about", icon: Info },
-    { name: "Contact", path: "/contact", icon: Mail },
+    { name: t("navbar.about"), path: "/about", icon: Info },
+    { name: t("navbar.contact"), path: "/contact", icon: Mail },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -43,7 +45,7 @@ const MobileBottomNav = () => {
 
         {/* Floating Action Button (WhatsApp) */}
         <a
-          href="https://wa.me/351210000000"
+          href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria."
           target="_blank"
           rel="noopener noreferrer"
           className="absolute -top-[22px] md:-top-[26px] left-1/2 -translate-x-1/2 w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-[#06DB9A] rounded-full flex items-center justify-center text-white z-[3] hover:scale-95 active:scale-90 transition-transform duration-200"
@@ -62,7 +64,7 @@ const MobileBottomNav = () => {
             const active = isActive(item.path);
             
             return (
-              <li key={item.name}>
+              <li key={item.path}>
                 <Link
                   to={item.path}
                   className={cn(
@@ -94,7 +96,7 @@ const MobileBottomNav = () => {
             const active = isActive(item.path);
             
             return (
-              <li key={item.name}>
+              <li key={item.path}>
                 <Link
                   to={item.path}
                   className={cn(

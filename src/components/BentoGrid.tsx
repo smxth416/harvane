@@ -1,9 +1,11 @@
-import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
+import { useTranslation } from "react-i18next";
 
 const BentoGrid = () => {
+  const { t } = useTranslation();
+
   return (
-    <section className="h-screen flex items-center justify-center bg-[#004AAD] py-20">
-      <div className="site-container h-full flex items-center justify-center">
+    <section className="min-h-screen lg:h-screen w-full flex items-center justify-center bg-[#004AAD] py-24 lg:py-0">
+      <div className="site-container h-full w-full flex items-center justify-center px-5 md:px-8 lg:px-0">
         <div className="bento-grid-container">
 
           {/* Premium Linens & Bedding - 2x2 Large */}
@@ -20,24 +22,24 @@ const BentoGrid = () => {
               </svg>
             </div>
             <div className="bento-content">
-              <ScrollTextEffect per="char" preset="fade" as="h2" className="bento-title">
-                Premium Linens & Bedding
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="bento-subtitle">
-                Elevate guest comfort with our 800-thread count Egyptian cotton sheets, luxurious duvets, and hypoallergenic pillows designed for perfect sleep.
-              </ScrollTextEffect>
+              <h2 className="bento-title">
+                {t("bento.linensTitle")}
+              </h2>
+              <p className="bento-subtitle">
+                {t("bento.linensDesc")}
+              </p>
             </div>
           </div>
 
           {/* Spa & Toiletries - 2x1 Horizontal */}
           <div className="bento-card bento-spa group">
             <div className="bento-content">
-              <ScrollTextEffect per="char" preset="fade" as="h2" className="bento-title">
-                Spa & Toiletries
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="bento-subtitle">
-                Curated botanical shampoos, artisanal soaps, and plush bathrobes for the ultimate relaxation.
-              </ScrollTextEffect>
+              <h2 className="bento-title">
+                {t("bento.spaTitle")}
+              </h2>
+              <p className="bento-subtitle">
+                {t("bento.spaDesc")}
+              </p>
             </div>
             <div className="bento-visual">
               <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" fill="none" className="w-full h-full">
@@ -64,12 +66,12 @@ const BentoGrid = () => {
               </svg>
             </div>
             <div className="bento-content">
-              <ScrollTextEffect per="char" preset="fade" as="h2" className="bento-title">
-                Smart Access
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="bento-subtitle">
-                Contactless RFID cards & mobile keys.
-              </ScrollTextEffect>
+              <h2 className="bento-title">
+                {t("bento.smartAccessTitle")}
+              </h2>
+              <p className="bento-subtitle">
+                {t("bento.smartAccessDesc")}
+              </p>
             </div>
           </div>
 
@@ -83,24 +85,24 @@ const BentoGrid = () => {
               </svg>
             </div>
             <div className="bento-content">
-              <ScrollTextEffect per="char" preset="fade" as="h2" className="bento-title">
-                Eco-Friendly
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="bento-subtitle">
-                Sustainable, biodegradable amenities.
-              </ScrollTextEffect>
+              <h2 className="bento-title">
+                {t("bento.ecoTitle")}
+              </h2>
+              <p className="bento-subtitle">
+                {t("bento.ecoDesc")}
+              </p>
             </div>
           </div>
 
           {/* Hospitals & Clinics - 4x1 Bottom Bar (UPGRADED) */}
           <div className="bento-card bento-healthcare group">
             <div className="bento-content relative z-10 pointer-events-none">
-              <ScrollTextEffect per="char" preset="fade" as="h2" className="bento-title">
-                Hospitals & Clinics
-              </ScrollTextEffect>
-              <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="bento-subtitle">
-                Durable, easy-care textiles for healthcare units. Rigorously compliant with clinical hygiene standards.
-              </ScrollTextEffect>
+              <h2 className="bento-title">
+                {t("bento.healthcareTitle")}
+              </h2>
+              <p className="bento-subtitle">
+                {t("bento.healthcareDesc")}
+              </p>
             </div>
 
             <div className="bento-visual absolute inset-0 w-full h-full">
@@ -175,7 +177,7 @@ const BentoGrid = () => {
                 {/* =======================================================
                     LAYER 1: STANDARD STATE (Subdued Clinical Blue)
                     ======================================================= */}
-                <g className="base-layer" stroke="#004AAD" strokeWidth="1.5" mask="url(#base-mask)">
+                <g className="base-layer" stroke="#004AAD" strokeWidth="1.5" mask="url(#m-base)">
                   {/* Icon 1: EKG Monitor */}
                   <g transform="translate(60, 90)">
                     <g className="float-1">
@@ -211,7 +213,7 @@ const BentoGrid = () => {
                 {/* =======================================================
                     LAYER 2: X-RAY STATE (Revealed only by the scanner)
                     ======================================================= */}
-                <g mask="url(#processed-mask)">
+                <g mask="url(#m-proc)">
                   {/* Neon processed state */}
                   <rect width="100%" height="100%" fill="rgba(6, 219, 154, 0.03)" />
 

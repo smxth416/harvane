@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -11,6 +12,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 const WhatsAppButton = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,15 +38,15 @@ const WhatsAppButton = () => {
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
-          href="https://wa.me/3519558011107"
+          href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria."
           target="_blank"
           rel="noopener noreferrer"
           className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-[40px] text-[#06DB9A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_32px_rgba(0,0,0,0.3)] hover:bg-white/[0.12] hover:border-white/30 transition-all group"
-          aria-label="Contact us on WhatsApp"
+          aria-label={t("whatsapp.chatWithUs")}
         >
       <WhatsAppIcon className="w-8 h-8 group-hover:rotate-12 transition-transform" />
       <span className="absolute -top-12 right-0 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none whitespace-nowrap">
-        Chat with us
+        {t("whatsapp.chatWithUs")}
           </span>
 
           {/* Liquid Glass Glow */}

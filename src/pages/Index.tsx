@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Footer from "@/components/Footer";
 import BentoGrid from "@/components/BentoGrid";
 import { ScrollTextEffect } from "@/components/ui/scroll-text-effect";
@@ -7,16 +8,11 @@ import { useEffect } from "react";
 import {
   Hotel,
   Sparkles,
-  UtensilsCrossed,
   Building2,
-  Anchor,
   Home,
   ShieldCheck,
   Leaf,
   Package,
-  Palette,
-  Mail,
-  MessageCircle,
   MapPin,
   Truck,
   Layers,
@@ -24,6 +20,11 @@ import {
   CreditCard,
   ArrowRight,
   UserRound,
+  Dumbbell,
+  Droplets,
+  Stethoscope,
+  BedDouble,
+  KeyRound,
 } from "lucide-react";
 
 // Proper WhatsApp SVG icon
@@ -48,6 +49,7 @@ const FancyBrandButton = ({ children }: { children: React.ReactNode }) => (
 );
 
 const ExploreButton = () => {
+  const { t } = useTranslation();
   return (
     <Link to="/collections" className="explore-btn group">
       <span className="explore-icon-container">
@@ -63,18 +65,19 @@ const ExploreButton = () => {
           <circle cx="12" cy="12" r="1.5" fill="white" stroke="#004AAD" strokeWidth="0.5" />
         </svg>
       </span>
-      <p className="explore-text">Explore</p>
+      <p className="explore-text">{t("hero.explore")}</p>
     </Link>
   );
 };
 
 const ContactButton = () => {
+  const { t } = useTranslation();
   return (
     <Link
       to="/contact"
       className="flex items-center gap-1 pl-4 pr-0.5 py-0.5 rounded-full bg-white text-[#004AAD] text-[13px] font-bold uppercase tracking-[0.2em] hover:bg-white/90 transition-colors duration-200"
     >
-      Contact
+      {t("hero.contact")}
       <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#004AAD] shrink-0">
         <UserRound size={20} strokeWidth={1.8} className="text-white" />
       </span>
@@ -84,6 +87,7 @@ const ContactButton = () => {
 
 const Index = () => {
   const [scope, animate] = useAnimate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     animate(
@@ -120,38 +124,92 @@ const Index = () => {
     );
   }, [animate]);
 
+  const ecosystemCards = [
+    { icon: <Hotel className="w-7 h-7" />, title: t("ecosystem.globalHospitality"), desc: t("ecosystem.globalHospitalityDesc") },
+    { icon: <Home className="w-7 h-7" />, title: t("ecosystem.rentalPortfolios"), desc: t("ecosystem.rentalPortfoliosDesc") },
+    { icon: <Sparkles className="w-7 h-7" />, title: t("ecosystem.wellnessSpas"), desc: t("ecosystem.wellnessSpasDesc") },
+    { icon: <ShieldCheck className="w-7 h-7" />, title: t("ecosystem.healthcare"), desc: t("ecosystem.healthcareDesc") },
+    { icon: <Building2 className="w-7 h-7" />, title: t("ecosystem.residentialLiving"), desc: t("ecosystem.residentialLivingDesc") },
+    { icon: <Layers className="w-7 h-7" />, title: t("ecosystem.institutionalSectors"), desc: t("ecosystem.institutionalSectorsDesc") },
+  ];
+
+  const whyUsCards = [
+    { icon: <Truck className="w-5 h-5" />, title: t("whyUs.atScaleTitle"), desc: t("whyUs.atScaleDesc") },
+    { icon: <Layers className="w-5 h-5" />, title: t("whyUs.unifiedTitle"), desc: t("whyUs.unifiedDesc") },
+    { icon: <Tag className="w-5 h-5" />, title: t("whyUs.smartPricingTitle"), desc: t("whyUs.smartPricingDesc") },
+    { icon: <ShieldCheck className="w-5 h-5" />, title: t("whyUs.continuityTitle"), desc: t("whyUs.continuityDesc") },
+  ];
+
+  const nicheCategories = [
+    { id: 'clinics', name: t("niches.clinics"), icon: <Stethoscope className="w-12 h-12" /> },
+    { id: 'gyms', name: t("niches.gyms"), icon: <Dumbbell className="w-12 h-12" /> },
+    { id: 'hospitals', name: t("niches.hospitals"), icon: <Building2 className="w-12 h-12" /> },
+    { id: 'hostels', name: t("niches.hostels"), icon: <BedDouble className="w-12 h-12" /> },
+    { id: 'hotels', name: t("niches.hotels"), icon: <Hotel className="w-12 h-12" /> },
+    { id: 'rentals', name: t("niches.shortTermRentals"), icon: <KeyRound className="w-12 h-12" /> },
+    { id: 'residences', name: t("niches.residences"), icon: <Home className="w-12 h-12" /> },
+    { id: 'spas', name: t("niches.spas"), icon: <Droplets className="w-12 h-12" /> },
+  ];
+
   return (
     <div className="bg-[#004AAD] text-white">
-      {/* Hero — full bleed */}
-      <header className="relative h-screen w-full flex items-end justify-start overflow-hidden pb-40">
-        <div className="absolute inset-0 z-0">
-          <img
-            className="w-full h-full object-cover scale-105"
-            alt="Hospitality interior"
-            src="/hero.webp"
-          />
-          {/* Bottom blend for smooth transition into next section */}
-          <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#004AAD] via-[#004AAD]/40 to-transparent" />
-        </div>
-
-        <div className="relative z-10 w-full px-4 md:px-8 lg:px-16">
-          <div className="max-w-3xl relative">
-            {/* Editorial gradient behind text block for maximum legibility */}
-            <div className="absolute -inset-12 bg-gradient-to-r from-black/20 via-black/10 to-transparent blur-3xl rounded-full -z-10" />
-            
+      {/* Hero — 4 Image Grid & Marquee - Optimized for 100vh with Header Clearance */}
+      <header className="relative h-screen min-h-[700px] w-full flex flex-col overflow-hidden bg-[#004AAD] pt-24 md:pt-32 pb-40 lg:pb-48">
+        <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12 2xl:gap-24 flex-1">
+          
+          {/* Left Text Content */}
+          <div className="w-full lg:w-1/2 relative space-y-6 md:space-y-8 z-20">
             <div className="space-y-4">
-              <h1 className="font-sans text-[2.4rem] md:text-[3.6rem] leading-[1.1] tracking-tight text-white text-left font-normal max-w-[860px]">
-                Hospitality Solutions That Genuinely Elevates Every Space You <span className="italic text-white underline decoration-[#06DB9A]/30 underline-offset-8">Serve.</span>
+              <h1 className="font-sans text-[1.8rem] md:text-[2.5rem] xl:text-[2.8rem] leading-[1.15] tracking-tight text-white text-left font-normal max-w-[1000px]">
+                {t("hero.heading")} <span className="italic text-white underline decoration-[#06DB9A]/30 underline-offset-8">{t("hero.headingHighlight")}</span>
               </h1>
               
-              <p className="text-[16px] md:text-[19px] text-white/90 max-w-lg leading-relaxed text-left font-medium tracking-wide">
-                Clinics, gyms, hotels, rentals, and residences - optimized for comfort, efficiency, and experience.
+              <p className="text-[16px] md:text-[18px] text-white/90 max-w-lg leading-relaxed text-left font-medium tracking-wide">
+                {t("hero.subheading")}
               </p>
             </div>
             
-            <div className="mt-12 flex justify-start items-center gap-4">
+            <div className="flex justify-start items-center gap-4 pt-2 md:pt-4">
               <ExploreButton />
               <ContactButton />
+            </div>
+          </div>
+          
+          {/* Right Image Grid (Liquid Glass Border) - Sized to fit comfortably in 100vh */}
+          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end z-20 relative">
+            <div className="relative w-full max-w-[450px] xl:max-w-[550px] aspect-square bg-white/5 border border-white/20 backdrop-blur-md rounded-[32px] p-4 md:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.15)] overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none rounded-[32px]" />
+              
+              <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4 w-full h-full relative z-10">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-IM1rTzPRhLmvTVLJUGi-bffu6w-I0eQPQyPPM6sRHXM4QNR_JJvCdRKac7RA-jbN4b9rtJAupjy63b4VdDgT1V6hOUyljDdGYbyCQksSKf-njPJrB_vcYJSYFor-SPg-7bHky-cy1Xeh6mEIaeJS0nvZJvsRoFBSo1XdeFrwquEI4o2_W2OtpIC23NOYI00urX1pXUfHZnBEqznCXGMI-l4XajNZk3hXVRE8LdjrybM6T2G-wWwmGJkb0hfuDQRYbOQ_ime6JHA" alt="Premium Hospitality" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzwAx0clT8UiLYJEzEQZOq5ERyonPSTP2Xm-0Ws7mW2XhPBsP_tKarF7A5fHReVeXf5FmBpJMlNRiKAn1neGYD20EwiS1O61aS4dFIfmA5rqjVJiY8ieO5nScXonfcC94ehMuWFd9S6Ofk_0Ek1eLo6XiyPd9DKaR3iPm-fFnh7JeaCkkTwd8Rf8qGaYDw2MPapor6zkBSjqs2h6Rl49DlO5OthE4UOSddWM99t6Nr-VubEgjF8FBeC1_aW2If_oePoNVvqbC4Uv1" alt="Luxury Textiles" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS-Gl_jYi3WClkveHD4Ga_eVw5igmjXavTWBU5IexKU0Sy_n8ed-Ixf1ZskD98EBRp2f3FhEdO10nXmU86yIq_v4WO8bSyfYX9yRKIFRhHooAnvvgBVXOjClm1dQu_zoxVZPt_dZIZbShpINEFNzqpGd7IsWa1kQOBL0TUw4u0qfpiACv9zxE8MPZljMWzCcdZPtA_6m4mbYAEtKzvr3q9K15DMxCMsS9moj8NVKM777gb7_XCdwbcONuPywUOJl-sNrPH9IzTTEMx" alt="Essential Comfort" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5zRhajUoAyfquJKwSeo4WmUOfmVnDC2gXxofrSbGa4pkAs2PTu1juD2KwXBDgCYoqeq5E3UmI7Bimz5Xf6kZrHwQJ00c-_VgofjERnWskawymhKPDfrPNbB5NdiZYnLMzGFBE8H4lpaLuVzqU5AhMWW7bC5Sa7h_4D6Y8-GXQCKcorunR_yvt7bODgJqLOmIvDYjrquhqzd6TUtUAQUXjE6n56XVZF0K8_X02hMOhr31bCnGsnbrZv7gdpPDxE8nxb-S1C841s50v" alt="Premium Bathrobes" className="w-full h-full object-cover rounded-[16px] shadow-inner" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Marquee Area - Carefully nested for 100vh layout */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 md:h-40 bg-gradient-to-t from-[#004AAD] via-[#004AAD]/80 to-transparent z-30 flex items-end pb-8 overflow-hidden pointer-events-none">
+          <div className="w-full overflow-hidden flex relative">
+            {/* Glassy Fading Overlays - Subtle, natural transition */}
+            <div className="absolute left-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-r from-[#004AAD] to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-l from-[#004AAD] to-transparent z-10" />
+            
+            <div className="flex w-max animate-marquee space-x-12 px-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="flex space-x-12 items-center">
+                  {((t("hero.marquee", { returnObjects: true }) as string[]) || []).map((item, index) => (
+                    <div key={index} className="flex items-center space-x-12">
+                      <span className="text-white/80 font-serif-display text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">
+                        {item}
+                      </span>
+                      <span className="text-[#06DB9A] opacity-50 text-xl font-sans">✦</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -160,78 +218,78 @@ const Index = () => {
       {/* Value Propositions */}
       <section className="py-20 bg-[#004AAD]">
         <div className="site-container">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 items-start">
-            {/* Item 1 - Placeholder or Replaced */}
-            <div className="flex flex-col items-center text-center space-y-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 items-stretch">
+            {/* Item 1 */}
+            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <MapPin className="w-7 h-7 text-white" />
+                <MapPin className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
-                  Stock held in
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                  {t("valueProps.stockHeldIn")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
-                  Portugal
+                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                  {t("valueProps.portugal")}
                 </ScrollTextEffect>
               </div>
             </div>
 
             {/* Item 2 */}
-            <div className="flex flex-col items-center text-center space-y-4">
+            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Truck className="w-7 h-7 text-white" />
+                <Truck className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
-                  Delivery in
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                  {t("valueProps.deliveryIn")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
-                  24–48 hours
+                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                  {t("valueProps.deliveryTime")}
                 </ScrollTextEffect>
               </div>
             </div>
 
             {/* Item 3 */}
-            <div className="flex flex-col items-center text-center space-y-4">
+            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Layers className="w-7 h-7 text-white" />
+                <Layers className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
-                  Economic, Mid
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                  {t("valueProps.economicMid")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
-                  & High Range
+                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                  {t("valueProps.highRange")}
                 </ScrollTextEffect>
               </div>
             </div>
 
             {/* Item 4 */}
-            <div className="flex flex-col items-center text-center space-y-4">
+            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <Tag className="w-7 h-7 text-white" />
+                <Tag className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-white font-serif-display leading-tight">
-                  Wholesale
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-lg text-[#004AAD] font-serif-display leading-tight">
+                  {t("valueProps.wholesale")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
-                  Prices
+                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                  {t("valueProps.prices")}
                 </ScrollTextEffect>
               </div>
             </div>
 
             {/* Item 5 */}
-            <div className="flex flex-col items-center text-center space-y-4">
+            <div className="flex flex-col items-center text-center space-y-4 bg-white rounded-xl p-6 h-full col-span-2 lg:col-span-1">
               <div className="w-14 h-14 rounded-full bg-[#06DB9A]/10 flex items-center justify-center shrink-0">
-                <CreditCard className="w-7 h-7 text-white" />
+                <CreditCard className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div>
-                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-[15px] text-white font-serif-display leading-tight">
-                  MB Way · Multibanco
+                <ScrollTextEffect per="word" preset="fade" as="p" className="font-bold text-[15px] text-[#004AAD] font-serif-display leading-tight">
+                  {t("valueProps.mbWay")}
                 </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-white/80 uppercase tracking-widest mt-1">
-                  & Bank Transfer
+                <ScrollTextEffect per="word" preset="blur" delay={0.2} as="p" className="text-[10px] text-[#004AAD]/70 uppercase tracking-widest mt-1">
+                  {t("valueProps.bankTransfer")}
                 </ScrollTextEffect>
               </div>
             </div>
@@ -245,27 +303,20 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
             <div className="max-w-2xl">
               <ScrollTextEffect per="char" preset="fade" as="span" className="text-white font-bold tracking-widest uppercase text-xs mb-3 block">
-                Ecosystem
+                {t("ecosystem.label")}
               </ScrollTextEffect>
               <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-6xl leading-tight text-white">
-                Tailored solutions for every hospitality tier.
+                {t("ecosystem.heading")}
               </ScrollTextEffect>
             </div>
             <div className="text-white/80 max-w-sm text-sm">
               <ScrollTextEffect per="word" preset="slide" delay={0.3}>
-                From boutique sanctuaries to global resorts, we provide the tactile identity that defines your guest's first impression.
+                {t("ecosystem.description")}
               </ScrollTextEffect>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              { icon: <Hotel className="w-7 h-7" />, title: "Global Hospitality", desc: "Engineered for high-occupancy luxury, delivering consistent sensory excellence through hundreds of industrial maintenance cycles." },
-              { icon: <Home className="w-7 h-7" />, title: "Rental Portfolios", desc: "High-rotation textiles optimized for rapid turnovers, maximizing guest satisfaction while minimizing long-term replacement costs." },
-              { icon: <Sparkles className="w-7 h-7" />, title: "Wellness & Spas", desc: "Plush, high-absorbency fibers designed for intensive use, balancing superior tactile comfort with strict hygiene performance." },
-              { icon: <ShieldCheck className="w-7 h-7" />, title: "Healthcare", desc: "High-grade, clinical-standard textiles that prioritize patient safety and operational hygiene without compromising industrial longevity." },
-              { icon: <Building2 className="w-7 h-7" />, title: "Residential Living", desc: "Scalable soft-goods solutions for high-density living, bridging the gap between residential comfort and industrial reliability." },
-              { icon: <Layers className="w-7 h-7" />, title: "Institutional Sectors", desc: "Reliable, high-volume supply chains ensuring operational continuity and stock stability for diverse large-scale enterprise requirements." },
-            ].map((card) => (
+            {ecosystemCards.map((card) => (
               <div key={card.title} className="bg-white/10 p-6 rounded-xl space-y-3 hover:bg-white/20 transition-colors duration-500">
                 <div className="text-white">{card.icon}</div>
                 <ScrollTextEffect per="char" preset="fade" as="h3" className="text-lg font-bold text-white">
@@ -289,10 +340,10 @@ const Index = () => {
 
         <div className="site-container relative z-10 w-full">
           <div className="text-center mb-16 flex flex-col items-center">            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-serif-display text-4xl md:text-5xl text-white mb-4">
-            Product Ranges
+            {t("productRanges.heading")}
           </ScrollTextEffect>
             <ScrollTextEffect per="word" preset="fade" delay={0.2} as="p" className="text-white/70 text-base max-w-xl mx-auto font-light leading-relaxed">
-              Discover our textile solutions designed for operational excellence and unparalleled comfort.
+              {t("productRanges.description")}
             </ScrollTextEffect>
           </div>
 
@@ -312,17 +363,19 @@ const Index = () => {
 
               <div className="mb-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/90 text-[10px] font-bold uppercase tracking-widest border border-white/5 mb-6">
-                  Essential
+                  {t("productRanges.essential")}
                 </span>
                 <h3 className="text-2xl font-serif-display text-white mb-3 transition-colors">
-                  Economy Range
+                  {t("productRanges.economyRange")}
                 </h3>
                 <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3">
-                  The smart choice for efficiency. Optimized fibers for high-frequency industrial washing without compromising baseline comfort.
+                  {t("productRanges.economyDesc")}
                 </p>
               </div>
               <div className="mt-auto pt-8">
-                <FancyBrandButton>Request a Quote</FancyBrandButton>
+                <Link to="/contact">
+                  <FancyBrandButton>{t("productRanges.requestQuote")}</FancyBrandButton>
+                </Link>
               </div>
             </div>
 
@@ -342,17 +395,19 @@ const Index = () => {
 
               <div className="mb-6 relative z-10">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#06DB9A]/20 text-[#06DB9A] text-[10px] font-bold uppercase tracking-widest border border-[#06DB9A]/30 mb-6 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
-                  Most Popular
+                  {t("productRanges.mostPopular")}
                 </span>
                 <h3 className="text-[26px] font-serif-display text-white mb-3">
-                  Intermediate Range
+                  {t("productRanges.intermediateRange")}
                 </h3>
                 <p className="text-white/80 text-[15px] font-light leading-relaxed">
-                  The perfect balance for modern hospitality. Advanced technical blend ensuring a luxurious touch and extreme longevity through the drying cycle.
+                  {t("productRanges.intermediateDesc")}
                 </p>
               </div>
               <div className="mt-auto pt-8 relative z-10">
-                <FancyBrandButton>Request a Quote</FancyBrandButton>
+                <Link to="/contact">
+                  <FancyBrandButton>{t("productRanges.requestQuote")}</FancyBrandButton>
+                </Link>
               </div>
             </div>
 
@@ -370,17 +425,19 @@ const Index = () => {
 
               <div className="mb-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/90 text-[10px] font-bold uppercase tracking-widest border border-white/5 mb-6">
-                  Luxury
+                  {t("productRanges.luxury")}
                 </span>
                 <h3 className="text-2xl font-serif-display text-white mb-3 transition-colors">
-                  Premium Range
+                  {t("productRanges.premiumRange")}
                 </h3>
                 <p className="text-white/60 text-sm font-light leading-relaxed line-clamp-3">
-                  The redefinition of the suite experience. 100% pure Egyptian cotton threads, high-density percale, and manual finishes of absolute rigor.
+                  {t("productRanges.premiumDesc")}
                 </p>
               </div>
               <div className="mt-auto pt-8">
-                <FancyBrandButton>Request a Quote</FancyBrandButton>
+                <Link to="/contact">
+                  <FancyBrandButton>{t("productRanges.requestQuote")}</FancyBrandButton>
+                </Link>
               </div>
             </div>
 
@@ -388,7 +445,7 @@ const Index = () => {
 
           <div className="text-center mt-16 max-w-2xl mx-auto">
             <p className="text-white/40 italic text-[13px] font-light tracking-wide">
-              * Availability of weights and compositions focus on the logistical optimization scale of applicable tariffs.
+              {t("productRanges.disclaimer")}
             </p>
           </div>
         </div>
@@ -403,44 +460,42 @@ const Index = () => {
         <div className="site-container flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/2 flex flex-col justify-center">
             <h2 className="font-serif-display text-5xl md:text-5xl text-white leading-[1.1] mb-8">
-              <ScrollTextEffect per="word" preset="blur" as="span">
-                WHY Hotel Center?
-              </ScrollTextEffect>
+              {t("whyUs.heading")}
             </h2>
             <div className="bg-white/10 p-8 rounded-xl shrink-0">
-              <ScrollTextEffect per="word" preset="slide" as="blockquote" className="font-noto text-xl italic text-white leading-relaxed">
-                "HOTEL CENTER has transformed our back-of-house efficiency. Their logistical speed and inventory consistency make them an indispensable strategic partner for our growth."
-              </ScrollTextEffect>
+              <blockquote className="font-noto text-xl italic text-white leading-relaxed">
+                {t("whyUs.testimonial")}
+              </blockquote>
               <div className="mt-6 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#06DB9A]"></div>
                 <div>
-                  <ScrollTextEffect per="char" preset="fade" delay={0.5} as="p" className="font-bold text-white text-sm">
-                    Julian Vercetti
-                  </ScrollTextEffect>
-                  <ScrollTextEffect per="char" preset="blur" delay={0.6} as="p" className="text-xs text-white/80 uppercase tracking-widest">
-                    Head of Procurement, Grand Elysée Paris
-                  </ScrollTextEffect>
+                  <p className="font-bold text-white text-sm">
+                    {t("whyUs.testimonialAuthor")}
+                  </p>
+                  <p className="text-xs text-white/80 uppercase tracking-widest">
+                    {t("whyUs.testimonialRole")}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-          <div className="lg:w-1/2 grid grid-cols-2 gap-8 content-center">
-            {[
-              { icon: <Truck className="w-5 h-5" />, title: "At-Scale Availability", desc: "Minimize lead times with our Portugal-based strategic reserve, guaranteeing dispatch and delivery within 24 to 48 hours." },
-              { icon: <Layers className="w-5 h-5" />, title: "Unified Procurement", desc: "Consolidate your supply chain across every quality tier, from economy essentials to elite luxury, through one partner." },
-              { icon: <Tag className="w-5 h-5" />, title: "Smart Pricing Growth", desc: "Maximize your operational budget with scalable wholesale pricing tailored for group procurement and high-volume requirements." },
-              { icon: <ShieldCheck className="w-5 h-5" />, title: "Operational Continuity", desc: "Ensure zero service disruptions with reliable restocking cycles and permanent stock levels for your core textile essentials." },
-            ].map((item) => (
-              <div key={item.title} className="space-y-3 bg-white/5 p-6 rounded-xl border border-white/5 hover:bg-white/10 transition-all h-full flex flex-col justify-start">
-                <div className="bg-white/10 w-12 h-12 rounded-xl flex items-center justify-center text-white">
-                  {item.icon}
+          <div className="lg:w-1/2 grid grid-cols-2 gap-4 md:gap-8 content-center">
+            {whyUsCards.map((item) => (
+              <div key={item.title} className="space-y-3 bg-white/5 p-4 md:p-8 rounded-xl border border-white/5 hover:bg-white/10 transition-all h-full flex flex-col items-center text-center">
+                <div className="bg-white/10 w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg border border-white/5">
+                  {/* Scale icon down for mobile */}
+                  <div className="scale-75 md:scale-100 flex items-center justify-center">
+                    {item.icon}
+                  </div>
                 </div>
-                <ScrollTextEffect per="word" preset="fade" as="h4" className="text-base font-bold text-white">
-                  {item.title}
-                </ScrollTextEffect>
-                <ScrollTextEffect per="word" preset="blur" delay={0.1} as="p" className="text-white/80 leading-relaxed text-sm">
-                  {item.desc}
-                </ScrollTextEffect>
+                <div className="space-y-1 md:space-y-2">
+                  <h4 className="text-[13px] md:text-lg font-bold text-white tracking-tight leading-tight">
+                    {item.title}
+                  </h4>
+                  <p className="text-[10px] md:text-sm text-white/60 leading-relaxed font-light line-clamp-4">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -456,39 +511,24 @@ const Index = () => {
           <div className="text-center mb-10">
             <h2 className="font-serif-display text-3xl md:text-4xl text-white mb-2 tracking-tight flex flex-wrap justify-center gap-x-[0.3em]">
               <ScrollTextEffect per="word" preset="blur" as="span">
-                Tailored for Every
+                {t("niches.heading1")}
               </ScrollTextEffect>
               <ScrollTextEffect per="word" preset="blur" as="span" className="text-[#06DB9A]" delay={0.3}>
-                Niche.
+                {t("niches.heading2")}
               </ScrollTextEffect>
             </h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {[
-              { id: 'clinics', name: 'Clinics', icon: '/niches/clinics.webp' },
-              { id: 'gyms', name: 'Gyms', icon: '/niches/gym.webp' },
-              { id: 'hospitals', name: 'Hospitals', icon: '/niches/hospital.webp' },
-              { id: 'hostels', name: 'Hostels', icon: '/niches/hostel.webp' },
-              { id: 'hotels', name: 'Hotels', icon: '/niches/hotel.webp' },
-              { id: 'rentals', name: 'Short-Term Rentals', icon: '/niches/rent.webp' },
-              { id: 'residences', name: 'Residences', icon: '/niches/residences.webp' },
-              { id: 'spas', name: 'Spas', icon: '/niches/spa.webp' },
-            ].map((niche) => (
+            {nicheCategories.map((niche) => (
               <div
                 key={niche.id}
-                className="group relative bg-white/5 border border-white/10 rounded-[2rem] p-6 flex flex-col items-center text-center transition-all duration-500 hover:bg-white/10 hover:shadow-[0_20px_50px_rgba(0,0,0,0.2)] hover:-translate-y-2"
+                className="bg-white/10 border border-white/10 rounded-xl p-6 flex flex-col items-center text-center space-y-3"
               >
-                <div className="relative w-32 h-32 mb-4 transition-all duration-700 group-hover:scale-110">
-                  <img
-                    src={niche.icon}
-                    alt={niche.name}
-                    className="w-full h-full object-contain grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
-                  />
-                  {/* Subtle glow on hover */}
-                  <div className="absolute inset-0 bg-[#06DB9A]/20 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="text-white">
+                  {niche.icon}
                 </div>
-                <h3 className="font-serif-display text-lg text-white group-hover:text-[#06DB9A] transition-colors duration-300">
+                <h3 className="font-bold text-lg text-white">
                   {niche.name}
                 </h3>
               </div>
@@ -521,38 +561,38 @@ const Index = () => {
               <div className="flex flex-col md:hidden p-8 gap-8 relative z-10">
                 <div className="text-center">
                   <h3 className="text-3xl font-serif-display text-white mb-3 leading-tight">
-                    Seamless <br /><span className="text-[#06DB9A]">Procurement.</span>
+                    {t("procurement.heading")} <br /><span className="text-[#06DB9A]">{t("procurement.headingHighlight")}</span>
                   </h3>
                   <p className="text-sm text-white/80 font-light leading-relaxed">
-                    Flexible billing, global shipping, and 24/7 dedicated account management for B2B partners.
+                    {t("procurement.description")}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-white text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
-                    Priority Shipping
+                    {t("procurement.priorityShipping")}
                   </div>
                   <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
-                    Net 30/60
+                    {t("procurement.net3060")}
                   </div>
                   <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-white text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
-                    Global Logistics
+                    {t("procurement.globalLogistics")}
                   </div>
                   <div className="rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-3 py-2 text-[10px] font-bold tracking-widest text-[#06DB9A] text-center uppercase backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]">
-                    B2B Portals
+                    {t("procurement.b2bPortals")}
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-3 mt-2">
                   <Link to="/contact">
                     <button className="w-full bg-[#06DB9A] text-[#004AAD] hover:opacity-90 rounded-full h-12 font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 relative z-20">
-                      Contact Concierge
+                      {t("procurement.contactConcierge")}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </Link>
-                  <a href="https://wa.me/1234567890" className="inline-flex items-center justify-center gap-2 border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-white rounded-full h-12 transition-all font-bold uppercase tracking-widest text-xs backdrop-blur-md shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
+                  <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center gap-2 border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-white rounded-full h-12 transition-all font-bold uppercase tracking-widest text-xs backdrop-blur-md shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
                     <WhatsAppIcon className="w-6 h-6 text-[#06DB9A]" />
-                    WhatsApp Wholesale
+                    {t("procurement.whatsappWholesale")}
                   </a>
                 </div>
               </div>
@@ -564,21 +604,21 @@ const Index = () => {
                 <div className="flex flex-col justify-center w-1/2">
                   <div className="flex flex-col mb-8">
                     <h3 className="text-4xl lg:text-5xl font-serif-display text-white mb-4 leading-tight translate-x-1 transition-transform duration-500">
-                      Seamless <span className="text-[#06DB9A]">Procurement.</span>
+                      {t("procurement.heading")} <span className="text-[#06DB9A]">{t("procurement.headingHighlight")}</span>
                     </h3>
                     <p className="text-base text-white/70 font-light leading-relaxed max-w-sm">
-                      Flexible billing, global shipping, and 24/7 dedicated account management for our B2B partners.
+                      {t("procurement.descriptionDesktop")}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-4 items-center">
                     <Link to="/contact">
-                      <button className="bg-[#06DB9A] text-[#004AAD] hover:bg-white hover:scale-105 rounded-full px-6 h-12 font-bold uppercase tracking-widest text-xs transition-all shadow-[0_0_20px_rgba(6,219,154,0.3)] flex items-center gap-2 group/btn relative z-20">
-                        Partner with Us
+                      <button className="bg-[#06DB9A] text-[#004AAD] hover:bg-white hover:scale-105 rounded-full px-6 h-12 font-bold uppercase tracking-widest text-xs transition-all shadow-[0_0_20px_rgba(6, 219, 154, 0.3)] flex items-center gap-2 group/btn relative z-20">
+                        {t("procurement.partnerWithUs")}
                         <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                       </button>
                     </Link>
-                    <a href="https://wa.me/1234567890" className="inline-flex items-center justify-center border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-[#06DB9A] rounded-full w-12 h-12 transition-all hover:scale-110 backdrop-blur-xl shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
+                    <a href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria." className="inline-flex items-center justify-center border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent text-[#06DB9A] rounded-full w-12 h-12 transition-all hover:scale-110 backdrop-blur-xl shadow-[inset_0_1px_4px_rgba(255,255,255,0.3)] relative z-20">
                       <WhatsAppIcon className="w-6 h-6" />
                     </a>
                   </div>
@@ -596,16 +636,16 @@ const Index = () => {
 
                   {/* Badges / Satellites */}
                   <div id="badge-1" style={{ opacity: 1 }} className="absolute top-8 right-[10%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
-                    Priority Shipping
+                    {t("procurement.priorityShipping")}
                   </div>
                   <div id="badge-2" style={{ opacity: 1 }} className="absolute left-[5%] top-20 rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
-                    Net 30/60
+                    {t("procurement.net3060")}
                   </div>
                   <div id="badge-3" style={{ opacity: 1 }} className="absolute bottom-16 right-[5%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
-                    Global Logistics
+                    {t("procurement.globalLogistics")}
                   </div>
                   <div id="badge-4" style={{ opacity: 1 }} className="absolute bottom-6 left-[10%] rounded-full border border-white/30 border-b-white/5 border-r-white/5 bg-gradient-to-br from-white/10 to-transparent px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[#06DB9A] backdrop-blur-xl cursor-default shadow-[inset_0_1px_2px_rgba(255,255,255,0.4)]">
-                    B2B Portals
+                    {t("procurement.b2bPortals")}
                   </div>
 
                   {/* Connecting Lines */}

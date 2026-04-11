@@ -12,7 +12,8 @@ import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
 import Collections from "./pages/Collections.tsx";
 import Contact from "./pages/Contact.tsx";
-import Quote from "./pages/Quote.tsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
+import TermsOfService from "./pages/TermsOfService.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -33,7 +34,8 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/collections" element={<Collections />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/quote" element={<Quote />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </PageWrapper>
