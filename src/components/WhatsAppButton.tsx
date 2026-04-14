@@ -41,16 +41,16 @@ const WhatsAppButton = () => {
           href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria."
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-[40px] text-[#06DB9A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_32px_rgba(0,0,0,0.3)] hover:bg-white/[0.12] hover:border-white/30 transition-all group"
+          className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-2xl border border-[#004AAD]/20 bg-white shadow-[0_8px_32px_rgba(0,74,173,0.15)] hover:shadow-[0_12px_40px_rgba(0,74,173,0.25)] text-[#004AAD] transition-all group"
           aria-label={t("whatsapp.chatWithUs")}
         >
       <WhatsAppIcon className="w-8 h-8 group-hover:rotate-12 transition-transform" />
-      <span className="absolute -top-12 right-0 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none whitespace-nowrap">
+      <span className="absolute -top-12 right-0 bg-[#004AAD] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none whitespace-nowrap uppercase tracking-widest">
         {t("whatsapp.chatWithUs")}
           </span>
 
-          {/* Liquid Glass Glow */}
-          <div className="absolute -inset-1 bg-[#06DB9A]/20 blur-xl rounded-full -z-10 animate-pulse" />
+          {/* High Contrast Glow */}
+          <div className="absolute -inset-1 bg-[#004AAD]/10 blur-xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
         </motion.a>
       )}
     </AnimatePresence>

@@ -213,6 +213,31 @@
       "Signature": "Signature",
       "Premium": "Premium",
       "Essential": "Essential"
+    },
+    "dashboard": {
+      "greeting": "Hey, Pablo 👋",
+      "sourcedCategories": "Most sourced categories",
+      "trendingProduct": "Trending product",
+      "avgLeadTime": "Average lead time",
+      "leadTimeValue": "48 hours",
+      "leadTimeDesc": "order to shipment",
+      "volumeTitle": "Procurement volume by product line",
+      "categories": {
+        "hospitals": "Hospitals",
+        "hotels": "Hotels",
+        "gyms": "Gyms",
+        "furniture": "Furniture",
+        "petCare": "Pet Care",
+        "travelling": "Travelling"
+      },
+      "stats": {
+        "bedLinen": "Bed linen",
+        "towels": "Towels",
+        "bathRobes": "Bath robes",
+        "toiletryKits": "Toiletry kits",
+        "ecoLinenSet": "Eco-Linen Set",
+        "highlyRequested": "Highly requested this month"
+      }
     }
   },
   "contact": {

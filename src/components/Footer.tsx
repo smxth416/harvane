@@ -71,11 +71,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-16 pb-12">
           {/* Brand section */}
           <div className="flex flex-col space-y-6">
-            <div className="inline-flex items-center px-6 py-2 rounded-full bg-[#004AAD] mb-2">
+            <div className="w-fit flex items-center p-1.5 rounded-[18px] bg-[#004AAD] mb-2">
               <img
                 src="/logo.png"
                 alt="Hotel Center Logo"
-                className="h-12 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
             </div>
             <p className="text-gray-600 text-sm leading-relaxed max-w-xs font-light">

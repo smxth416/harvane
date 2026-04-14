@@ -11,11 +11,11 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5F5F5]">
       <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">{t("notFound.heading")}</h1>
-        <p className="mb-4 text-xl text-muted-foreground">{t("notFound.message")}</p>
-        <Link to="/" className="text-primary underline hover:text-primary/90">
+        <h1 className="mb-4 text-4xl font-serif-display text-[#004AAD]">{t("notFound.heading")}</h1>
+        <p className="mb-4 text-xl text-gray-600 font-light">{t("notFound.message")}</p>
+        <Link to="/" className="text-[#06DB9A] font-bold uppercase tracking-widest text-xs hover:text-[#05c589] transition-colors">
           {t("notFound.returnHome")}
         </Link>
       </div>

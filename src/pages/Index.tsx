@@ -154,11 +154,11 @@ const Index = () => {
   return (
     <div className="bg-[#004AAD] text-white">
       {/* Hero — 4 Image Grid & Marquee - Optimized for 100vh with Header Clearance */}
-      <header className="relative h-screen min-h-[700px] w-full flex flex-col overflow-hidden bg-[#004AAD] pt-24 md:pt-32 pb-40 lg:pb-48">
-        <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12 2xl:gap-24 flex-1">
+      <header className="relative min-h-screen lg:h-screen w-full flex flex-col overflow-hidden bg-[#004AAD] pt-20 md:pt-32 pb-40 lg:pb-48">
+        <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12 2xl:gap-24 flex-1">
 
           {/* Left Text Content */}
-          <div className="w-full lg:w-1/2 relative space-y-6 md:space-y-8 z-20">
+          <div className="w-full lg:w-1/2 relative space-y-6 md:space-y-8 z-20 pb-4 lg:pb-0">
             <div className="space-y-4">
               <h1 className="font-sans text-[1.8rem] md:text-[2.5rem] xl:text-[2.8rem] leading-[1.15] tracking-tight text-white text-left font-normal max-w-[1000px]">
                 {t("hero.heading")} <span className="italic text-white underline decoration-[#06DB9A]/30 underline-offset-8">{t("hero.headingHighlight")}</span>
@@ -298,7 +298,7 @@ const Index = () => {
       </section>
 
       {/* Who We Serve */}
-      <section id="quem-servimos" className="h-screen flex items-center bg-[#F5F5F5]">
+      <section id="quem-servimos" className="min-h-screen lg:h-screen flex items-center bg-[#F5F5F5] py-20 lg:py-0">
         <div className="site-container">
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
             <div className="max-w-2xl">
@@ -456,7 +456,7 @@ const Index = () => {
       <BentoGrid />
 
       {/* Why Us */}
-      <section className="h-screen flex items-center bg-white">
+      <section className="min-h-screen lg:h-screen flex items-center bg-white py-20 lg:py-0">
         <div className="site-container flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/2 flex flex-col justify-center">
             <h2 className="font-serif-display text-5xl md:text-5xl text-[#004AAD] leading-[1.1] mb-8">
@@ -503,7 +503,7 @@ const Index = () => {
       </section>
 
       {/* Niche Categories — Vertical Specialization */}
-      <section className="h-screen flex items-center bg-[#F5F5F5] text-[#004AAD] relative overflow-hidden py-12">
+      <section className="min-h-screen lg:h-screen flex items-center bg-[#F5F5F5] text-[#004AAD] relative overflow-hidden py-20 lg:py-12">
         {/* Subtle background texture */}
         <div className="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#004AAD 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 

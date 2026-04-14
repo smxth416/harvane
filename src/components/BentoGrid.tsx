@@ -4,7 +4,7 @@ const BentoGrid = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="h-screen w-full flex items-center justify-center bg-[#F5F5F5] overflow-hidden">
+    <section className="min-h-screen lg:h-screen w-full flex items-center justify-center bg-[#F5F5F5] overflow-hidden py-20 lg:py-0">
       <div className="site-container flex items-center justify-center px-5 md:px-8 lg:px-10">
         <div className="bento-grid-container">
 

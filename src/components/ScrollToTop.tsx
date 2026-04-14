@@ -1,12 +1,18 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const { lenis } = useSmoothScroll();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, lenis]);
 
   return null;
 };

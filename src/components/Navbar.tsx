@@ -29,7 +29,7 @@ const Navbar = () => {
   const navItems = [
     { name: t("navbar.home"), path: "/" },
     { name: t("navbar.collections"), path: "/collections" },
-    { name: t("navbar.whoWeServe"), path: "/#quem-servimos" },
+    { name: t("navbar.whoWeServe"), path: "/who-we-serve" },
     { name: t("navbar.about"), path: "/about" },
     { name: t("navbar.contact"), path: "/contact" },
   ];

@@ -11,24 +11,24 @@ const PrivacyPolicy = () => {
     <div className="bg-[#004AAD] text-white">
       <Navbar />
       
-      <main className="pt-32 pb-20">
+      <main className="pt-32 pb-20 bg-white">
         <div className="site-container max-w-4xl">
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-12">
-            <h1 className="font-serif-display text-4xl md:text-5xl text-white mb-4">
+          <div className="bg-[#F5F5F5] border border-gray-100 shadow-sm rounded-3xl p-8 md:p-12">
+            <h1 className="font-serif-display text-4xl md:text-5xl text-[#004AAD] mb-4">
               {t("privacy.title")}
             </h1>
-            <p className="text-white/60 text-sm mb-8">
+            <p className="text-gray-500 text-sm mb-8">
               {t("privacy.lastUpdated", { date: formattedDate })}
             </p>
 
-            <div className="space-y-8 text-white/80 leading-relaxed">
+            <div className="space-y-8 text-gray-600 leading-relaxed">
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s1Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s1Title")}</h2>
                 <p>{t("privacy.s1Text")}</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s2Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s2Title")}</h2>
                 <p className="mb-3">{t("privacy.s2Intro")}</p>
                 <ul className="list-disc list-inside space-y-2 ml-4">
                   {(t("privacy.s2Items", { returnObjects: true }) as string[]).map((item, i) => (
@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s3Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s3Title")}</h2>
                 <p className="mb-3">{t("privacy.s3Intro")}</p>
                 <ul className="list-disc list-inside space-y-2 ml-4">
                   {(t("privacy.s3Items", { returnObjects: true }) as string[]).map((item, i) => (
@@ -48,17 +48,17 @@ const PrivacyPolicy = () => {
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s4Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s4Title")}</h2>
                 <p>{t("privacy.s4Text")}</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s5Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s5Title")}</h2>
                 <p>{t("privacy.s5Text")}</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s6Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s6Title")}</h2>
                 <p className="mb-3">{t("privacy.s6Intro")}</p>
                 <ul className="list-disc list-inside space-y-2 ml-4">
                   {(t("privacy.s6Items", { returnObjects: true }) as string[]).map((item, i) => (
@@ -68,19 +68,19 @@ const PrivacyPolicy = () => {
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s7Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s7Title")}</h2>
                 <p>{t("privacy.s7Text")}</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s8Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s8Title")}</h2>
                 <p>{t("privacy.s8Text")}</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-white mb-4">{t("privacy.s9Title")}</h2>
+                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s9Title")}</h2>
                 <p className="mb-3">{t("privacy.s9Intro")}</p>
-                <div className="bg-white/5 p-4 rounded-xl space-y-2">
+                <div className="bg-white border border-gray-100 p-4 rounded-xl space-y-2">
                   <p><strong>Email:</strong> vendas@hotelcenter.pt</p>
                   <p><strong>{t("common.phone")}:</strong> +351 926 679 237</p>
                   <p><strong>{t("common.address")}:</strong> Avenida Almirante Reis Nº136A, 1150-023 Lisboa, Portugal</p>

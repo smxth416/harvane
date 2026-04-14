@@ -70,9 +70,9 @@ ${formData.message}
   return (
     <div className="bg-[#004AAD] text-white">
 
-      <main className="bg-[#004AAD]">
+      <main className="bg-[#F5F5F5]">
         {/* Contact Form Section */}
-        <section className="pt-24 md:pt-32 lg:pt-20 lg:h-screen flex items-center bg-[#004AAD] overflow-hidden">
+        <section className="pt-24 md:pt-32 lg:pt-20 lg:min-h-screen flex items-center bg-[#F5F5F5] pb-20 md:pb-32">
           <div className="site-container w-full h-full lg:max-h-[75vh] xl:max-h-[700px] flex items-center justify-center lg:mt-10">
             {/* White Container with Rounded Corners */}
             <div className="bg-white rounded-[32px] overflow-hidden shadow-2xl w-full max-w-5xl flex flex-col lg:flex-row h-full lg:h-auto">

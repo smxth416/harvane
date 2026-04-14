@@ -53,10 +53,10 @@ export const TextHoverEffect = ({
           {hovered && (
             <>
               {/* Hotel Center Brand Palette Gradient */}
-              <stop offset="0%" stopColor="#06DB9A" />
-              <stop offset="25%" stopColor="#05c086" />
+              <stop offset="0%" stopColor="#004AAD" />
+              <stop offset="25%" stopColor="#003580" />
               <stop offset="50%" stopColor="#004AAD" />
-              <stop offset="75%" stopColor="#06DB9A" opacity="0.8" />
+              <stop offset="75%" stopColor="#004AAD" opacity="0.8" />
               <stop offset="100%" stopColor="#FFFFFF" />
             </>
           )}
@@ -89,8 +89,8 @@ export const TextHoverEffect = ({
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.5"
-        className="fill-transparent stroke-white/10 font-serif-display text-[4.5rem] font-bold"
-        style={{ opacity: hovered ? 0.7 : 0 }}
+        className="fill-transparent stroke-[#004AAD]/10 font-serif-display text-[4.5rem] font-bold"
+        style={{ opacity: hovered ? 0.7 : 0.4 }}
       >
         {text}
       </text>
@@ -100,7 +100,7 @@ export const TextHoverEffect = ({
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.5"
-        className="fill-transparent stroke-[#06DB9A] font-serif-display text-[4.5rem] font-bold"
+        className="fill-transparent stroke-[#004AAD] font-serif-display text-[4.5rem] font-bold"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         whileInView={{
           strokeDashoffset: 0,

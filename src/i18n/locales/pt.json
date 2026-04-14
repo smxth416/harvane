@@ -212,6 +212,31 @@
       "Signature": "Signature",
       "Premium": "Premium",
       "Essential": "Essencial"
+    },
+    "dashboard": {
+      "greeting": "Olá, Pablo 👋",
+      "sourcedCategories": "Categorias mais requisitadas",
+      "trendingProduct": "Produto em destaque",
+      "avgLeadTime": "Tempo médio de entrega",
+      "leadTimeValue": "48 horas",
+      "leadTimeDesc": "da encomenda ao envio",
+      "volumeTitle": "Volume de aprovisionamento por linha de produto",
+      "categories": {
+        "hospitals": "Hospitais",
+        "hotels": "Hotéis",
+        "gyms": "Ginásios",
+        "furniture": "Mobiliário",
+        "petCare": "Animais",
+        "travelling": "Viagens"
+      },
+      "stats": {
+        "bedLinen": "Roupa de cama",
+        "towels": "Toalhas",
+        "bathRobes": "Roupões de banho",
+        "toiletryKits": "Kits de higiene",
+        "ecoLinenSet": "Conjunto Eco-Linen",
+        "highlyRequested": "Alta procura este mês"
+      }
     }
   },
   "contact": {
