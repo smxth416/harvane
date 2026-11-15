@@ -38,19 +38,17 @@ const WhatsAppButton = () => {
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
-          href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-2xl border border-[#004AAD]/20 bg-white shadow-[0_8px_32px_rgba(0,74,173,0.15)] hover:shadow-[0_12px_40px_rgba(0,74,173,0.25)] text-[#004AAD] transition-all group"
-          aria-label={t("whatsapp.chatWithUs")}
+          href="/contact"
+          className="hidden lg:flex fixed bottom-8 right-8 z-[9999] w-14 h-14 items-center justify-center rounded-xl border border-[#123B5D]/20 bg-white shadow-[0_8px_32px_rgba(18,59,93,0.15)] hover:shadow-[0_12px_40px_rgba(18,59,93,0.25)] text-[#123B5D] transition-all group"
+          aria-label="Contact Harvane"
         >
-      <WhatsAppIcon className="w-8 h-8 group-hover:rotate-12 transition-transform" />
-      <span className="absolute -top-12 right-0 bg-[#004AAD] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none whitespace-nowrap uppercase tracking-widest">
-        {t("whatsapp.chatWithUs")}
+          <WhatsAppIcon className="w-8 h-8 text-[#123B5D] group-hover:text-[#C49A55] group-hover:rotate-12 transition-all" />
+          <span className="absolute -top-12 right-0 bg-[#123B5D] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none whitespace-nowrap uppercase tracking-widest border border-[#C49A55]/30">
+            Contact Harvane
           </span>
 
           {/* High Contrast Glow */}
-          <div className="absolute -inset-1 bg-[#004AAD]/10 blur-xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="absolute -inset-1 bg-[#C49A55]/20 blur-xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
         </motion.a>
       )}
     </AnimatePresence>

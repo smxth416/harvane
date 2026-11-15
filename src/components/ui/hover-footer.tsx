@@ -52,12 +52,11 @@ export const TextHoverEffect = ({
         >
           {hovered && (
             <>
-              {/* Hotel Center Brand Palette Gradient */}
-              <stop offset="0%" stopColor="#004AAD" />
-              <stop offset="25%" stopColor="#003580" />
-              <stop offset="50%" stopColor="#004AAD" />
-              <stop offset="75%" stopColor="#004AAD" opacity="0.8" />
-              <stop offset="100%" stopColor="#FFFFFF" />
+              {/* Harvane Ltd Brand Palette Gradient */}
+              <stop offset="0%" stopColor="#123B5D" />
+              <stop offset="35%" stopColor="#0D2A42" />
+              <stop offset="70%" stopColor="#C49A55" />
+              <stop offset="100%" stopColor="#123B5D" />
             </>
           )}
         </linearGradient>
@@ -89,7 +88,7 @@ export const TextHoverEffect = ({
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.5"
-        className="fill-transparent stroke-[#004AAD]/10 font-serif-display text-[4.5rem] font-bold"
+        className="fill-transparent stroke-[#123B5D]/15 font-roman font-medium text-[4.5rem]"
         style={{ opacity: hovered ? 0.7 : 0.4 }}
       >
         {text}
@@ -100,7 +99,7 @@ export const TextHoverEffect = ({
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.5"
-        className="fill-transparent stroke-[#004AAD] font-serif-display text-[4.5rem] font-bold"
+        className="fill-transparent stroke-[#123B5D] font-roman font-medium text-[4.5rem]"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         whileInView={{
           strokeDashoffset: 0,
@@ -122,7 +121,7 @@ export const TextHoverEffect = ({
         stroke="url(#textGradient)"
         strokeWidth="0.5"
         mask="url(#textMask)"
-        className="fill-transparent font-serif-display text-[4.5rem] font-bold"
+        className="fill-transparent font-roman font-medium text-[4.5rem]"
       >
         {text}
       </text>
@@ -137,7 +136,7 @@ export const FooterBackgroundGradient = () => {
       className="absolute inset-0 z-0"
       style={{
         background:
-          "radial-gradient(125% 125% at 50% 10%, #004AAD66 50%, #06DB9A22 100%)",
+          "radial-gradient(125% 125% at 50% 10%, #123B5D33 50%, #C49A5515 100%)",
       }}
     />
   );

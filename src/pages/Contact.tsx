@@ -1,11 +1,17 @@
-import Navbar from "@/components/Navbar";
+import { useState } from "react";
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
 import {
-  ChevronDown,
+  Mail,
+  MapPin,
   Send,
+  CheckCircle2,
+  Phone,
+  Building2,
+  Package,
+  Layers,
+  Sparkles,
 } from "lucide-react";
-import { useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,224 +22,290 @@ import {
 const Contact = () => {
   const { t } = useTranslation();
 
-  const subjectKeys = [
-    "enquiryProducts",
-    "requestQuotation",
-    "partnership",
-    "bulkOrder",
-    "productSamples",
-    "general",
-    "other",
+  const productRanges = [
+    "Bed Linen & Bedding",
+    "Towels & Bath Textiles",
+    "Duvets & Pillows",
+    "Mattress Protectors",
+    "Curtains",
+    "Additional Textiles",
+    "Multiple Product Ranges",
+    "General Wholesale Enquiry",
   ];
 
-  const [selectedSubjectKey, setSelectedSubjectKey] = useState("enquiryProducts");
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [selectedRange, setSelectedRange] = useState("Bed Linen & Bedding");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
+    phone: "",
     company: "",
-    location: "",
-    message: ""
+    sector: "",
+    message: "",
   });
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    const selectedSubjectText = t(`contact.subjects.${selectedSubjectKey}`);
-
-    // Format the message for WhatsApp
-    const whatsappMessage = `
-${t("contact.whatsappMessage.header")}
-
-${t("contact.whatsappMessage.name")} ${formData.fullName}
-${t("contact.whatsappMessage.email")} ${formData.email}
-${t("contact.whatsappMessage.subject")} ${selectedSubjectText}
-${t("contact.whatsappMessage.company")} ${formData.company}
-${t("contact.whatsappMessage.location")} ${formData.location}
-
-${t("contact.whatsappMessage.message")}
-${formData.message}
-    `.trim();
-
-    const encodedMessage = encodeURIComponent(whatsappMessage);
-    const whatsappUrl = `https://wa.me/351926679237?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    setIsSubmitted(true);
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   return (
-    <div className="bg-[#004AAD] text-white">
+    <div className="bg-white text-[#344252] overflow-x-hidden min-h-screen">
+      <main>
+        
+        {/* ── HEADER BANNER ── */}
+        <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-[#123B5D] text-white overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C49A55_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#C49A55]/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <main className="bg-[#F5F5F5]">
-        {/* Contact Form Section */}
-        <section className="pt-24 md:pt-32 lg:pt-20 lg:min-h-screen flex items-center bg-[#F5F5F5] pb-20 md:pb-32">
-          <div className="site-container w-full h-full lg:max-h-[75vh] xl:max-h-[700px] flex items-center justify-center lg:mt-10">
-            {/* White Container with Rounded Corners */}
-            <div className="bg-white rounded-[32px] overflow-hidden shadow-2xl w-full max-w-5xl flex flex-col lg:flex-row h-full lg:h-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
+          <div className="site-container relative z-10 text-center max-w-4xl mx-auto space-y-4">
+            <span className="inline-block px-4 py-1.5 rounded-md bg-white/10 text-[#C49A55] text-[11px] font-bold tracking-[0.25em] uppercase border border-white/10">
+              Wholesale Enquiries
+            </span>
 
-                {/* Left Side - Map Area (Stays on top in mobile, hidden or resized in tablet if needed, but here it stays) */}
-                <div className="relative min-h-[300px] md:min-h-[400px] lg:min-h-full w-full grayscale-[50%] hover:grayscale-0 transition-all duration-700">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.0847847847847!2d-9.135!3d38.7333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19338f0e0e0e0e%3A0x0!2sAvenida%20Almirante%20Reis%20136A%2C%201150-023%20Lisboa%2C%20Portugal!5e0!3m2!1sen!2spt!4v1234567890"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Hotel Center Location"
-                    className="absolute inset-0 w-full h-full"
-                  />
-                </div>
+            <h1 className="font-roman font-medium text-4xl sm:text-5xl md:text-6xl text-white tracking-tight">
+              {t("contactPage.heading") || "How Can We Help?"}
+            </h1>
 
-                {/* Right Side - Contact Form */}
-                <div className="flex items-center justify-center p-8 md:p-12 lg:p-16 bg-white overflow-y-auto lg:max-h-[min(90vh,900px)] custom-scrollbar shrink-0">
-                  <div className="w-full max-w-lg">
-                    <div className="mb-8">
-                      <h2 className="font-serif-display text-3xl md:text-4xl text-[#004AAD] mb-3 tracking-tight">
-                        {t("contact.heading")}
+            <p className="text-sm sm:text-base md:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed font-light">
+              {t("contactPage.text") || "Get in touch with Harvane to discuss wholesale products, repeat supply or a larger purchasing requirement. Share a few details about your business and what you are looking for, and we will follow up."}
+            </p>
+          </div>
+        </section>
+
+        {/* ── CONTACT FORM & INFO SECTION ── */}
+        <section className="py-20 md:py-28 bg-[#F7F5F0]">
+          <div className="site-container">
+            <div className="bg-white rounded-xl overflow-hidden shadow-xl border border-gray-100 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+              
+              {/* Left Column: Form (7 cols) */}
+              <div className="lg:col-span-7 p-8 md:p-12 lg:p-14">
+                
+                {isSubmitted ? (
+                  <div className="py-12 px-6 text-center space-y-5 flex flex-col items-center justify-center h-full">
+                    <div className="w-16 h-16 rounded-full bg-[#123B5D] flex items-center justify-center text-[#C49A55] shadow-lg">
+                      <CheckCircle2 className="w-10 h-10" />
+                    </div>
+                    <h3 className="font-roman font-medium text-2xl md:text-3xl text-[#123B5D]">
+                      Enquiry Received
+                    </h3>
+                    <p className="text-base text-[#344252] max-w-md mx-auto leading-relaxed">
+                      {t("contactPage.successMessage") || "Thank you for contacting Harvane. Your enquiry has been received."}
+                    </p>
+                    <button
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        setFormData({
+                          fullName: "",
+                          email: "",
+                          phone: "",
+                          company: "",
+                          sector: "",
+                          message: "",
+                        });
+                      }}
+                      className="inline-flex items-center gap-2 bg-[#123B5D] text-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#0D2A42] transition-all"
+                    >
+                      Send Another Enquiry
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <div>
+                      <h2 className="font-roman font-medium text-2xl md:text-3xl text-[#123B5D]">
+                        Request a Quote
                       </h2>
+                      <p className="text-xs text-[#344252]/80 mt-1">
+                        Fill in the details below and our team will get in touch with relevant product specifications.
+                      </p>
                     </div>
 
-                    <form className="space-y-5" onSubmit={handleSubmit}>
-                      {/* Full Name */}
-                      <div className="space-y-1.5">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest">
-                          {t("contact.fullName")} <span className="text-[#06DB9A]">{t("contact.required")}</span>
-                        </label>
-                        <input
-                          type="text"
-                          name="fullName"
-                          value={formData.fullName}
-                          onChange={handleInputChange}
-                          placeholder="Julian Vellum"
-                          required
-                          className="w-full px-4 py-3 bg-gray-50/50 border border-gray-100 rounded-2xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#06DB9A]/20 focus:border-[#06DB9A] transition-all text-sm"
-                        />
-                      </div>
-
-                      {/* Email */}
-                      <div className="space-y-1.5">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest">
-                          {t("contact.email")} <span className="text-[#06DB9A]">{t("contact.required")}</span>
-                        </label>
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          placeholder="concierge@hotelcenter.pt"
-                          required
-                          className="w-full px-4 py-3 bg-gray-50/50 border border-gray-100 rounded-2xl text-gray-900 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#06DB9A]/20 focus:border-[#06DB9A] transition-all text-sm"
-                        />
-                      </div>
-
-                      {/* Subject */}
-                      <div className="space-y-1.5">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest">
-                          {t("contact.subject")} <span className="text-[#06DB9A]">{t("contact.required")}</span>
-                        </label>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <button
-                              type="button"
-                              className="w-full px-4 py-3 bg-gray-50/50 border border-gray-100 rounded-2xl text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#06DB9A]/20 focus:border-[#06DB9A] transition-all text-sm text-left flex items-center justify-between"
-                            >
-                              <span>{t(`contact.subjects.${selectedSubjectKey}`)}</span>
-                              <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-300 flex-shrink-0" />
-                            </button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent
-                            align="start"
-                            className="w-[var(--radix-dropdown-menu-trigger-width)] bg-white border border-gray-100 rounded-[24px] shadow-2xl p-2 z-[100] animate-in fade-in zoom-in-95 duration-200"
-                          >
-                            <div className="max-h-[300px] overflow-y-auto custom-scrollbar">
-                              {subjectKeys.map((key) => (
-                                <DropdownMenuItem
-                                  key={key}
-                                  onClick={() => setSelectedSubjectKey(key)}
-                                  className={`px-5 py-3 rounded-[16px] text-sm transition-all cursor-pointer outline-none focus:bg-gray-50 mb-1 last:mb-0 data-[highlighted]:bg-gray-100 data-[highlighted]:text-[#004AAD] ${selectedSubjectKey === key
-                                      ? 'bg-[#06DB9A]/10 text-[#004AAD] font-bold'
-                                      : 'text-gray-600'
-                                    }`}
-                                >
-                                  {t(`contact.subjects.${key}`)}
-                                </DropdownMenuItem>
-                              ))}
-                            </div>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-
-                      {/* Company & Location */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <form className="space-y-4" onSubmit={handleSubmit}>
+                      
+                      {/* Name & Company */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1">
-                          <label className="block text-xs font-bold text-gray-700">
-                            {t("contact.company")}
+                          <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                            Full Name <span className="text-[#C49A55]">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            name="fullName"
+                            value={formData.fullName}
+                            onChange={handleInputChange}
+                            placeholder="e.g. Sarah Jenkins"
+                            required
+                            className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                            Company / Organisation <span className="text-[#C49A55]">*</span>
                           </label>
                           <input
                             type="text"
                             name="company"
                             value={formData.company}
                             onChange={handleInputChange}
-                            placeholder="Grand Atelier"
-                            className="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
-                          />
-                        </div>
-                        <div className="space-y-1">
-                          <label className="block text-xs font-bold text-gray-700">
-                            {t("contact.location")}
-                          </label>
-                          <input
-                            type="text"
-                            name="location"
-                            value={formData.location}
-                            onChange={handleInputChange}
-                            placeholder="Lisbon, PT"
-                            className="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all text-sm"
+                            placeholder="e.g. Apex Hospitality Group"
+                            required
+                            className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all"
                           />
                         </div>
                       </div>
 
+                      {/* Email & Phone */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1">
+                          <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                            Email Address <span className="text-[#C49A55]">*</span>
+                          </label>
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            placeholder="sarah@example.co.uk"
+                            required
+                            className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                            Phone Number
+                          </label>
+                          <input
+                            type="tel"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleInputChange}
+                            placeholder="e.g. +44 20 1234 5678"
+                            className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Product Range Dropdown */}
+                      <div className="space-y-1">
+                        <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                          Product Range of Interest
+                        </label>
+                        <select
+                          value={selectedRange}
+                          onChange={(e) => setSelectedRange(e.target.value)}
+                          className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all"
+                        >
+                          {productRanges.map((range) => (
+                            <option key={range} value={range}>
+                              {range}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
                       {/* Message */}
                       <div className="space-y-1">
-                        <label className="block text-xs font-bold text-gray-700">
-                          {t("contact.projectDetails")} <span className="text-red-500">{t("contact.required")}</span>
+                        <label className="block text-[11px] font-bold text-[#123B5D] uppercase tracking-wider">
+                          Enquiry Details / Quantities <span className="text-[#C49A55]">*</span>
                         </label>
                         <textarea
-                          rows={3}
+                          rows={4}
                           name="message"
                           value={formData.message}
                           onChange={handleInputChange}
-                          placeholder={t("contact.messagePlaceholder")}
+                          placeholder={t("contactPage.messagePlaceholder") || "Tell us about the products, specifications and quantities you need..."}
                           required
-                          className="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#06DB9A] focus:border-transparent transition-all resize-none text-sm"
-                        ></textarea>
+                          className="w-full px-4 py-3 bg-[#F7F5F0] border border-gray-200 rounded-lg text-sm text-[#344252] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/30 focus:border-[#123B5D] transition-all resize-none"
+                        />
                       </div>
 
                       {/* Submit Button */}
                       <button
                         type="submit"
-                        className="group w-full bg-[#004AAD] text-white px-6 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider hover:bg-[#003a8c] transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl mt-5"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white py-3.5 px-6 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm mt-2"
                       >
-                        {t("contact.sendInquiry")}
-                        <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        {t("contactPage.formButton") || "Send Enquiry"}
+                        <Send className="w-4 h-4 text-[#C49A55]" />
                       </button>
+
                     </form>
+                  </div>
+                )}
+
+              </div>
+
+              {/* Right Column: Contact Information (5 cols) */}
+              <div className="lg:col-span-5 bg-[#123B5D] text-white p-8 md:p-12 lg:p-14 flex flex-col justify-between space-y-8">
+                
+                <div className="space-y-6">
+                  <div>
+                    <span className="text-[10px] font-bold text-[#C49A55] tracking-[0.25em] uppercase block mb-2">
+                      Harvane Ltd
+                    </span>
+                    <h3 className="font-roman font-medium text-2xl text-white">
+                      Wholesale Textile Enquiries
+                    </h3>
+                    <p className="text-xs text-white/75 mt-2 leading-relaxed">
+                      Supplying practical, quality home and hospitality textiles to businesses, operators and organisations across the UK.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4 pt-4 border-t border-white/10">
+                    <div className="flex items-start gap-3 text-xs text-white/80">
+                      <MapPin className="w-5 h-5 text-[#C49A55] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold text-white">Distribution & Service</p>
+                        <p>United Kingdom Nationwide Delivery</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 text-xs text-white/80">
+                      <Building2 className="w-5 h-5 text-[#C49A55] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold text-white">Wholesale Focus</p>
+                        <p>Hospitality, Care, Accommodation, Leisure & Retail</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 text-xs text-white/80">
+                      <Package className="w-5 h-5 text-[#C49A55] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold text-white">Order Flexibility</p>
+                        <p>From replenishment orders to large commercial project specifications</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
+                {/* UK Map Preview Box */}
+                <div className="rounded-lg overflow-hidden border border-white/10 bg-white/5 p-5 relative">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-2 h-2 rounded-full bg-[#C49A55] animate-pulse" />
+                    <p className="text-[11px] font-bold text-white uppercase tracking-wider">United Kingdom Wholesale</p>
+                  </div>
+                  <p className="text-[11px] text-white/70 leading-relaxed font-light">
+                    We welcome enquiries from independent operators, facilities managers and procurement teams across England, Scotland, Wales and Northern Ireland.
+                  </p>
+                </div>
+
               </div>
+
             </div>
           </div>
         </section>
+
       </main>
 
       <Footer />

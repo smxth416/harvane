@@ -43,18 +43,17 @@ const MobileBottomNav = () => {
           />
         </svg>
 
-        {/* Floating Action Button (WhatsApp) */}
-        <a
-          href="https://wa.me/351926679237?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20vossas%20solu%C3%A7%C3%B5es%20de%20t%C3%AAxteis%20para%20hotelaria."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute -top-[22px] md:-top-[26px] left-1/2 -translate-x-1/2 w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-[#06DB9A] rounded-full flex items-center justify-center text-white z-[3] hover:scale-95 active:scale-90 transition-transform duration-200"
+        {/* Floating Action Button (Quote / Contact) */}
+        <Link
+          to="/contact"
+          className="absolute -top-[22px] md:-top-[26px] left-1/2 -translate-x-1/2 w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-[#123B5D] rounded-full flex items-center justify-center text-white z-[3] hover:scale-95 active:scale-90 transition-transform duration-200 border-2 border-[#C49A55]"
           style={{
-            boxShadow: '0 4px 12px rgba(6, 219, 154, 0.3)'
+            boxShadow: '0 4px 16px rgba(18, 59, 93, 0.35)'
           }}
+          aria-label="Request a Quote"
         >
-          <WhatsAppIcon className="w-[22px] h-[22px] md:w-[26px] md:h-[26px]" />
-        </a>
+          <Mail className="w-[22px] h-[22px] md:w-[26px] md:h-[26px] text-[#C49A55]" />
+        </Link>
 
         {/* Navigation Items */}
         <ul className="relative z-[2] flex justify-between items-center h-full px-4 md:px-8 m-0 list-none">
@@ -69,16 +68,16 @@ const MobileBottomNav = () => {
                   to={item.path}
                   className={cn(
                     "relative flex flex-col items-center justify-center w-[60px] md:w-[70px] h-full transition-colors duration-300",
-                    active ? "text-[#06DB9A]" : "text-[#B5B5B5] hover:text-gray-600"
+                    active ? "text-[#123B5D]" : "text-[#8291A0] hover:text-[#123B5D]"
                   )}
                 >
                   <Icon 
                     className="w-5 h-5 md:w-6 md:h-6 mt-1" 
-                    strokeWidth={1.8}
+                    strokeWidth={active ? 2.4 : 1.8}
                   />
                   <div 
                     className={cn(
-                      "w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#06DB9A] mt-1.5 md:mt-2 transition-opacity duration-300",
+                      "w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#C49A55] mt-1.5 md:mt-2 transition-opacity duration-300",
                       active ? "opacity-100" : "opacity-0"
                     )}
                   />
@@ -101,16 +100,16 @@ const MobileBottomNav = () => {
                   to={item.path}
                   className={cn(
                     "relative flex flex-col items-center justify-center w-[60px] md:w-[70px] h-full transition-colors duration-300",
-                    active ? "text-[#06DB9A]" : "text-[#B5B5B5] hover:text-gray-600"
+                    active ? "text-[#123B5D]" : "text-[#8291A0] hover:text-[#123B5D]"
                   )}
                 >
                   <Icon 
                     className="w-5 h-5 md:w-6 md:h-6 mt-1" 
-                    strokeWidth={1.8}
+                    strokeWidth={active ? 2.4 : 1.8}
                   />
                   <div 
                     className={cn(
-                      "w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#06DB9A] mt-1.5 md:mt-2 transition-opacity duration-300",
+                      "w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#C49A55] mt-1.5 md:mt-2 transition-opacity duration-300",
                       active ? "opacity-100" : "opacity-0"
                     )}
                   />

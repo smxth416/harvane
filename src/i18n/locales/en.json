@@ -3,331 +3,208 @@
     "home": "Home",
     "collections": "Products",
     "whoWeServe": "Who We Serve",
-    "about": "About",
+    "about": "About Us",
     "contact": "Contact",
-    "quote": "Quote",
-    "requestQuote": "Request Quote",
-    "langEnglish": "ENGLISH",
-    "langPortuguese": "PORTUGUÊS (EU)"
+    "quote": "Request a Quote",
+    "requestQuote": "Request a Quote",
+    "langEnglish": "ENGLISH (UK)",
+    "langPortuguese": "PORTUGUÊS"
   },
   "common": {
     "phone": "Phone",
-    "address": "Address"
+    "email": "Email",
+    "location": "Location"
   },
   "hero": {
-    "heading": "Textiles for all",
-    "headingHighlight": "hospitality",
-    "subheading": "Bed linen, towels, bathrobes and toiletries. Economy, intermediate and premium ranges. Stock in Portugal, fast delivery and wholesale prices.",
-    "explore": "Explore",
-    "contact": "Contact",
-    "marquee": [
-      "Bed linen",
-      "Towels",
-      "Bathrobes",
-      "Toiletry kits",
-      "Hotels",
-      "Local accommodation (Airbnb-style stays)",
-      "Gyms",
-      "Hospitals"
-    ]
+    "smallHeading": "WHOLESALE HOME & HOSPITALITY TEXTILES",
+    "heading": "Textiles that work harder for your business.",
+    "description": "High-quality, durable and great value textiles for hotels, Airbnbs, holiday parks, care homes, hospitals, retailers and more.",
+    "primaryBtn": "Request a Quote",
+    "secondaryBtn": "Explore Our Products",
+    "badges": {
+      "quality": "Quality Assured",
+      "reliable": "Reliable Supply",
+      "range": "Wide Range of Products",
+      "trusted": "Trusted by Businesses"
+    }
   },
-  "valueProps": {
-    "stockHeldIn": "Stock held in",
-    "portugal": "Portugal",
-    "deliveryIn": "Delivery in",
-    "deliveryTime": "24–48 hours",
-    "economicMid": "Economic, Mid",
-    "highRange": "& High Range",
-    "wholesale": "Wholesale",
-    "prices": "Prices",
-    "mbWay": "MB Way · Multibanco",
-    "bankTransfer": "& Bank Transfer"
+  "intro": {
+    "heading": "Your Partner in Textile Supply",
+    "text": "Every business has different needs. Harvane offers a straightforward approach to sourcing home and hospitality textiles, with a focus on product suitability, dependable communication and value. Whether you supply guests, residents, customers or your own teams, we welcome the opportunity to discuss your requirements."
   },
-  "ecosystem": {
-    "label": "Ecosystem",
-    "heading": "Tailored solutions for every hospitality tier.",
-    "description": "From boutique sanctuaries to global resorts, we provide the tactile identity that defines your guest's first impression.",
-    "globalHospitality": "Global Hospitality",
-    "globalHospitalityDesc": "Engineered for high-occupancy luxury, delivering consistent sensory excellence through hundreds of industrial maintenance cycles.",
-    "rentalPortfolios": "Rental Portfolios",
-    "rentalPortfoliosDesc": "High-rotation textiles optimized for rapid turnovers, maximizing guest satisfaction while minimizing long-term replacement costs.",
-    "wellnessSpas": "Wellness & Spas",
-    "wellnessSpasDesc": "Plush, high-absorbency fibers designed for intensive use, balancing superior tactile comfort with strict hygiene performance.",
-    "healthcare": "Healthcare",
-    "healthcareDesc": "High-grade, clinical-standard textiles that prioritize patient safety and operational hygiene without compromising industrial longevity.",
-    "residentialLiving": "Residential Living",
-    "residentialLivingDesc": "Scalable soft-goods solutions for high-density living, bridging the gap between residential comfort and industrial reliability.",
-    "institutionalSectors": "Institutional Sectors",
-    "institutionalSectorsDesc": "Reliable, high-volume supply chains ensuring operational continuity and stock stability for diverse large-scale enterprise requirements."
+  "homeProducts": {
+    "heading": "Textile Essentials for Every Setting",
+    "text": "Discover textile products for bedrooms, bathrooms, guest accommodation and everyday use. Whether you are replenishing existing stock or planning a larger order, tell us what you need and we will discuss suitable products, specifications and quantities.",
+    "cardLink": "View Products",
+    "categories": {
+      "bedLinen": "Bed Linen & Bedding",
+      "towels": "Towels & Bath Textiles",
+      "duvetsPillows": "Duvets & Pillows",
+      "mattressProtectors": "Mattress Protectors",
+      "curtains": "Curtains",
+      "additional": "Additional Textiles"
+    }
   },
-  "productRanges": {
-    "heading": "Product Ranges",
-    "description": "Discover our textile solutions designed for operational excellence and unparalleled comfort.",
-    "essential": "Essential",
-    "economyRange": "Economy Range",
-    "economyDesc": "The smart choice for efficiency. Optimized fibers for high-frequency industrial washing without compromising baseline comfort.",
-    "mostPopular": "Most Popular",
-    "intermediateRange": "Intermediate Range",
-    "intermediateDesc": "The perfect balance for modern hospitality. Advanced technical blend ensuring a luxurious touch and extreme longevity through the drying cycle.",
-    "luxury": "Luxury",
-    "premiumRange": "Premium Range",
-    "premiumDesc": "The redefinition of the suite experience. 100% pure Egyptian cotton threads, high-density percale, and manual finishes of absolute rigor.",
-    "requestQuote": "Request a Quote",
-    "disclaimer": "* Availability of weights and compositions focus on the logistical optimization scale of applicable tariffs."
+  "homeSectors": {
+    "heading": "Quality Textiles for Every Sector",
+    "text": "From independent operators to larger organisations, we work with businesses across a range of sectors, helping them source textiles suited to their customers, guests, residents and teams.",
+    "linkBtn": "View All Sectors"
   },
-  "bento": {
-    "linensTitle": "Premium Linens & Bedding",
-    "linensDesc": "Elevate guest comfort with our 800-thread count Egyptian cotton sheets, luxurious duvets, and hypoallergenic pillows designed for perfect sleep.",
-    "spaTitle": "Spa & Toiletries",
-    "spaDesc": "Curated botanical shampoos, artisanal soaps, and plush bathrobes for the ultimate relaxation.",
-    "smartAccessTitle": "Smart Access",
-    "smartAccessDesc": "Contactless RFID cards & mobile keys.",
-    "ecoTitle": "Eco-Friendly",
-    "ecoDesc": "Sustainable, biodegradable amenities.",
-    "healthcareDesc": "Durable, easy-care textiles for healthcare units. Rigorously compliant with clinical hygiene standards."
+  "whyHarvane": {
+    "heading": "A Trusted Partner for Your Textile Needs",
+    "benefit1Title": "A Range of Options",
+    "benefit1Desc": "Discuss products and specifications suited to your business and the people you serve.",
+    "benefit2Title": "Wholesale-Focused Service",
+    "benefit2Desc": "A professional point of contact for product enquiries, quantities and purchasing requirements.",
+    "benefit3Title": "Practical Value",
+    "benefit3Desc": "Find a suitable balance between product requirements, quality expectations and budget.",
+    "benefit4Title": "Built Around Your Requirements",
+    "benefit4Desc": "From replenishment to larger orders, tell us what you need and we will discuss the next steps.",
+    "button": "Request a Quote"
   },
-  "whyUs": {
-    "heading": "WHY Hotel Center?",
-    "testimonial": "\"HOTEL CENTER has transformed our back-of-house efficiency. Their logistical speed and inventory consistency make them an indispensable strategic partner for our growth.\"",
-    "testimonialAuthor": "Julian Vercetti",
-    "testimonialRole": "Head of Procurement, Grand Elysée Paris",
-    "atScaleTitle": "At-Scale Availability",
-    "atScaleDesc": "Minimize lead times with our Portugal-based strategic reserve, guaranteeing dispatch and delivery within 24 to 48 hours.",
-    "unifiedTitle": "Unified Procurement",
-    "unifiedDesc": "Consolidate your supply chain across every quality tier, from economy essentials to elite luxury, through one partner.",
-    "smartPricingTitle": "Smart Pricing Growth",
-    "smartPricingDesc": "Maximize your operational budget with scalable wholesale pricing tailored for group procurement and high-volume requirements.",
-    "continuityTitle": "Operational Continuity",
-    "continuityDesc": "Ensure zero service disruptions with reliable restocking cycles and permanent stock levels for your core textile essentials."
+  "homeAbout": {
+    "heading": "A Considered Approach to Textile Supply",
+    "text": "Harvane Ltd is a UK-based wholesale supplier of home and hospitality textiles. We work with businesses across a range of sectors, helping them source products for their customers, guests, residents and teams.",
+    "button": "Learn More About Us"
   },
-  "niches": {
-    "heading1": "Tailored for Every",
-    "heading2": "Niche.",
-    "clinics": "Clinics",
-    "gyms": "Gyms",
-    "hospitals": "Hospitals",
-    "hostels": "Hostels",
-    "hotels": "Hotels",
-    "shortTermRentals": "Short-Term Rentals",
-    "residences": "Residences",
-    "spas": "Spas"
+  "homeClosing": {
+    "heading": "Let's Talk About Your Textile Requirements",
+    "text": "Looking for a textile supplier for your business? Tell us about the products and quantities you need, and our team will be happy to discuss your enquiry.",
+    "button": "Contact Harvane"
   },
-  "procurement": {
-    "heading": "Seamless",
-    "headingHighlight": "Procurement.",
-    "description": "Flexible billing, global shipping, and 24/7 dedicated account management for B2B partners.",
-    "descriptionDesktop": "Flexible billing, global shipping, and 24/7 dedicated account management for our B2B partners.",
-    "priorityShipping": "Priority Shipping",
-    "net3060": "Net 30/60",
-    "globalLogistics": "Global Logistics",
-    "b2bPortals": "B2B Portals",
-    "contactConcierge": "Contact Concierge",
-    "partnerWithUs": "Partner with Us",
-    "whatsappWholesale": "WhatsApp Wholesale"
-  },
-  "whatsapp": {
-    "chatWithUs": "Chat with us"
-  },
-  "footer": {
-    "brandDescription": "The world's most trusted source for ultra-premium hospitality textiles. Since 1984, we have defined the luxury guest experience.",
-    "navigation": "Navigation",
-    "hotelsResorts": "Hotels & Resorts",
-    "collections": "Products",
-    "aboutUs": "About Us",
-    "contact": "Contact",
-    "legal": "Legal",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
-    "sitemap": "Sitemap",
-    "connect": "Connect",
-    "office": "Office",
-    "warehouse": "Warehouse",
-    "copyright": "© {{year}} HOTEL CENTER. All rights reserved."
-  },
-  "about": {
-    "label": "About Hotel Center",
-    "heroHeading": "Heritage in Every Thread",
-    "heroDesc": "Defining the atmosphere of the world's most prestigious interiors through bespoke textile engineering and timeless European craftsmanship.",
-    "storyLabel": "Our Story",
-    "storyHeading": "European Craftsmanship, Global Standard",
-    "storyP1": "Rooted in the rich tradition of textile weaving, Hotel Center represents the pinnacle of hospitality soft goods. Each collection is a dialogue between heritage techniques and the rigorous demands of modern global logistics.",
-    "storyP2": "We don't just supply linens; we curate the tactile environment that stays with your guests long after they check out.",
-    "journeyLabel": "Our Journey",
-    "journeyHeading": "40 Years of Excellence",
-    "journeyDesc": "From a small Lisbon workshop to a global leader in hospitality textiles",
-    "timeline": {
-      "1984": { "title": "Foundation", "desc": "Hotel Center was established in Lisbon, Portugal, with a vision to revolutionize hospitality textiles across Europe." },
-      "1995": { "title": "European Expansion", "desc": "Expanded operations to serve luxury hotels across Spain, France, and Italy, establishing our reputation for quality." },
-      "2005": { "title": "Innovation Award", "desc": "Received the European Textile Innovation Award for our sustainable manufacturing processes and eco-friendly materials." },
-      "2012": { "title": "Global Network", "desc": "Launched our global logistics hub, enabling 24-48 hour delivery across Europe and partnerships with 500+ properties." },
-      "2018": { "title": "Premium Collections", "desc": "Introduced our three-tier product range: Economy, Intermediate, and Premium, catering to every hospitality segment." },
-      "2024": { "title": "Future Forward", "desc": "Committed to 100% sustainable sourcing and carbon-neutral operations, leading the industry into a greener future." }
-    },
-    "valuesLabel": "Our Values",
-    "valuesHeading": "What Drives Us",
-    "guestCentric": "Guest-Centric Quality",
-    "guestCentricDesc": "Every thread is woven with the end user in mind, ensuring unparalleled comfort and lasting impressions.",
-    "reliability": "Reliability & Trust",
-    "reliabilityDesc": "Four decades of consistent excellence, on-time delivery, and unwavering commitment to our partners.",
-    "sustainable": "Sustainable Future",
-    "sustainableDesc": "Leading the industry with eco-friendly materials and carbon-neutral operations for a better tomorrow.",
-    "metricsLabel": "By The Numbers",
-    "metricsHeading": "Our Impact",
-    "yearsExcellence": "Years of Excellence",
-    "luxuryPartnerships": "Luxury Partnerships",
-    "countriesServed": "Countries Served",
-    "sustainableSourcing": "Sustainable Sourcing",
-    "ctaHeading": "Let's Elevate Your Brand",
-    "ctaDesc": "Partner with Hotel Center to redefine luxury through textiles. Experience the difference that 40 years of expertise can make.",
-    "whatsappConcierge": "WhatsApp Concierge",
-    "emailTeam": "Email Our Team"
-  },
-  "collections": {
-    "label": "Collections",
-    "heroHeading1": "Textile Excellence",
-    "heroHeading2": "for Modern Hospitality",
-    "heroDesc": "Crafted for the world's most distinguished properties. Three quality ranges designed to meet every need and budget.",
-    "exploreCatalog": "Explore Catalog",
-    "ourStory": "Our Story",
-    "catalogLabel": "Catalog",
-    "catalogHeading": "Textiles for every need and budget",
-    "catalogDesc": "We work with three quality ranges so that every client finds the ideal solution.",
-    "allCollections": "All Collections",
-    "essentialRange": "Essential Range",
-    "premiumHeritage": "Premium Heritage",
-    "signatureSeries": "Signature Series",
-    "viewDetails": "View Details",
-    "ctaHeading": "Ready to Elevate Your Property?",
-    "ctaDesc": "Join the ranks of elite hospitality providers who trust Hotel Center for their textile needs.",
-    "requestProposal": "Request Custom Proposal",
-    "contactTeam": "Contact Our Team",
-    "products": {
-      "heritageCottonSuite": { "title": "Heritage Cotton Suite", "desc": "800 Thread Count Egyptian cotton with sateen finish for ultimate softness." },
-      "velvetTexturePlaid": { "title": "Velvet Texture Plaid", "desc": "Durable, stain-resistant velvet weave for boutique suites." },
-      "classicBistroLinen": { "title": "Classic Bistro Linen", "desc": "Industrial-grade durability for high-end dining." },
-      "modalSilkBathrobe": { "title": "Modal Silk Bathrobe", "desc": "Sustainable modal-silk blend with cloud-like comfort." },
-      "artisanNapkinSet": { "title": "Artisan Napkin Set", "desc": "Hand-finished edges and organic dyes for luxury dining." },
-      "etherealSheerDrapery": { "title": "Ethereal Sheer Drapery", "desc": "Aero-light fabrics that diffuse morning light." }
-    },
-    "tags": {
-      "Signature": "Signature",
-      "Premium": "Premium",
-      "Essential": "Essential"
-    },
-    "dashboard": {
-      "greeting": "Hey, Pablo 👋",
-      "sourcedCategories": "Most sourced categories",
-      "trendingProduct": "Trending product",
-      "avgLeadTime": "Average lead time",
-      "leadTimeValue": "48 hours",
-      "leadTimeDesc": "order to shipment",
-      "volumeTitle": "Procurement volume by product line",
-      "categories": {
-        "hospitals": "Hospitals",
-        "hotels": "Hotels",
-        "gyms": "Gyms",
-        "furniture": "Furniture",
-        "petCare": "Pet Care",
-        "travelling": "Travelling"
+  "productsPage": {
+    "heading": "Our Products",
+    "intro": "Explore our range of home and hospitality textiles for business use. From everyday essentials to products for guest accommodation and wider commercial settings, Harvane helps businesses discuss suitable options based on their requirements, specifications and quantities.",
+    "bannerLine": "Textile essentials for hospitality, home and commercial environments.",
+    "categoryButton": "Enquire About This Range",
+    "closingHeading": "Looking for Something Specific?",
+    "closingText": "Tell us which products, specifications and quantities you need. We welcome enquiries from businesses of different sizes and will discuss the most appropriate next step.",
+    "closingButton": "Request a Quote",
+    "categories": {
+      "cat1": {
+        "title": "Bed Linen",
+        "description": "Bed linen for guest rooms, accommodation and everyday use, including sheets, pillowcases and duvet covers where available."
       },
-      "stats": {
-        "bedLinen": "Bed linen",
-        "towels": "Towels",
-        "bathRobes": "Bath robes",
-        "toiletryKits": "Toiletry kits",
-        "ecoLinenSet": "Eco-Linen Set",
-        "highlyRequested": "Highly requested this month"
+      "cat2": {
+        "title": "Towels & Bath Textiles",
+        "description": "Towels and bath textiles for hospitality, accommodation, leisure and everyday requirements."
+      },
+      "cat3": {
+        "title": "Duvets & Pillows",
+        "description": "Bedding essentials to help businesses equip bedrooms and guest spaces."
+      },
+      "cat4": {
+        "title": "Mattress Protectors",
+        "description": "Practical protective bedding options for accommodation and residential use."
+      },
+      "cat5": {
+        "title": "Curtains",
+        "description": "Curtain options for furnishing and refreshing interior spaces."
+      },
+      "cat6": {
+        "title": "Additional Textiles",
+        "description": "Ask us about other home and hospitality textile requirements, including additional products that may suit your business."
       }
     }
   },
-  "contact": {
-    "heading": "Let's Start a Conversation",
-    "fullName": "Full Name",
-    "email": "Email Address",
-    "subject": "Subject",
-    "company": "Company",
-    "location": "Location",
-    "projectDetails": "Project Details",
-    "messagePlaceholder": "Tell us about your project vision and requirements...",
-    "sendInquiry": "Send Inquiry",
-    "required": "*",
-    "subjects": {
-      "enquiryProducts": "Enquiry About Products",
-      "requestQuotation": "Request Quotation",
-      "partnership": "Partnership Opportunity",
-      "bulkOrder": "Bulk Order Inquiry",
-      "productSamples": "Product Samples Request",
-      "general": "General Inquiry",
-      "other": "Other"
-    },
-    "whatsappMessage": {
-      "header": "*New Contact Form Submission*",
-      "name": "*Name:*",
-      "email": "*Email:*",
-      "subject": "*Subject:*",
-      "company": "*Company:*",
-      "location": "*Location:*",
-      "message": "*Message:*"
+  "whoWeServePage": {
+    "heading": "Who We Serve",
+    "mainHeadline": "Quality Textiles for Every Sector",
+    "intro": "Different businesses have different textile needs. Harvane supplies home and hospitality textiles to organisations across a range of sectors, helping them source products suited to their setting, purchasing requirements and the people they serve.",
+    "closingHeading": "Let's Discuss Your Sector's Requirements",
+    "closingText": "Whether you are sourcing for one location or multiple sites, tell us about your requirements and we will be happy to discuss suitable product options.",
+    "closingButton": "Discuss Your Requirements",
+    "sectors": {
+      "hotels": {
+        "title": "Hotels & Hospitality",
+        "desc": "Textile essentials for guest rooms, bathrooms and shared spaces."
+      },
+      "airbnbs": {
+        "title": "Serviced Apartments, Airbnbs & Holiday Homes",
+        "desc": "Practical textiles for individual properties and operators managing multiple units."
+      },
+      "holidayParks": {
+        "title": "Holiday Parks & Leisure",
+        "desc": "Textile options for accommodation, leisure facilities and ongoing or seasonal requirements."
+      },
+      "careHomes": {
+        "title": "Care Homes & Residential Care",
+        "desc": "Textile products for day-to-day use in residential settings, subject to required product specifications."
+      },
+      "hospitals": {
+        "title": "Hospitals & Healthcare",
+        "desc": "Textile sourcing for healthcare organisations, subject to applicable product specifications and procurement requirements."
+      },
+      "gyms": {
+        "title": "Gyms & Spas",
+        "desc": "Textile options for changing rooms, treatment spaces and guest facilities, depending on the products required."
+      },
+      "retailers": {
+        "title": "Retailers",
+        "desc": "Wholesale supply options for businesses sourcing products for resale."
+      },
+      "wholesalers": {
+        "title": "Wholesalers & Distributors",
+        "desc": "A point of contact for businesses exploring textile products and potential wholesale supply."
+      },
+      "propertyManagers": {
+        "title": "Property & Facilities Managers",
+        "desc": "Textile requirements for managed accommodation, multi-site properties and shared facilities."
+      }
     }
   },
-  "notFound": {
-    "heading": "404",
-    "message": "Oops! Page not found",
-    "returnHome": "Return to Home"
+  "aboutPage": {
+    "heading": "About Harvane",
+    "mainHeadline": "A Trusted Partner in Textile Supply",
+    "intro": "Harvane Ltd is a UK-based wholesale supplier of home and hospitality textiles. We work with businesses across a range of sectors, helping them source textile products for their customers, guests, residents and teams.",
+    "approachHeading": "A Straightforward Approach",
+    "approachText": "We believe good supply starts with understanding the customer: the products required, the intended use, the quantities involved and the expectations that matter most. Our aim is to make sourcing textiles clear, professional and straightforward.",
+    "whoWeWorkWithHeading": "Supporting Businesses of Different Sizes",
+    "whoWeWorkWithText": "From independent operators to larger organisations, we welcome enquiries from businesses looking for a practical textile supply partner. Whether you are replenishing products or planning a larger purchase, we are ready to discuss your requirements.",
+    "valuesHeading": "What Matters to Us",
+    "values": {
+      "quality": {
+        "title": "Quality",
+        "desc": "Helping customers identify products suited to their intended use and expectations."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "desc": "Clear communication throughout the enquiry and purchasing process."
+      },
+      "partnership": {
+        "title": "Partnership",
+        "desc": "Understanding each customer's needs and working towards a suitable solution."
+      },
+      "value": {
+        "title": "Value",
+        "desc": "Taking product requirements and budget into account."
+      }
+    },
+    "closingHeading": "Let's Work Together",
+    "closingText": "Looking for a wholesale textile supplier? Get in touch to tell us about your business and the products you need.",
+    "closingButton": "Discuss Your Requirements"
   },
-  "privacy": {
-    "title": "Privacy Policy",
-    "lastUpdated": "Last updated: {{date}}",
-    "s1Title": "1. Introduction",
-    "s1Text": "Hotel Center (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.",
-    "s2Title": "2. Information We Collect",
-    "s2Intro": "We collect information that you provide directly to us, including:",
-    "s2Items": ["Name and contact information (email, phone number)", "Company name and location", "Business inquiries and project details", "Communication preferences"],
-    "s3Title": "3. How We Use Your Information",
-    "s3Intro": "We use the information we collect to:",
-    "s3Items": ["Respond to your inquiries and provide customer service", "Process your orders and manage your account", "Send you marketing communications (with your consent)", "Improve our products and services", "Comply with legal obligations"],
-    "s4Title": "4. Information Sharing",
-    "s4Text": "We do not sell, trade, or rent your personal information to third parties. We may share your information with trusted service providers who assist us in operating our business, conducting our services, or servicing you, as long as those parties agree to keep this information confidential.",
-    "s5Title": "5. Data Security",
-    "s5Text": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure.",
-    "s6Title": "6. Your Rights (GDPR)",
-    "s6Intro": "Under the General Data Protection Regulation (GDPR), you have the right to:",
-    "s6Items": ["Access your personal data", "Rectify inaccurate personal data", "Request erasure of your personal data", "Object to processing of your personal data", "Request restriction of processing your personal data", "Data portability", "Withdraw consent at any time"],
-    "s7Title": "7. Cookies",
-    "s7Text": "Our website uses cookies to enhance your browsing experience. You can choose to disable cookies through your browser settings, but this may affect the functionality of our website.",
-    "s8Title": "8. Changes to This Policy",
-    "s8Text": "We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date.",
-    "s9Title": "9. Contact Us",
-    "s9Intro": "If you have any questions about this Privacy Policy, please contact us:"
+  "contactPage": {
+    "heading": "How Can We Help?",
+    "text": "Get in touch with Harvane to discuss wholesale products, repeat supply or a larger purchasing requirement. Share a few details about your business and what you are looking for, and we will follow up.",
+    "formButton": "Send Enquiry",
+    "successMessage": "Thank you for contacting Harvane. Your enquiry has been received.",
+    "fullName": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "company": "Company / Organisation",
+    "sector": "Sector / Business Type",
+    "productRange": "Product Range of Interest",
+    "message": "Enquiry Details / Quantities",
+    "messagePlaceholder": "Tell us about the products, specifications and quantities you need...",
+    "required": "*"
   },
-  "terms": {
-    "title": "Terms of Service",
-    "lastUpdated": "Last updated: {{date}}",
-    "s1Title": "1. Agreement to Terms",
-    "s1Text": "By accessing or using Hotel Center's website and services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing our services.",
-    "s2Title": "2. Use License",
-    "s2Intro": "Permission is granted to temporarily access the materials on Hotel Center's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:",
-    "s2Items": ["Modify or copy the materials", "Use the materials for any commercial purpose or public display", "Attempt to decompile or reverse engineer any software on our website", "Remove any copyright or proprietary notations from the materials", "Transfer the materials to another person or \"mirror\" the materials on any other server"],
-    "s3Title": "3. Products and Services",
-    "s3Intro": "Hotel Center provides premium hospitality textiles and related products. We reserve the right to:",
-    "s3Items": ["Modify or discontinue products without notice", "Refuse service to anyone for any reason at any time", "Update pricing and product specifications", "Limit quantities available for purchase"],
-    "s4Title": "4. Pricing and Payment",
-    "s4Text": "All prices are listed in Euros (EUR) and are subject to change without notice. We accept payment via MB Way, Multibanco, and bank transfer. Payment terms for wholesale orders will be agreed upon separately and may include Net 30 or Net 60 terms for qualified businesses.",
-    "s5Title": "5. Delivery and Shipping",
-    "s5Text": "We strive to deliver orders within 24-48 hours for stock held in Portugal. Delivery times may vary based on location and product availability. Risk of loss and title for products pass to you upon delivery to the carrier.",
-    "s6Title": "6. Returns and Refunds",
-    "s6Text": "Due to the nature of our products, returns are evaluated on a case-by-case basis. Please contact us within 14 days of receipt if you have any issues with your order. Custom or specially ordered items may not be eligible for return.",
-    "s7Title": "7. Intellectual Property",
-    "s7Text": "All content on this website, including text, graphics, logos, images, and software, is the property of Hotel Center and is protected by Portuguese and international copyright laws. Unauthorized use of any materials may violate copyright, trademark, and other laws.",
-    "s8Title": "8. Limitation of Liability",
-    "s8Text": "Hotel Center shall not be liable for any damages arising from the use or inability to use our products or services, including but not limited to direct, indirect, incidental, punitive, and consequential damages. Our total liability shall not exceed the amount paid for the products or services in question.",
-    "s9Title": "9. Warranty Disclaimer",
-    "s9Text": "Our products are provided \"as is\" without any warranties, express or implied. We do not warrant that our products will meet your requirements or that they will be uninterrupted, timely, secure, or error-free.",
-    "s10Title": "10. Governing Law",
-    "s10Text": "These Terms of Service shall be governed by and construed in accordance with the laws of Portugal, without regard to its conflict of law provisions. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts of Lisbon, Portugal.",
-    "s11Title": "11. Changes to Terms",
-    "s11Text": "We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting to the website. Your continued use of our services after changes are posted constitutes acceptance of the modified terms.",
-    "s12Title": "12. Contact Information",
-    "s12Intro": "For questions about these Terms of Service, please contact us:"
+  "footer": {
+    "description": "Wholesale home and hospitality textiles for businesses across the UK.",
+    "tagline": "Quality in every thread.",
+    "cta": "Contact Harvane",
+    "copyright": "© {{year}} Harvane Ltd. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
   }
 }

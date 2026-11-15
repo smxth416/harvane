@@ -8,82 +8,57 @@ const PrivacyPolicy = () => {
   const formattedDate = new Date().toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <div className="bg-[#004AAD] text-white">
-      <Navbar />
-      
+    <div className="bg-white text-[#344252] min-h-screen">
       <main className="pt-32 pb-20 bg-white">
         <div className="site-container max-w-4xl">
-          <div className="bg-[#F5F5F5] border border-gray-100 shadow-sm rounded-3xl p-8 md:p-12">
-            <h1 className="font-serif-display text-4xl md:text-5xl text-[#004AAD] mb-4">
-              {t("privacy.title")}
+          <div className="bg-[#F7F5F0] border border-gray-200 shadow-sm rounded-xl p-8 md:p-12">
+            <h1 className="font-roman font-medium text-4xl md:text-5xl text-[#123B5D] mb-4">
+              Privacy Policy
             </h1>
-            <p className="text-gray-500 text-sm mb-8">
-              {t("privacy.lastUpdated", { date: formattedDate })}
+            <p className="text-[#344252]/60 text-sm mb-8">
+              Last updated: {formattedDate}
             </p>
 
-            <div className="space-y-8 text-gray-600 leading-relaxed">
+            <div className="space-y-8 text-[#344252] leading-relaxed">
               <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s1Title")}</h2>
-                <p>{t("privacy.s1Text")}</p>
+                <h2 className="font-roman font-medium text-2xl text-[#123B5D] mb-4">1. Introduction</h2>
+                <p>Harvane Ltd ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or enquire about our wholesale textile products.</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s2Title")}</h2>
-                <p className="mb-3">{t("privacy.s2Intro")}</p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  {(t("privacy.s2Items", { returnObjects: true }) as string[]).map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
+                <h2 className="font-roman font-medium text-2xl text-[#123B5D] mb-4">2. Information We Collect</h2>
+                <p className="mb-3">We collect information that you provide directly to us when making wholesale enquiries, including:</p>
+                <ul className="list-disc list-inside space-y-2 ml-4 text-sm">
+                  <li>Name and contact details (email address, phone number)</li>
+                  <li>Company or organisation name and location</li>
+                  <li>Wholesale purchasing requirements and product specifications</li>
+                  <li>Communication records and enquiry notes</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s3Title")}</h2>
-                <p className="mb-3">{t("privacy.s3Intro")}</p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  {(t("privacy.s3Items", { returnObjects: true }) as string[]).map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
+                <h2 className="font-roman font-medium text-2xl text-[#123B5D] mb-4">3. How We Use Your Information</h2>
+                <p className="mb-3">We use the collected information solely for business purposes:</p>
+                <ul className="list-disc list-inside space-y-2 ml-4 text-sm">
+                  <li>Responding to your product and quote enquiries</li>
+                  <li>Discussing specifications, quantities and delivery logistics</li>
+                  <li>Managing ongoing trade relationships and customer service</li>
+                  <li>Complying with applicable UK legal and accounting requirements</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s4Title")}</h2>
-                <p>{t("privacy.s4Text")}</p>
+                <h2 className="font-roman font-medium text-2xl text-[#123B5D] mb-4">4. Information Sharing & Security</h2>
+                <p>We do not sell, trade, or rent your personal or business information to third parties. We take appropriate measures to secure your information against unauthorized access, alteration, or disclosure.</p>
               </section>
 
               <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s5Title")}</h2>
-                <p>{t("privacy.s5Text")}</p>
-              </section>
-
-              <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s6Title")}</h2>
-                <p className="mb-3">{t("privacy.s6Intro")}</p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  {(t("privacy.s6Items", { returnObjects: true }) as string[]).map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s7Title")}</h2>
-                <p>{t("privacy.s7Text")}</p>
-              </section>
-
-              <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s8Title")}</h2>
-                <p>{t("privacy.s8Text")}</p>
-              </section>
-
-              <section>
-                <h2 className="font-serif-display text-2xl text-[#004AAD] mb-4">{t("privacy.s9Title")}</h2>
-                <p className="mb-3">{t("privacy.s9Intro")}</p>
-                <div className="bg-white border border-gray-100 p-4 rounded-xl space-y-2">
-                  <p><strong>Email:</strong> vendas@hotelcenter.pt</p>
-                  <p><strong>{t("common.phone")}:</strong> +351 926 679 237</p>
-                  <p><strong>{t("common.address")}:</strong> Avenida Almirante Reis Nº136A, 1150-023 Lisboa, Portugal</p>
+                <h2 className="font-roman font-medium text-2xl text-[#123B5D] mb-4">5. Contact Harvane</h2>
+                <p className="mb-3">If you have any questions about this Privacy Policy, please contact us:</p>
+                <div className="bg-white border border-gray-200 p-5 rounded-lg space-y-2 text-sm">
+                  <p><strong>Company:</strong> Harvane Ltd</p>
+                  <p><strong>Wholesale Supply:</strong> United Kingdom</p>
+                  <p><strong>Enquiries:</strong> Please use our online contact form to reach our trade team.</p>
                 </div>
               </section>
             </div>

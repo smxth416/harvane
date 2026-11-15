@@ -15,6 +15,24 @@ export default {
     },
     extend: {
       colors: {
+        navy: {
+          DEFAULT: "#123B5D",
+          dark: "#0D2A42",
+          light: "#1A4E7A",
+        },
+        gold: {
+          DEFAULT: "#C49A55",
+          light: "#D8B374",
+          dark: "#A8813E",
+        },
+        ivory: {
+          DEFAULT: "#F7F5F0",
+          dark: "#EDE9E1",
+        },
+        charcoal: {
+          DEFAULT: "#344252",
+          light: "#5A6B7C",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -93,19 +111,26 @@ export default {
         },
       },
       fontFamily: {
-        "serif-display": ['"Canva Sans Bold"', "sans-serif"],
-        headline: ['"Canva Sans Bold"', "sans-serif"],
-        noto: ['"Canva Sans Bold"', "sans-serif"],
-        brand: ['"Canva Sans Bold"', "sans-serif"],
-        body: ['"Manrope"', "sans-serif"],
-        label: ['"Manrope"', "sans-serif"],
+        roman: ['"Neue Haas Roman"'],
+        light: ['"Neue Haas Light"'],
+        headline: ['"Neue Haas Roman"'],
+        "serif-display": ['"Neue Haas Roman"'],
+        serif: ['"Neue Haas Roman"'],
+        noto: ['"Neue Haas Roman"'],
+        title: ['"Neue Haas Roman"'],
+        heading: ['"Neue Haas Roman"'],
+        brand: ['"Neue Haas Roman"'],
+        body: ['"Neue Haas Light"'],
+        content: ['"Neue Haas Light"'],
+        label: ['"Neue Haas Roman"'],
+        sans: ['"Neue Haas Light"'],
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-        xl: "2rem",
-        "2xl": "3rem",
+        md: "calc(var(--radius) - 2px)",
+        lg: "var(--radius)",
+        xl: "calc(var(--radius) + 4px)",
+        "2xl": "calc(var(--radius) + 8px)",
       },
       keyframes: {
         "accordion-down": {
