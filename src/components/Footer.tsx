@@ -59,7 +59,7 @@ const Footer = () => {
             <div className="pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
               >
                 Contact Harvane <ArrowRight className="w-3.5 h-3.5" />
               </Link>

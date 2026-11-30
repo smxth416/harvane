@@ -5,7 +5,31 @@
 @font-face {
   font-family: 'Neue Haas Roman';
   src: url('/neue-haas-roman.otf') format('opentype');
-  font-weight: 400 700;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Haas Roman';
+  src: url('/neue-haas-roman.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Haas Roman';
+  src: url('/neue-haas-roman.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Haas Roman';
+  src: url('/neue-haas-roman.otf') format('opentype');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -13,7 +37,15 @@
 @font-face {
   font-family: 'Neue Haas Light';
   src: url('/neue-haas-light.otf') format('opentype');
-  font-weight: 100 400;
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Haas Light';
+  src: url('/neue-haas-light.otf') format('opentype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -97,14 +129,18 @@
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     background-color: #FFFFFF;
     color: #344252;
-    font-family: 'Neue Haas Light' !important;
-    font-weight: 300;
-    letter-spacing: -0.01em;
+    font-family: 'Neue Haas Light', 'Neue Haas Roman';
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Neue Haas Roman' !important;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   /* Add padding for mobile bottom nav */
@@ -195,7 +231,8 @@ html.lenis {
 
   .font-light {
     font-family: 'Neue Haas Light' !important;
-    font-weight: 300 !important;
+    font-weight: 400 !important;
+    letter-spacing: 0;
   }
 
   /* Optimize animations for better performance */

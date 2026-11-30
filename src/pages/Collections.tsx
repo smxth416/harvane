@@ -97,7 +97,7 @@ const Collections = () => {
             <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-16">
               <button
                 onClick={() => setActiveCategory("all")}
-                className={`px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
+                className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                   activeCategory === "all"
                     ? "bg-[#123B5D] text-white shadow-md"
                     : "bg-white text-[#344252] border border-gray-200 hover:border-[#C49A55]"
@@ -109,7 +109,7 @@ const Collections = () => {
                 <button
                   key={c.id}
                   onClick={() => setActiveCategory(c.id)}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all ${
                     activeCategory === c.id
                       ? "bg-[#123B5D] text-white shadow-md"
                       : "bg-white text-[#344252] border border-gray-200 hover:border-[#C49A55]"
@@ -144,15 +144,15 @@ const Collections = () => {
                   {/* Content */}
                   <div className="p-7 flex-1 flex flex-col justify-between space-y-6">
                     <div className="space-y-3">
-                      <h3 className="font-roman font-medium text-2xl text-[#123B5D]">
+                      <h3 className="font-roman font-medium text-2xl text-[#123B5D] min-h-[2rem] flex items-center">
                         {cat.title}
                       </h3>
-                      <p className="text-sm text-[#344252] leading-relaxed">
+                      <p className="text-sm text-[#344252] leading-relaxed min-h-[3.75rem]">
                         {cat.description}
                       </p>
 
                       {/* Items list */}
-                      <ul className="pt-3 space-y-1.5 border-t border-gray-100">
+                      <ul className="pt-3 space-y-1.5 border-t border-gray-100 min-h-[6.5rem]">
                         {cat.items.map((item, idx) => (
                           <li key={idx} className="flex items-center gap-2 text-xs text-[#344252]/80">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#C49A55]" />
@@ -166,7 +166,7 @@ const Collections = () => {
                     <div className="pt-2">
                       <Link
                         to="/contact"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white py-3 px-6 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow hover:shadow-md"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white py-3 px-6 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow hover:shadow-md"
                       >
                         {t("productsPage.categoryButton") || "Enquire About This Range"}
                         <ArrowRight className="w-3.5 h-3.5 text-[#C49A55]" />
@@ -204,7 +204,7 @@ const Collections = () => {
               <div className="pt-2 flex justify-center">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
+                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
                 >
                   {t("productsPage.closingButton") || "Request a Quote"}
                   <ArrowRight className="w-4 h-4 text-[#C49A55]" />

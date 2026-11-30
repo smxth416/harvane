@@ -170,7 +170,7 @@ const Index = () => {
             <div className="flex flex-wrap items-center gap-3 mb-6 sm:mb-7 lg:mb-7">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-[#C49A55] hover:bg-[#b08744] text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-[13px] font-roman font-medium tracking-wider transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[#C49A55] hover:bg-[#b08744] text-white px-6 sm:px-7 py-3 rounded-full text-xs sm:text-[13px] font-roman font-medium tracking-wider transition-colors shadow-sm"
               >
                 <span>{t("hero.primaryBtn") || "Request a Quote"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -178,7 +178,7 @@ const Index = () => {
 
               <Link
                 to="/collections"
-                className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#123B5D] px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-[13px] font-roman font-medium tracking-wider transition-colors border border-[#123B5D]/40 hover:border-[#123B5D] shadow-sm"
+                className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#123B5D] px-6 sm:px-7 py-3 rounded-full text-xs sm:text-[13px] font-roman font-medium tracking-wider transition-colors border border-[#123B5D]/40 hover:border-[#123B5D] shadow-sm"
               >
                 <span>{t("hero.secondaryBtn") || "Explore Our Products"}</span>
               </Link>
@@ -231,17 +231,87 @@ const Index = () => {
         </div>
       </header>
 
-      {/* ── 2. INTRO / WELCOME SECTION ── */}
-      <section className="py-20 bg-[#F7F5F0] border-b border-[#F7F5F0]">
-        <div className="site-container">
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <div className="w-12 h-1 bg-[#C49A55] mx-auto rounded-full" />
-            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-roman font-medium text-3xl sm:text-4xl text-[#123B5D]">
+      {/* ── 2. INTRO / WELCOME SECTION (ENHANCED) ── */}
+      <section className="py-20 lg:py-28 bg-[#F7F5F0] border-b border-[#F7F5F0] relative overflow-hidden">
+        {/* Subtle decorative background ambient glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[350px] bg-white/70 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="site-container relative z-10">
+          <div className="max-w-3xl mx-auto text-center space-y-5 mb-14 lg:mb-16">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#C49A55]/30 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C49A55]" />
+              <span className="text-[11px] font-roman font-medium text-[#123B5D] uppercase tracking-wider">
+                Wholesale Textile Supply
+              </span>
+            </div>
+
+            <ScrollTextEffect per="word" preset="blur" as="h2" className="font-roman font-medium text-3xl sm:text-4xl md:text-[2.75rem] text-[#123B5D] tracking-tight leading-[1.15]">
               {t("intro.heading") || "Your Partner in Textile Supply"}
             </ScrollTextEffect>
-            <p className="text-base sm:text-lg text-[#344252] leading-relaxed font-normal">
+
+            <p className="text-base sm:text-lg text-[#344252] leading-relaxed max-w-2xl mx-auto font-normal">
               {t("intro.text") || "Every business has different needs. Harvane offers a straightforward approach to sourcing home and hospitality textiles, with a focus on product suitability, dependable communication and value. Whether you supply guests, residents, customers or your own teams, we welcome the opportunity to discuss your requirements."}
             </p>
+          </div>
+
+          {/* 3 Value Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            {/* Pillar 1 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#C49A55]/40 transition-all duration-300 flex flex-col justify-between group h-full">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-lg bg-[#F7F5F0] border border-[#C49A55]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Layers className="w-6 h-6 text-[#C49A55]" />
+                </div>
+                <h3 className="font-roman font-medium text-lg text-[#123B5D] min-h-[1.75rem] flex items-center leading-snug">
+                  Product Suitability
+                </h3>
+                <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.25rem]">
+                  Tailored specifications suited to your bedrooms, bathrooms and commercial spaces, ensuring durability and comfort.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-gray-100 flex items-center gap-1.5 text-xs font-roman font-medium text-[#C49A55]">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Purpose-Specified Textiles</span>
+              </div>
+            </div>
+
+            {/* Pillar 2 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#C49A55]/40 transition-all duration-300 flex flex-col justify-between group h-full">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-lg bg-[#F7F5F0] border border-[#C49A55]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Handshake className="w-6 h-6 text-[#C49A55]" />
+                </div>
+                <h3 className="font-roman font-medium text-lg text-[#123B5D] min-h-[1.75rem] flex items-center leading-snug">
+                  Dependable Communication
+                </h3>
+                <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.25rem]">
+                  A direct wholesale point of contact for clear specifications, straightforward quotes and dependable replenishment.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-gray-100 flex items-center gap-1.5 text-xs font-roman font-medium text-[#C49A55]">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Dedicated Wholesale Service</span>
+              </div>
+            </div>
+
+            {/* Pillar 3 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-md hover:border-[#C49A55]/40 transition-all duration-300 flex flex-col justify-between group h-full">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-lg bg-[#F7F5F0] border border-[#C49A55]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <ShieldCheck className="w-6 h-6 text-[#C49A55]" />
+                </div>
+                <h3 className="font-roman font-medium text-lg text-[#123B5D] min-h-[1.75rem] flex items-center leading-snug">
+                  Practical Value
+                </h3>
+                <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.25rem]">
+                  Finding the right commercial balance between quality expectations, high-turnover durability and purchasing budget.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-gray-100 flex items-center gap-1.5 text-xs font-roman font-medium text-[#C49A55]">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Commercial Quality & Budget</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -256,20 +326,20 @@ const Index = () => {
 
             <Link
               to="/who-we-serve"
-              className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all shrink-0 shadow-sm"
+              className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all shrink-0 shadow-sm"
             >
               {t("homeSectors.linkBtn") || "View All Sectors"}
               <ArrowRight className="w-3.5 h-3.5 text-[#C49A55]" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {sectorPreviews.map((sector, index) => (
               <div
                 key={index}
-                className="group bg-[#F7F5F0] rounded-xl overflow-hidden border border-gray-100 hover:border-[#C49A55]/40 transition-all duration-300 hover:shadow-lg hover:bg-white flex flex-col"
+                className="group bg-[#F7F5F0] rounded-xl overflow-hidden border border-gray-100 hover:border-[#C49A55]/40 transition-all duration-300 hover:shadow-lg hover:bg-white flex flex-col h-full"
               >
-                <div className="aspect-[16/10] overflow-hidden relative">
+                <div className="aspect-[16/10] overflow-hidden relative shrink-0">
                   <img
                     src={sector.img}
                     alt={sector.title}
@@ -279,12 +349,12 @@ const Index = () => {
                     {sector.icon}
                   </div>
                 </div>
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <h3 className="font-roman font-medium text-xl text-[#123B5D] mb-2">
+                    <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[3.25rem] flex items-start leading-snug mb-2">
                       {sector.title}
                     </h3>
-                    <p className="text-xs text-[#344252] leading-relaxed">
+                    <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[3.75rem]">
                       {sector.desc}
                     </p>
                   </div>
@@ -311,20 +381,20 @@ const Index = () => {
 
             <Link
               to="/collections"
-              className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all shrink-0 shadow-sm"
+              className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all shrink-0 shadow-sm"
             >
               {t("homeProducts.cardLink") || "View Products"}
               <ArrowRight className="w-3.5 h-3.5 text-[#C49A55]" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {productCategories.map((cat, idx) => (
               <div
                 key={idx}
-                className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-[#C49A55]/40 transition-all duration-300 hover:shadow-lg flex flex-col"
+                className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-[#C49A55]/40 transition-all duration-300 hover:shadow-lg flex flex-col h-full"
               >
-                <div className="aspect-[4/3] overflow-hidden relative">
+                <div className="aspect-[4/3] overflow-hidden relative shrink-0">
                   <img
                     src={cat.img}
                     alt={cat.name}
@@ -338,10 +408,10 @@ const Index = () => {
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <h3 className="font-roman font-medium text-xl text-[#123B5D] mb-2">
+                    <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[3.25rem] flex items-start leading-snug mb-2">
                       {cat.name}
                     </h3>
-                    <p className="text-xs text-[#344252] leading-relaxed">
+                    <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[3.75rem]">
                       {cat.desc}
                     </p>
                   </div>
@@ -372,32 +442,32 @@ const Index = () => {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-7 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm hover:scale-105 shrink-0"
+              className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-7 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm hover:scale-105 shrink-0"
             >
               {t("whyHarvane.button") || "Request a Quote"}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {benefits.map((b) => (
               <div
                 key={b.num}
-                className="bg-white/5 border border-white/10 rounded-xl p-7 flex flex-col justify-between hover:bg-white/10 hover:border-[#C49A55]/40 transition-all duration-300 group"
+                className="bg-white/5 border border-white/10 rounded-xl p-7 flex flex-col justify-between hover:bg-white/10 hover:border-[#C49A55]/40 transition-all duration-300 group h-full"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-center justify-between mb-5">
                     <span className="text-2xl font-roman font-medium text-[#C49A55] opacity-60">
                       {b.num}
                     </span>
-                    <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
                       {b.icon}
                     </div>
                   </div>
-                  <h3 className="text-lg font-roman font-medium text-white">
+                  <h3 className="text-lg font-roman font-medium text-white min-h-[3.25rem] flex items-start leading-snug mb-3">
                     {b.title}
                   </h3>
-                  <p className="text-xs text-white/70 leading-relaxed font-light">
+                  <p className="text-sm text-white/80 leading-relaxed font-normal min-h-[4.75rem]">
                     {b.desc}
                   </p>
                 </div>
@@ -442,7 +512,7 @@ const Index = () => {
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-7 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
+                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-7 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
                 >
                   {t("homeAbout.button") || "Learn More About Us"}
                   <ArrowRight className="w-4 h-4 text-[#C49A55]" />
@@ -471,7 +541,7 @@ const Index = () => {
               <div className="pt-4 flex justify-center">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
+                  className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
                 >
                   {t("homeClosing.button") || "Contact Harvane"}
                   <ArrowRight className="w-4 h-4" />

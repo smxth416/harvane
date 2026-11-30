@@ -213,7 +213,7 @@ const WhoWeServe = () => {
             <div className="pt-4 flex justify-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
+                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
               >
                 Discuss Your Requirements <ArrowRight className="w-4 h-4" />
               </Link>
@@ -263,7 +263,7 @@ const WhoWeServe = () => {
                   <div className="pt-2">
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
+                      className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
                     >
                       Enquire for this Sector <ArrowRight className="w-3.5 h-3.5 text-[#C49A55]" />
                     </Link>
@@ -308,20 +308,20 @@ const WhoWeServe = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {reasons.map((r, i) => (
                 <div
                   key={i}
-                  className="bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 transition-all duration-300 flex flex-col justify-between group h-full"
                 >
-                  <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+                  <div className="flex flex-col h-full">
+                    <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mb-4">
                       {r.icon}
                     </div>
-                    <h3 className="font-roman font-medium text-lg text-white">
+                    <h3 className="font-roman font-medium text-lg text-white min-h-[2rem] flex items-start leading-snug mb-3">
                       {r.title}
                     </h3>
-                    <p className="text-xs text-white/70 leading-relaxed font-light">
+                    <p className="text-sm text-white/80 leading-relaxed font-normal min-h-[4rem]">
                       {r.desc}
                     </p>
                   </div>
@@ -350,7 +350,7 @@ const WhoWeServe = () => {
               <div className="pt-2 flex justify-center">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
+                  className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md"
                 >
                   {t("whoWeServePage.closingButton") || "Discuss Your Requirements"}
                   <ArrowRight className="w-4 h-4 text-[#C49A55]" />

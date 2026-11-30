@@ -130,35 +130,47 @@ const About = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-[#123B5D]" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3 flex flex-col justify-between h-full">
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center mb-3">
+                    <Users className="w-5 h-5 text-[#123B5D]" />
+                  </div>
+                  <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[1.75rem] flex items-center mb-2">
+                    Independent Operators
+                  </h3>
+                  <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.5rem]">
+                    Boutique hotels, individual holiday rentals, local care homes and independent facilities requiring responsive, attentive service.
+                  </p>
                 </div>
-                <h3 className="font-roman font-medium text-xl text-[#123B5D]">Independent Operators</h3>
-                <p className="text-xs text-[#344252] leading-relaxed">
-                  Boutique hotels, individual holiday rentals, local care homes and independent facilities requiring responsive, attentive service.
-                </p>
               </div>
 
-              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center">
-                  <Building2 className="w-5 h-5 text-[#123B5D]" />
+              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3 flex flex-col justify-between h-full">
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center mb-3">
+                    <Building2 className="w-5 h-5 text-[#123B5D]" />
+                  </div>
+                  <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[1.75rem] flex items-center mb-2">
+                    Multi-Site Portfolios
+                  </h3>
+                  <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.5rem]">
+                    Management companies and operators overseeing multiple locations that need uniform product specifications and streamlined orders.
+                  </p>
                 </div>
-                <h3 className="font-roman font-medium text-xl text-[#123B5D]">Multi-Site Portfolios</h3>
-                <p className="text-xs text-[#344252] leading-relaxed">
-                  Management companies and operators overseeing multiple locations that need uniform product specifications and streamlined orders.
-                </p>
               </div>
 
-              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center">
-                  <Package className="w-5 h-5 text-[#123B5D]" />
+              <div className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm space-y-3 flex flex-col justify-between h-full">
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-[#123B5D]/10 flex items-center justify-center mb-3">
+                    <Package className="w-5 h-5 text-[#123B5D]" />
+                  </div>
+                  <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[1.75rem] flex items-center mb-2">
+                    Wholesale & Trade
+                  </h3>
+                  <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.5rem]">
+                    Retailers, trade buyers and volume purchasers seeking dependable wholesale textile sourcing with competitive commercial value.
+                  </p>
                 </div>
-                <h3 className="font-roman font-medium text-xl text-[#123B5D]">Wholesale & Trade</h3>
-                <p className="text-xs text-[#344252] leading-relaxed">
-                  Retailers, trade buyers and volume purchasers seeking dependable wholesale textile sourcing with competitive commercial value.
-                </p>
               </div>
             </div>
           </div>
@@ -176,25 +188,25 @@ const About = () => {
               </ScrollTextEffect>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
               {values.map((v) => (
                 <div
                   key={v.title}
-                  className="bg-[#F7F5F0] rounded-xl p-7 border border-gray-100 hover:border-[#C49A55]/30 hover:bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-[#F7F5F0] rounded-xl p-7 border border-gray-100 hover:border-[#C49A55]/30 hover:bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between group h-full"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
+                  <div className="flex flex-col h-full">
+                    <div className="flex items-center justify-between mb-4">
                       <span className="text-2xl font-roman font-medium text-[#C49A55] opacity-50">
                         {v.num}
                       </span>
-                      <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center shrink-0">
                         {v.icon}
                       </div>
                     </div>
-                    <h3 className="font-roman font-medium text-xl text-[#123B5D]">
+                    <h3 className="font-roman font-medium text-xl text-[#123B5D] min-h-[1.75rem] flex items-center mb-2">
                       {v.title}
                     </h3>
-                    <p className="text-sm text-[#344252] leading-relaxed font-light">
+                    <p className="text-sm text-[#344252] leading-relaxed font-normal min-h-[4.5rem]">
                       {v.description}
                     </p>
                   </div>
@@ -224,7 +236,7 @@ const About = () => {
             <div className="pt-2 flex justify-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#C49A55] hover:bg-[#d8b374] text-[#123B5D] px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm"
               >
                 {t("aboutPage.closingButton") || "Discuss Your Requirements"}
                 <ArrowRight className="w-4 h-4" />

@@ -57,7 +57,7 @@ const Navbar = () => {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  "px-3.5 py-1.5 rounded-lg text-[12px] uppercase font-bold tracking-[0.12em] transition-all duration-300",
+                  "px-3.5 py-1.5 rounded-full text-[12px] uppercase font-bold tracking-[0.12em] transition-all duration-300",
                   isActive(item.path)
                     ? "text-[#123B5D] bg-[#F7F5F0] border border-[#C49A55]/30 shadow-sm"
                     : "text-[#344252] hover:text-[#123B5D] hover:bg-[#F7F5F0]"
@@ -71,7 +71,7 @@ const Navbar = () => {
           {/* Right Side - Language & Quote */}
           <div className="flex items-center gap-2 shrink-0">
             <DropdownMenu>
-              <DropdownMenuTrigger className="group flex items-center justify-center gap-1.5 w-[100px] px-3 py-2 rounded-lg bg-[#F7F5F0] border border-gray-200 text-[#344252] hover:bg-white hover:border-[#C49A55] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/40">
+              <DropdownMenuTrigger className="group flex items-center justify-center gap-1.5 w-[100px] px-3 py-2 rounded-full bg-[#F7F5F0] border border-gray-200 text-[#344252] hover:bg-white hover:border-[#C49A55] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C49A55]/40">
                 <Globe size={14} className="text-[#C49A55] shrink-0" />
                 <span className="text-[11px] font-bold tracking-[0.1em] whitespace-nowrap text-[#123B5D]">{currentLang}</span>
                 <ChevronDown size={12} className="opacity-60 shrink-0 text-[#123B5D]" />
@@ -84,7 +84,7 @@ const Navbar = () => {
                 <DropdownMenuItem
                   onClick={() => changeLanguage("en")}
                   className={cn(
-                    "group flex items-center gap-3 px-4 py-2.5 mx-1 rounded-lg hover:bg-[#F7F5F0] data-[highlighted]:bg-[#F7F5F0] data-[highlighted]:text-[#123B5D] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.12em] focus:bg-[#F7F5F0] outline-none",
+                    "group flex items-center gap-3 px-4 py-2.5 mx-1 rounded-full hover:bg-[#F7F5F0] data-[highlighted]:bg-[#F7F5F0] data-[highlighted]:text-[#123B5D] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.12em] focus:bg-[#F7F5F0] outline-none",
                     currentLang === "EN" && "bg-[#F7F5F0] text-[#123B5D] border border-[#C49A55]/30"
                   )}
                 >
@@ -94,7 +94,7 @@ const Navbar = () => {
                 <DropdownMenuItem
                   onClick={() => changeLanguage("pt")}
                   className={cn(
-                    "group flex items-center gap-3 px-4 py-2.5 mx-1 rounded-lg hover:bg-[#F7F5F0] data-[highlighted]:bg-[#F7F5F0] data-[highlighted]:text-[#123B5D] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.12em] focus:bg-[#F7F5F0] outline-none",
+                    "group flex items-center gap-3 px-4 py-2.5 mx-1 rounded-full hover:bg-[#F7F5F0] data-[highlighted]:bg-[#F7F5F0] data-[highlighted]:text-[#123B5D] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.12em] focus:bg-[#F7F5F0] outline-none",
                     currentLang === "PT-EU" && "bg-[#F7F5F0] text-[#123B5D] border border-[#C49A55]/30"
                   )}
                 >
@@ -106,7 +106,7 @@ const Navbar = () => {
 
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#C49A55] hover:bg-[#b08744] text-white text-[11px] font-semibold tracking-wider transition-all duration-200 shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C49A55] hover:bg-[#b08744] text-white text-[11px] font-semibold tracking-wider transition-all duration-200 shadow-sm"
             >
               <span>{t("navbar.requestQuote") || "Request a Quote"}</span>
               <ArrowRight size={13} />
@@ -128,14 +128,14 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           <Link
             to="/contact"
-            className="px-3 py-1.5 rounded-lg bg-[#C49A55] text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1"
+            className="px-4 py-1.5 rounded-full bg-[#C49A55] text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1"
           >
             <span>Quote</span>
             <ArrowRight size={11} />
           </Link>
 
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center justify-center p-2 rounded-lg bg-[#F7F5F0] border border-gray-200 text-[#123B5D] hover:bg-gray-100 transition-all outline-none">
+            <DropdownMenuTrigger className="flex items-center justify-center p-2 rounded-full bg-[#F7F5F0] border border-gray-200 text-[#123B5D] hover:bg-gray-100 transition-all outline-none">
               <div className="flex items-center gap-1 px-1">
                 <Globe size={14} className="text-[#C49A55]" />
                 <span className="text-[10px] font-extrabold tracking-[0.1em] text-[#123B5D] uppercase">{currentLang}</span>
@@ -149,7 +149,7 @@ const Navbar = () => {
               <DropdownMenuItem 
                 onClick={() => changeLanguage("en")} 
                 className={cn(
-                  "flex items-center gap-3 px-4 py-2.5 mx-1 rounded-lg hover:bg-[#F7F5F0] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.1em] focus:bg-[#F7F5F0] outline-none",
+                  "flex items-center gap-3 px-4 py-2.5 mx-1 rounded-full hover:bg-[#F7F5F0] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.1em] focus:bg-[#F7F5F0] outline-none",
                   currentLang === "EN" && "bg-[#F7F5F0] text-[#123B5D] font-bold"
                 )}
               >
@@ -159,7 +159,7 @@ const Navbar = () => {
               <DropdownMenuItem 
                 onClick={() => changeLanguage("pt")} 
                 className={cn(
-                  "flex items-center gap-3 px-4 py-2.5 mx-1 rounded-lg hover:bg-[#F7F5F0] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.1em] focus:bg-[#F7F5F0] outline-none",
+                  "flex items-center gap-3 px-4 py-2.5 mx-1 rounded-full hover:bg-[#F7F5F0] transition-all duration-200 cursor-pointer text-[10px] font-bold tracking-[0.1em] focus:bg-[#F7F5F0] outline-none",
                   currentLang === "PT-EU" && "bg-[#F7F5F0] text-[#123B5D] font-bold"
                 )}
               >

@@ -15,7 +15,7 @@ const NotFound = () => {
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-roman font-medium text-[#123B5D]">{t("notFound.heading") || "404"}</h1>
         <p className="mb-4 text-xl text-[#344252] font-light">{t("notFound.message") || "Page not found"}</p>
-        <Link to="/" className="text-[#C49A55] font-bold uppercase tracking-widest text-xs hover:text-[#A8813E] transition-colors">
+        <Link to="/" className="inline-flex items-center gap-2 bg-[#123B5D] hover:bg-[#0D2A42] text-white px-7 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm">
           {t("notFound.returnHome") || "Return to Home"}
         </Link>
       </div>
